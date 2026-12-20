@@ -1,0 +1,95 @@
+version: "v0.4"
+
+project:
+  name: "A counterexample to Ádám's conjecture for oriented graphs"
+  description: >-
+    Ádám asked whether every finite directed graph containing a directed
+    cycle has an arc whose reversal reduces the number of directed cycles.
+    We disprove this for oriented graphs. We construct a bipartite oriented
+    graph on 70 vertices with a directed cycle and prove that reversing
+    any one of its arcs strictly increases the number of directed cycles.
+    The question for tournaments remains open.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C38"]
+
+sources:
+  - title: "Problem No. 2"
+    authors: ["A. Ádám"]
+    type: "other"
+    location: "Theory of Graphs and its Applications, Proc. Symp. Smolenice 1963, Prague (1964), p. 157"
+    relationship: "background"
+    note: >-
+      The original problem concerns directed graphs. We use the account
+      in Thomassen's introduction and his reference [1].
+  - title: "Ádám's conjecture"
+    authors: ["Carsten Thomassen"]
+    type: "paper"
+    id: "https://doi.org/10.1016/j.jctb.2023.01.005"
+    location: "Journal of Combinatorial Theory, Series B 161 (2023), 15–20, Sections 1–3, Theorem 1"
+    relationship: "adapts"
+    note: >-
+      Theorem 1 gives an infinite family of oriented counterexamples.
+      We adapt the graph D20 from Section 2 by replacing each vertex on
+      one side with six independent twins. We prove strict increase for
+      this single example by counting simple paths. Section 1 asks about
+      strict increase. We do not formalize the construction in Section 3.
+
+related_formalizations:
+  - id: "https://github.com/ymontenegro/formal-conjectures/blob/f5a65bc408325c254b8ee959c5e960f460941bd8/FormalConjectures/Other/AdamConjecture.lean"
+    relationship: "adapts"
+    note: >-
+      We reproduce the three definitions IsOriented, reverseArc and
+      numDirectedCycles and the statement of AdamConjecture.adam_conjecture
+      from the earlier version of Formal Conjectures PR 10623. The
+      repository-specific attributes are omitted. That revision left the
+      proof open. The PR later removed the oriented statement and kept the
+      separate question about tournaments.
+
+status:
+  scope: >-
+    The compared theorem refutes the universal claim for finite oriented
+    graphs with a directed cycle. We prove a stronger strict inequality
+    for the example in AdamConjecture.Example.all_reverse. We do not
+    establish an infinite family, strong 2-connectivity, minimality or
+    the tournament case. The novelty of this example is unknown.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author selected the target and scope. AI assistance covered the
+    search, independent counting checks, proof design, Lean implementation,
+    debugging, review, documentation and local verification.
+
+fidelity:
+  divergences: >-
+    Adjacency is a relation. The graph has no loops, parallel arcs or
+    pairs of opposite arcs. A cyclic permutation counts each directed
+    simple cycle once, up to rotation. The positive cycle count excludes
+    acyclic graphs. The compared theorem only needs a counterexample
+    where no reversal decreases the count.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The definitions and statement were checked against the pinned Lean
+    source. Separate automated checks covered the graph, the counts for all
+    240 reversals and the path recurrence. Local comparison and two kernels
+    accepted the proof. No independent human mathematical review is claimed.
+
+alignment:
+  namespace: "AdamConjecture"
+  statements:
+    - source: "Thomassen, Theorem 1, existence of an oriented counterexample"
+      lean: "AdamConjecture.adam_conjecture"
+      module: "Solution"
+      status: "proved"
