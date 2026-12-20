@@ -1,0 +1,30 @@
+name = "LovaszEdge"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Challenge"
+[lean_lib.leanOptions]
+warn.sorry = false
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "LovaszEdge"
+
+[[lean_lib]]
+name = "EdgeRanks"
+globs = ["EdgeRanks.+"]
+
+[[lean_lib]]
+name = "ThomasWollan"
+globs = ["ThomasWollan.+"]
+
+[[lean_lib]]
+name = "MengerHamilton"
+globs = ["MengerHamilton.+"]
