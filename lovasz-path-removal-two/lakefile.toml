@@ -1,0 +1,19 @@
+name = "LovaszPathRemoval"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "Challenge"
+[lean_lib.leanOptions]
+# The statement is the sole intentional placeholder.
+warn.sorry = false
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "LovaszPathRemoval"

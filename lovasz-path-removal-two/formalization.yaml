@@ -1,0 +1,113 @@
+version: "v0.4"
+
+project:
+  name: "Induced paths whose deletion preserves 2-connectivity"
+  description: >-
+    In every finite 5-connected simple graph, any two prescribed vertices
+    can be joined by an induced path whose deletion leaves a 2-connected
+    graph. We prove this case of Lovász's path removal conjecture by
+    choosing a largest possible 2-connected set outside the path and
+    comparing the sizes of the remaining components after a detour.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C40", "05C38"]
+
+sources:
+  - title: "Induced paths in 5-connected graphs"
+    authors: ["Matthias Kriesell"]
+    type: "paper"
+    id: "https://doi.org/10.1002/1097-0118(200101)36:1%3C52::AID-JGT5%3E3.0.CO%3B2-N"
+    location: "Journal of Graph Theory 36 (2001), 52–58"
+    relationship: "formalizes"
+    note: >-
+      Kriesell proved the induced path result. We consulted the published
+      abstract for the statement. We did not consult the full proof.
+      The argument formalized here adapts the paper by Chen, Gould and Yu.
+  - title: "Graph connectivity after path removal"
+    authors: ["Guantao Chen", "Ronald J. Gould", "Xingxing Yu"]
+    type: "paper"
+    id: "https://yu.math.gatech.edu/Papers/tightpath.pdf"
+    location: "Combinatorica 23 (2003), 185–203. Section 3, Theorem 8, pp. 12–13 of the linked manuscript"
+    relationship: "adapts"
+    note: >-
+      We consulted Section 3. Theorem 8 states the version without the
+      induced condition. The proof observes that the third extremal
+      condition forces the chosen path to be induced. We adapt the
+      argument by selecting induced paths throughout and using a sum
+      of vertex weights to compare the components after rerouting.
+  - title: "Removable Paths Conjectures"
+    authors: ["Matthias Kriesell"]
+    type: "other"
+    id: "https://users.fmf.uni-lj.si/mohar/Problems/P0504Kriesell1.pdf"
+    location: "Part (a)"
+    relationship: "background"
+    note: >-
+      We consulted the problem list for the induced formulation and the
+      value f(2) = 5. We prove only that connectivity 5 is sufficient.
+
+related_formalizations:
+  - id: "https://github.com/ymontenegro/formal-conjectures/blob/51026fe44d2898028c71990db380829f39b7aca4/FormalConjectures/Other/LovaszPathRemoval.lean"
+    relationship: "adapts"
+    note: >-
+      We reproduce the statement of lovasz_path_removal.variants.two
+      from an earlier revision of PR 10656 to Google DeepMind's Formal
+      Conjectures, omitting repository-specific attributes. That revision
+      left the proof open. The statement was later removed from the PR.
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/3bc39c3ca064f803f3c959ece04039846e6b3b33/FormalConjecturesForMathlib/Combinatorics/SimpleGraph/Connectivity.lean"
+    relationship: "adapts"
+    note: >-
+      Both the challenge and the solution use the original definition
+      of SimpleGraph.IsKConnected verbatim.
+  - id: "https://github.com/ymontenegro/formal-conjectures-palomar/blob/35f2531c13eaa472944b680b6bd92dc880b84eb8/lovasz-path-removal/LovaszPathRemoval/One.lean"
+    relationship: "adapts"
+    note: >-
+      We reuse the k = 1 project's copy of the connectivity definition
+      and adapt its reachability, degree and induced path lemmas in
+      LovaszPathRemoval/Reach.lean. The proof uses no result about k = 1
+      as a hypothesis. This project has its own copy of every local module.
+
+status:
+  scope: >-
+    This is the sufficiency direction for k = 2. The proof does not
+    establish optimality of 5, any larger value of k, or an equivalence
+    of the induced and unrestricted versions. No novelty is claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author selected the target and scope. AI assistance covered
+    source analysis, adaptation of the counting and connectivity
+    arguments, Lean implementation, debugging, review, documentation
+    and local checks.
+
+fidelity:
+  divergences: >-
+    The endpoints may coincide. Deletion removes the entire support of
+    the path, including its endpoints. The remaining graph must have
+    at least three vertices and stay connected after deletion of at
+    most one vertex. Decidable equality is used for list membership.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The statement and connectivity definition were checked against the
+    pinned Lean sources. A separate automated review covered the argument
+    and the initial lemmas. Local comparison and two kernels accepted the
+    complete proof. No independent human mathematical review is claimed.
+
+alignment:
+  namespace: "LovaszPathRemoval"
+  statements:
+    - source: "Kriesell (2001), induced path removal in 5-connected graphs"
+      lean: "LovaszPathRemoval.lovasz_path_removal.variants.two"
+      module: "Solution"
+      status: "proved"
