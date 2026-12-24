@@ -1,0 +1,11 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "stiebitz",
+    "stiebitz_minDegree",
+    "stiebitz_sharp",
+    "stiebitz_parts"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

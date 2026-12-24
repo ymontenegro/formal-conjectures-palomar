@@ -1,0 +1,164 @@
+version: "v0.4"
+
+project:
+  name: "Stiebitz's theorem on decomposing graphs under degree constraints"
+  description: >-
+    Stiebitz proved in 1996 that if every vertex v of a finite simple graph
+    has degree at least a(v) + b(v) + 1, where a and b are functions from the
+    vertices to the nonnegative integers, then the vertex set splits into two
+    nonempty parts A and B such that every v in A has at least a(v) neighbours
+    in A and every v in B has at least b(v) neighbours in B. For constant
+    functions this is a conjecture of Thomassen from 1983: every graph of
+    minimum degree at least s + t + 1 splits into two induced subgraphs of
+    minimum degree at least s and at least t. We give a Lean proof of the
+    theorem with functions, of the constant case, and of the version for k
+    parts, where the degree is at least f_1(v) + ... + f_k(v) + k - 1. We also
+    prove that the bound s + t + 1 is sharp for all s and t, by the complete
+    graph on s + t + 1 vertices. The mathematics is known; the contribution is
+    the formalization.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70", "05C07", "05C75"]
+
+sources:
+  - title: "Decomposing graphs under degree constraints"
+    authors: ["Michael Stiebitz"]
+    type: "paper"
+    id: "https://doi.org/10.1002/(SICI)1097-0118(199611)23:3<321::AID-JGT12>3.0.CO;2-H"
+    location: "J. Graph Theory 23 (1996), 321-324; abstract"
+    relationship: "formalizes"
+    note: >-
+      Origin of the theorem. We had access only to the abstract, which states
+      the result for constants s and t as a proof of Thomassen's conjecture.
+      The version with functions and the version for k parts are taken from
+      the secondary sources below, which attribute them to this paper.
+  - title: "Partitions of multigraphs under degree constraints"
+    authors: ["Thomas Schweser", "Michael Stiebitz"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1703.08502v2"
+    location: "Section 1, statement of the 1996 result"
+    relationship: "background"
+    note: >-
+      Read. States the theorem with functions a and b into the nonnegative
+      integers, with nonempty parts, attributes it to the 1996 paper, and says
+      that it solves a conjecture of Thomassen. Stiebitz is a coauthor.
+  - title: "Efficient algorithms for decomposing graphs under degree constraints"
+    authors: ["Cristina Bazgan", "Zsolt Tuza", "Daniel Vanderpooten"]
+    type: "paper"
+    id: "https://doi.org/10.1016/j.dam.2006.10.005"
+    location: "Theorem 1 and Corollary 11; Discrete Appl. Math. 155 (2007), 979-988"
+    relationship: "formalizes"
+    note: >-
+      Read in an author version. Corollary 11 is the version for k >= 2 parts.
+      The authors attribute it to Stiebitz, by induction from the theorem for
+      two parts, and we formalize that induction. We do not formalize their
+      polynomial-time algorithms.
+  - title: "Decomposing Weighted Graphs"
+    authors: ["Amir Ban"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1702.00205v1"
+    location: "Section 2, proof of Theorem 1"
+    relationship: "adapts"
+    note: >-
+      Read. Our proof for two parts follows this one, which its author
+      describes as based closely on Stiebitz's proof. Ban treats weighted
+      graphs, with twice the maximum incident weight in place of 1. We use
+      integer degrees to obtain the hypothesis with 1, and we allow empty
+      parts in the auxiliary degenerate partition.
+  - title: "Graph decomposition with constraints on the connectivity and minimum degree"
+    authors: ["Carsten Thomassen"]
+    type: "paper"
+    id: "https://doi.org/10.1002/jgt.3190070204"
+    location: "J. Graph Theory 7 (1983), 165-167"
+    relationship: "background"
+    note: >-
+      Source of the conjecture, according to Schweser and Stiebitz and to Wei
+      et al. We did not read it.
+  - title: "A generalization of Stiebitz-type results on graph decomposition"
+    authors: ["Qinghou Zeng", "Chunlei Zu"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2009.02175v1"
+    location: "Section 1, Theorem 1.1"
+    relationship: "background"
+    note: >-
+      Read for the statement and the later literature. Theorem 1.1 is the
+      version with functions, introduced as a "celebrated result".
+  - title: "Decompositions of graphs with degree constraints relative to prescribed subgraphs"
+    authors: ["Peichao Wei", "Muhuo Liu", "Yang Wu", "Zoran Stanić"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2509.23078v1"
+    location: "Section 1, Theorem A"
+    relationship: "background"
+    note: >-
+      Read for the statement and the later literature. It extends Stiebitz's
+      theorem and gives the 1983 date of the conjecture. We cite Kaneko
+      (1998) and Diwan (2000) through this paper and Bazgan et al.
+
+status:
+  scope: >-
+    Four theorems are compared: the theorem with functions, the constant case
+    in terms of the minimum degrees of the induced subgraphs, the sharpness of
+    the bound for constant functions, and the version for k parts. Sharpness
+    is proved for two parts and constant functions only. We do not treat
+    multigraphs, weighted graphs, algorithms, or the weaker hypotheses that
+    suffice for triangle-free graphs (Kaneko) and for girth at least five
+    (Diwan). We found no earlier formal proof in a limited search of Palomar,
+    GitHub and Mathlib, and we claim no priority.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author selected the target. AI assistance covered the literature
+    search, the choice of statements, proof design, Lean implementation,
+    debugging, review, documentation and local verification.
+
+fidelity:
+  divergences: >-
+    The second part is written as the complement of the first. The number of
+    neighbours of v in A is the cardinality of the intersection of its
+    neighbour set with A. The version with functions assumes that the graph
+    has a vertex, which is needed for nonempty parts. The version for k parts
+    is stated for k >= 1, while the source assumes k >= 2; for k = 1 the only
+    part is the whole vertex set.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    A separate AI-assisted review recompiled the proof before packaging,
+    compared the statements with the sources listed as read and with the 1996
+    abstract, and derived a restatement with explicit disjoint sets A and B.
+    The package keeps the reviewed statements and proofs, with renamed library
+    theorems and English documentation. No independent human mathematical
+    review is claimed.
+
+alignment:
+  statements:
+    - source: "Stiebitz 1996, as stated by Schweser and Stiebitz, Section 1"
+      lean: "stiebitz"
+      module: "Solution"
+      status: "proved"
+      note: "Two parts, with functions a and b."
+    - source: "Stiebitz 1996, abstract (Thomassen's conjecture)"
+      lean: "stiebitz_minDegree"
+      module: "Solution"
+      status: "proved"
+      note: "Constants s and t, with minimum degrees of induced subgraphs."
+    - source: "Complete graph on s + t + 1 vertices (standard example)"
+      lean: "stiebitz_sharp"
+      module: "Solution"
+      status: "proved"
+      note: "The bound s + t + 1 cannot be lowered."
+    - source: "Bazgan, Tuza and Vanderpooten, Corollary 11"
+      lean: "stiebitz_parts"
+      module: "Solution"
+      status: "proved"
+      note: "Version for k parts, attributed there to Stiebitz 1996."
