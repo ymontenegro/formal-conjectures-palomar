@@ -1,0 +1,131 @@
+version: "v0.4"
+
+project:
+  name: "Failure of ultra log-concavity for peak-nesting polynomials of unit interval graphs"
+  description: >-
+    Alexandersson and Leite attach to a unit interval graph its peak-nesting,
+    the largest number of peak-cliques with a common vertex, and conjecture
+    that the polynomials recording its distribution over all unit interval
+    graphs on n vertices, and over the connected ones, have ultra log-concave
+    coefficients for every positive integer n (Conjecture 3.14 of
+    arXiv:2609.38084v1). We give a Lean proof that the conjecture is false.
+    The full family fails at n = 130 and the connected family at n = 139. The
+    refutation was already known: an asymptotic argument was made public in
+    November 2026. This project contributes a formalization from the
+    definitions through graphs, including the passage to bicolored Motzkin
+    paths for every n.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05A20", "05A15", "05C30", "05C62"]
+
+sources:
+  - title: "Peaks and peak-nestings on unit interval graphs"
+    authors: ["Per Alexandersson", "Leonardo Saud Maia Leite"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2609.38084v1"
+    location: "Sections 2.1, 3 and 3.1, Definition 3.3, Theorem 3.8 (i), Conjecture 3.14"
+    relationship: "adapts"
+    note: >-
+      Source of the definitions and of the conjecture that is refuted here.
+      We formalize the part of Theorem 3.8 that relates peak-nesting to the
+      height of bicolored Motzkin paths, with a direct proof of injectivity
+      in place of the paper's count through Touchard's identity. The paper
+      reports a computer check of the conjecture for n up to 200, which
+      disagrees with the failures proved here at n = 130 and n = 139.
+  - title: "Research line: Alexandersson–Leite Conjecture 3.14 (arXiv:2609.38084) — informal Dyck-height refutation and Lean gaps"
+    type: "web discussion"
+    id: "https://github.com/the-omega-institute/trureturing/issues/25927"
+    location: "Issue 25927 of the-omega-institute/trureturing, opened 3 November 2026"
+    relationship: "independently-proves"
+    note: >-
+      Earlier public refutation of the same conjecture, by an informal
+      asymptotic argument comparing the mean and variance of Dyck path
+      heights. The issue states that it has no explicit finite counterexample
+      and no Lean proof. Our proof is different: it checks one coefficient
+      inequality for each family. We found the issue after finding the
+      counterexample.
+  - title: "Failure of ultra-log-concavity for peak-nesting polynomials"
+    authors: ["Z. He"]
+    type: "other"
+    id: "https://doi.org/10.5281/zenodo.24807248"
+    location: "Zenodo record 24807248, version 1.0, 2026"
+    relationship: "other"
+    note: >-
+      Earlier preprint with the same conclusion according to its title.
+      Zenodo removed the record on 18 December 2026, and we could not read
+      it. A web search summary attributes to it the same values n = 130 and
+      n = 139; we could not confirm this. We cite it as an earlier claim and
+      used none of its content.
+
+related_formalizations:
+  - id: "https://github.com/PerAlexandersson/RealRooted/blob/668b3adbc83045b5abc8571c5b90bfa8a24af3b3/RealRooted/CombinatorialExamples/UnitIntervalPeaks.lean"
+    relationship: "independent"
+    note: >-
+      Lean results on real-rootedness for other polynomial families of the
+      same paper (Abelian, 2-nested and reduced graphs). It does not treat
+      Conjecture 3.14, and we do not use it.
+
+status:
+  scope: >-
+    Three theorems are compared. One refutes the conjecture as stated, for
+    both families together. The other two give the failure for all graphs at
+    n = 130 and for connected graphs at n = 139, so each half is false by
+    itself. We do not prove that these are the smallest failures, that ultra
+    log-concavity fails for all larger n, or part (ii) of Theorem 3.8 on the
+    number of peaks. We claim no priority for the refutation. We found no
+    earlier Lean proof in a limited search of Palomar and GitHub.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author selected the target and scope. AI assistance covered the
+    search for the counterexample, the literature search, proof design, Lean
+    implementation, debugging, review, documentation and local verification.
+
+fidelity:
+  divergences: >-
+    Vertices are 0, ..., n-1 instead of 1, ..., n. The paper writes the
+    conditions on an area sequence "for all i >= 2"; we also require a_1 = 0,
+    as needed for the stated count by Catalan numbers. The degree d in the
+    definition of ultra log-concavity is the degree of the polynomial, and
+    the sequence starts at the coefficient b_0 = 0. PeakNesting.Checks proves
+    the same two failures for the sequence starting at b_1. The conjecture
+    is stated for n >= 1, following the paper's convention that the natural
+    numbers start at 1.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The definitions were compared with the source of arXiv:2609.38084v1.
+    PeakNesting.Checks proves in Lean the peak-nesting vector of Example 3.5
+    and the coefficients of t^2 to t^5 in Table 2 for n = 10, for both
+    families. Local comparison and two kernels accepted the proof. No
+    independent human mathematical review is claimed.
+
+alignment:
+  namespace: "UIG"
+  statements:
+    - source: "Alexandersson and Leite, Conjecture 3.14"
+      lean: "UIG.not_conjecture_3_14"
+      module: "Solution"
+      status: "proved"
+      note: "Negation of the conjecture."
+    - source: "Alexandersson and Leite, Conjecture 3.14, all unit interval graphs"
+      lean: "UIG.not_ulc_Pnest_130"
+      module: "Solution"
+      status: "proved"
+      note: "Explicit failure at n = 130."
+    - source: "Alexandersson and Leite, Conjecture 3.14, connected unit interval graphs"
+      lean: "UIG.not_ulc_PnestC_139"
+      module: "Solution"
+      status: "proved"
+      note: "Explicit failure at n = 139."

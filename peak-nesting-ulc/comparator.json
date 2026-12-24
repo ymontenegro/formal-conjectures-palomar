@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "UIG.not_conjecture_3_14",
+    "UIG.not_ulc_Pnest_130",
+    "UIG.not_ulc_PnestC_139"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
