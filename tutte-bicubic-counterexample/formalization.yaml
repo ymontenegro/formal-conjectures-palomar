@@ -1,0 +1,160 @@
+version: "v0.4"
+
+project:
+  name: "A 54-vertex counterexample to Tutte's conjecture on bicubic graphs"
+  description: >-
+    In 1971 Tutte wrote that it is tempting to conjecture that every
+    3-connected bipartite cubic graph is Hamiltonian. We give a Lean proof
+    that this is false, and that the Ellingham–Horton graph on 54 vertices is
+    a counterexample: it is cubic, bipartite, 3-connected and not
+    Hamiltonian. The result is known. Horton gave the first counterexample,
+    with 96 vertices, in 1976, Ellingham and Horton published the one with
+    54 vertices in 1983, and Brinkmann, Goedgebeur and McKay proved that the
+    smallest has 50. The contribution is the formalization. The proof that
+    the graph is not Hamiltonian evaluates, in the Lean kernel, a certificate
+    found by a SAT solver, using a checker proved correct in Lean.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C45", "05C40"]
+
+sources:
+  - title: "Non-hamiltonian 3-connected cubic bipartite graphs"
+    authors: ["M. N. Ellingham", "J. D. Horton"]
+    type: "paper"
+    id: "https://doi.org/10.1016/0095-8956(83)90046-1"
+    location: "J. Combin. Theory Ser. B 34 (1983), 350-353"
+    relationship: "independently-proves"
+    note: >-
+      Source of the 54-vertex counterexample. We could not obtain the
+      article, and cite it through Brinkmann, Goedgebeur and McKay and
+      through Jooken. Our proof is a certificate checked in Lean; we do not
+      know how closely it relates to the argument of the article.
+  - title: "Horton's counterexample on 96 vertices"
+    authors: ["J. D. Horton"]
+    type: "other"
+    location: "Recorded in J. A. Bondy and U. S. R. Murty, Graph Theory with Applications, Macmillan, 1976, p. 240"
+    relationship: "background"
+    note: >-
+      First counterexample to the conjecture. Cited through Brinkmann,
+      Goedgebeur and McKay; we did not read the book. The 96-vertex graph is
+      not formalized.
+  - title: "On the 2-factors of bicubic graphs"
+    authors: ["W. T. Tutte"]
+    type: "paper"
+    id: "https://doi.org/10.1016/0012-365X(71)90027-6"
+    location: "Discrete Math. 1 (1971), 203-208"
+    relationship: "background"
+    note: >-
+      Origin of the conjecture. Not read. According to Brinkmann, Goedgebeur
+      and McKay, Tutte wrote that it is tempting to conjecture the statement.
+  - title: "The minimality of the Georges–Kelmans graph"
+    authors: ["Gunnar Brinkmann", "Jan Goedgebeur", "Brendan D. McKay"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2101.00943"
+    location: "Section 1 and Table 4; Math. Comp. 91 (2022), 1483-1500"
+    relationship: "background"
+    note: >-
+      Read in the arXiv version. Source of the statement of the conjecture
+      and of its history. It proves that the smallest counterexample has 50
+      vertices, gives genus 4 for the 54-vertex graph, and identifies that
+      graph with entry 1059 of the House of Graphs. None of these results is
+      formalized here.
+  - title: "House of Graphs, graph 1059"
+    type: "other"
+    id: "https://houseofgraphs.org/graphs/1059"
+    relationship: "background"
+    note: >-
+      Adjacency list downloaded and found isomorphic to our graph by a
+      computation outside Lean.
+  - title: "SageMath, EllinghamHorton54Graph"
+    type: "other"
+    id: "https://github.com/sagemath/sage/blob/develop/src/sage/graphs/generators/smallgraphs.py"
+    relationship: "other"
+    note: "Source of the edge list and of the vertex labels."
+  - title: "An infinite family of bipartite hypotraceable graphs"
+    authors: ["Jorik Jooken"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2611.23018v1"
+    location: "Section 2.1, Observation 2, and Section 3"
+    relationship: "background"
+    note: >-
+      Consulted. It describes the 18-vertex block of Ellingham and Horton and
+      states that no Hamiltonian cycle of it contains two given edges. Our
+      graph contains two copies of this block, each with two edges removed.
+      The formal proof does not use this fact.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2026/tree/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2611.23018"
+    relationship: "independent"
+    note: >-
+      Lean formalization of Jooken's paper. BuildingBlockB.lean defines the
+      18-vertex block and proves the property above in
+      no_hamiltonianCycle_graphB_w0w1_cd. It covers a key local step, but its
+      stated scope does not include the 54-vertex graph or the conjecture on
+      bicubic graphs. We consulted it and use none of its code.
+
+status:
+  scope: >-
+    Two theorems are compared. The first is the negation of the conjecture
+    for all finite graphs. The second gives a counterexample on 54 vertices.
+    We do not prove that 50 is the minimum, that the 54-vertex graph is
+    cyclically 4-connected, or anything about Barnette's conjecture, which
+    is the planar case. That the graph in the proof is the one in the 1983
+    article rests on SageMath and the House of Graphs, and the theorems do
+    not depend on it. We claim no priority. We found no earlier Lean proof in
+    a limited search of Palomar and GitHub.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+    - method: "other"
+      tool_setup: "CaDiCaL"
+  notes: >-
+    The author selected the target and scope. AI assistance covered the
+    literature search, proof design, Lean implementation, debugging, review,
+    documentation and local verification. The SAT solver CaDiCaL searched
+    for the refutation, and a script converted its output into the tables in
+    TutteBicubic.Certificate. Lean checks the certificate, so neither the
+    solver nor the script is trusted.
+
+fidelity:
+  divergences: >-
+    Graphs are simple, as in the account of Brinkmann, Goedgebeur and McKay.
+    3-connected means more than three vertices and connected after deleting
+    any set of fewer than three. The size condition does not affect the
+    result: TutteBicubic.Size proves that every nonempty finite cubic graph
+    satisfies it, and the empty graph is not connected. The second theorem
+    omits it because its graph has 54 vertices. The conjecture is stated for
+    vertex types in the lowest universe, which contains a copy of every
+    finite graph. Mathlib counts the one-vertex graph as Hamiltonian, which
+    does not matter for cubic graphs.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The statements were compared with the account of the conjecture in
+    arXiv:2101.00943. The edge list was compared by computer with SageMath
+    and with entry 1059 of the House of Graphs. Local comparison and three
+    kernels, including Lean's, accepted the proof. No independent human
+    mathematical review is claimed.
+
+alignment:
+  statements:
+    - source: "Tutte's conjecture on bicubic graphs, as stated by Brinkmann, Goedgebeur and McKay, Section 1"
+      lean: "tutte_bicubic_conjecture_general_false"
+      module: "Solution"
+      status: "proved"
+      note: "Negation of the conjecture."
+    - source: "Ellingham and Horton (1983), the 54-vertex graph, as cited by Brinkmann, Goedgebeur and McKay"
+      lean: "tutte_bicubic_conjecture_false"
+      module: "Solution"
+      status: "proved"
+      note: "Existence of a counterexample with 54 vertices. The witness is EllinghamHorton.G."

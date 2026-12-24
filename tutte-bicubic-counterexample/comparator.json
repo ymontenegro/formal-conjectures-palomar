@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "tutte_bicubic_conjecture_general_false",
+    "tutte_bicubic_conjecture_false"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
