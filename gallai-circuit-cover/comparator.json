@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "gallai_circuit_cover",
+    "gallai_alfa",
+    "camion"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

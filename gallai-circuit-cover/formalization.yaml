@@ -1,0 +1,184 @@
+version: "v0.4"
+
+project:
+  name: "Gallai's conjecture on covering a strong digraph by circuits (Bessy and Thomassé)"
+  description: >-
+    Gallai asked in 1963 whether the vertices of every strongly connected
+    digraph D are covered by alpha(D) directed circuits, where alpha(D) is
+    the largest size of a set of vertices with no arc between them. Circuits
+    of length two are allowed and circuits may share vertices. Bessy and
+    Thomassé proved it in 2007. We give a Lean proof for finite digraphs on
+    at least two vertices, with any upper bound k on the size of stable sets
+    and with the stability number itself. The case alpha(D) = 1 gives
+    Camion's theorem that a strong digraph in which any two vertices are
+    joined by an arc has a Hamiltonian circuit. The proof uses integer
+    weights on the arcs and a minimum weight circulation with its integer
+    dual, a route close to published proofs by Charbit and Sebő and by
+    Erdős, Frank and Kun. The contribution is the formalization.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C38", "05C69", "05C45"]
+
+sources:
+  - title: "Spanning a strong digraph by α circuits: A proof of Gallai's conjecture"
+    authors: ["Stéphane Bessy", "Stéphan Thomassé"]
+    type: "paper"
+    id: "https://doi.org/10.1007/s00493-007-2073-3"
+    location: "Combinatorica 27 (2007), 659–667. Conjecture 1 and Corollary 1.1"
+    relationship: "formalizes"
+    note: >-
+      First proof of the conjecture and source of the statement. We read the
+      authors' version at
+      https://perso.ens-lyon.fr/stephan.thomasse/liste/gallai.pdf and use its
+      numbering. Our proof is different: it does not use cyclic orders,
+      Lemma 2 or Dilworth's theorem. Theorems 1, 2 and 3 of the paper are not
+      formalized.
+  - title: "Cyclic orders: Equivalence and duality"
+    authors: ["Pierre Charbit", "András Sebő"]
+    type: "paper"
+    id: "https://doi.org/10.1007/s00493-008-2197-0"
+    location: "Combinatorica 28 (2008), 131–143. Proposition 3.1 and Theorem 3.3 of the preprint of 21 March 2006"
+    relationship: "independently-proves"
+    note: >-
+      Same route. Theorem 3.3 equates the least total index of a circuit
+      cover with the largest total of an index-bounded integer weighting of
+      the vertices, and the conjecture follows as in our proof. Proposition
+      3.1 obtains coherent orders by minimality, as we obtain coherent
+      weights. We read Sections 1 to 3 of the preprint at
+      https://www.irif.fr/~charbit/Recherche/publis/cyclicorders.pdf, not the
+      journal version, after our proof was complete. The paper uses total
+      unimodularity where we use the residual graph.
+  - title: "Sink-Stable Sets of Digraphs"
+    authors: ["Dóra Erdős", "András Frank", "Krisztián Kun"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1205.6071"
+    location: "Theorems 4.2 and 4.5 of arXiv:1205.6071v1. Published in SIAM J. Discrete Math. 28 (2014), 1651–1674"
+    relationship: "independently-proves"
+    note: >-
+      Same route. Theorem 4.5 deduces the conjecture from a min-max theorem
+      of Gallai on circulations and a lemma of Knuth. We read the parts of
+      the arXiv version on these results after our proof was complete. The
+      paper relies on the integrality of the circulation polyhedron, which we
+      replace by a direct argument.
+  - title: "Chemins et circuits hamiltoniens des graphes complets"
+    authors: ["Paul Camion"]
+    type: "paper"
+    location: "C. R. Acad. Sci. Paris 249 (1959), 2151–2152"
+    relationship: "independently-proves"
+    note: >-
+      Original source of the case alpha(D) = 1. We did not read it and cite
+      it through Bessy and Thomassé. We obtain the theorem as a corollary.
+  - title: "Problem 15"
+    authors: ["Tibor Gallai"]
+    type: "other"
+    location: "Theory of Graphs and its Applications (M. Fiedler, ed.), Proc. Sympos. Smolenice, 1963, p. 161"
+    relationship: "background"
+    note: "Origin of the conjecture. We did not read it and cite it through Bessy and Thomassé."
+  - title: "Maximum-Minimum Sätze über Graphen"
+    authors: ["Tibor Gallai"]
+    type: "paper"
+    id: "https://doi.org/10.1007/bf02020271"
+    location: "Acta Math. Acad. Sci. Hungar. 9 (1958), 395–434. Theorem 3.2.7"
+    relationship: "background"
+    note: >-
+      Min-max theorem for circuit covers behind the duality step. We did not
+      read it and cite it through Erdős, Frank and Kun.
+  - title: "Wheels within wheels"
+    authors: ["Donald E. Knuth"]
+    type: "paper"
+    id: "https://doi.org/10.1016/0095-8956(74)90093-8"
+    location: "J. Combin. Theory Ser. B 16 (1974), 42–46"
+    relationship: "background"
+    note: >-
+      Lemma that corresponds to the existence of coherent weights with values
+      0 and 1. We did not read it and cite it through Erdős, Frank and Kun.
+  - title: "The travelling preacher, projection, and a lower bound for the stability number of a graph"
+    authors: ["Kathie Cameron", "Jack Edmonds"]
+    type: "paper"
+    id: "https://doi.org/10.1016/j.disopt.2007.08.005"
+    location: "Discrete Optimization 5 (2008), 290–292"
+    relationship: "background"
+    note: >-
+      Another proof of the conjecture, from coflow polyhedra. We did not read
+      it and cite it through Erdős, Frank and Kun.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/7f25530861ff70bbdf0eaaf1e2710275dd63c378/PaperLib/Combinatorics/Digraph/Semicomplete.lean"
+    relationship: "independent"
+    note: >-
+      Earlier Lean proof of Camion's theorem for semicomplete digraphs on at
+      least two vertices. Our theorem camion has the same content and follows
+      from the covering theorem. We did not use this code.
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/11695"
+    relationship: "independent"
+    note: >-
+      Open pull request that states a conjecture of Bondy on cyclic spanning
+      subdigraphs and cites the theorem of Bessy and Thomassé. It does not
+      prove that theorem.
+
+status:
+  scope: >-
+    Three theorems are compared: the covering theorem for any bound k on the
+    size of stable sets, its form with the stability number, and Camion's
+    theorem. The min-max theorems on cyclic stable sets, feedback arc sets
+    and cyclic colorings of Bessy and Thomassé are outside the scope. The
+    theorems and the route of the proof were known, and we claim no priority.
+    We found no earlier formal proof of the covering theorem in a search of
+    Palomar, Mathlib, Formal Conjectures, Formal Papers and GitHub on 24
+    December 2026. The search was partial on GitHub, Isabelle, Rocq and
+    Mizar.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author selected the target and scope. AI assistance covered the
+    literature search, proof design, Lean implementation, debugging, review,
+    documentation and local verification.
+
+fidelity:
+  divergences: >-
+    The digraph is finite and has at least two vertices, since a single
+    vertex has no circuit. Mathlib digraphs may have loops, which the paper
+    excludes; a loop is not a circuit here and does not affect stable sets.
+    The conclusion gives at most k, or at most alpha(D), distinct circuits,
+    which is equivalent to exactly that number when repetition is allowed.
+    A circuit is a list of at least two distinct vertices up to rotation,
+    with an arc from each vertex to the next. Camion's theorem is stated for
+    digraphs with at least one arc between any two distinct vertices, which
+    includes strong tournaments.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    A separate AI-assisted review read the proof, compared the main statement
+    with the paper and rebuilt the sources from scratch, before they were
+    arranged as this package. After that arrangement, local comparison and
+    three kernels accepted the proof. No independent human mathematical
+    review is claimed.
+
+alignment:
+  statements:
+    - source: "Bessy and Thomassé, Corollary 1.1, with a bound k on the size of stable sets"
+      lean: "gallai_circuit_cover"
+      module: "Solution"
+      status: "proved"
+      note: "Equivalent to the statement with the stability number."
+    - source: "Bessy and Thomassé, Conjecture 1 and Corollary 1.1"
+      lean: "gallai_alfa"
+      module: "Solution"
+      status: "proved"
+      note: "The stability number is the independence number of the underlying graph."
+    - source: "Camion's theorem, as cited by Bessy and Thomassé for strong tournaments"
+      lean: "camion"
+      module: "Solution"
+      status: "proved"
+      note: "The case of stability number 1, for semicomplete digraphs."
