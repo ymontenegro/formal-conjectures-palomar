@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Toughness.exists_tough_nontraceable",
+    "Toughness.bbv_tough_iff",
+    "Toughness.bbv_two_five",
+    "Toughness.bbv_nontraceable",
+    "Toughness.bbv_nonhamiltonian"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

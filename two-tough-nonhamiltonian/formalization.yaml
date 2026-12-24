@@ -1,0 +1,165 @@
+version: "v0.4"
+
+project:
+  name: "Not every 2-tough graph is Hamiltonian"
+  description: >-
+    A graph G is t-tough if |S| >= t c(G - S) for every set S of vertices
+    whose deletion leaves c(G - S) > 1 components. Bauer, Broersma and
+    Veldman (2000) refuted the conjecture that every 2-tough graph is
+    Hamiltonian, usually attributed to Chvátal. We give a Lean proof of
+    their result that for every epsilon > 0 there is a
+    (9/4 - epsilon)-tough graph without a Hamilton path. Their graphs
+    consist of m copies of an 8-vertex graph L, joined through two vertices
+    of each copy, and l further vertices adjacent to all others. We prove
+    that the toughness is (l + 4m)/(2m + 1) for l >= 2 and m >= 1, that
+    there is no Hamilton path if m >= 2l + 3, and that there is no Hamilton
+    cycle if l >= 1 and m >= 2l + 1. The case l = 2, m = 5 is a 2-tough
+    graph on 42 vertices without a Hamilton cycle. All these results are
+    due to Bauer, Broersma and Veldman. This project contributes the
+    formalization.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C45", "05C38", "05C42"]
+
+sources:
+  - title: "Not every 2-tough graph is Hamiltonian"
+    authors: ["D. Bauer", "H. J. Broersma", "H. J. Veldman"]
+    type: "paper"
+    id: "https://doi.org/10.1016/S0166-218X(99)00141-9"
+    location: "Discrete Applied Mathematics 99 (2000), 317–321, Sections 1 and 2, Theorems 3 and 4, Corollary 5, Remark 1"
+    relationship: "formalizes"
+    note: >-
+      Source of the definitions, the construction and all compared
+      results. We read this paper. The toughness proof follows the
+      paper. The proof that there is no Hamilton path or cycle uses the
+      same count of copies, but replaces the segment of the path inside a
+      copy by a local argument on predecessors and successors.
+  - title: "On Hamiltonian properties of 2-tough graphs"
+    authors: ["D. Bauer", "H. J. Broersma", "J. van den Heuvel", "H. J. Veldman"]
+    type: "paper"
+    location: "Journal of Graph Theory 18 (1994), 539–543"
+    relationship: "background"
+    note: >-
+      Earlier source of the construction from copies of a graph H, and of
+      most of the proof of Theorem 3, according to the 2000 paper. We did
+      not read this article.
+  - title: "Tough graphs and Hamiltonian circuits"
+    authors: ["V. Chvátal"]
+    type: "paper"
+    location: "Discrete Mathematics 5 (1973), 215–228"
+    relationship: "background"
+    note: >-
+      Introduced toughness and the conjecture that some constant toughness
+      implies a Hamilton cycle. We did not read this article and cite it
+      through the 2000 paper.
+  - title: "A Proof of Chvátal's Toughness Conjecture and Cycles of Consecutive Lengths"
+    authors: ["Guantao Chen", "Frederic Folz", "Songling Shan"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2612.22466v3"
+    location: "Section 1, discussion after Conjecture 1.1"
+    relationship: "background"
+    note: >-
+      Announces that a constant toughness suffices. We read only the
+      abstract and the passage of the introduction which cites the 2000
+      paper for the fact that any such constant is at least 9/4. We do not
+      use this preprint.
+
+related_formalizations:
+  - id: "https://github.com/RayVR/tsp-lean/blob/cf82b493dc43e9e2ed41c94f882b8b3e856c469e/ToughGraph.lean"
+    relationship: "independent"
+    note: >-
+      Defines the same graph on 42 vertices and proves a lower bound for
+      weights on its nonedges, for the travelling salesman problem. The
+      accompanying text says that the graph has toughness two and no
+      Hamilton cycle. We found no Lean proof of these two facts there, and
+      we do not use this code.
+  - id: "https://github.com/Altifina-Dev/chvatal-toughness/tree/b58499eaf96430f48b4f4937f251541e7b001300"
+    relationship: "independent"
+    note: >-
+      Lean development for the preprint of Chen, Folz and Shan. Its README
+      states that every 10^52-tough graph on at least three vertices is
+      Hamilton-connected. This is the opposite direction, and we do not
+      use this code.
+  - id: "PALOMAR-2026-12-15-000058"
+    relationship: "independent"
+    note: >-
+      Polylogarithmic toughness, Hamilton-connectedness, and spanning
+      linkages, by David Torcivia. Shows that toughness polylogarithmic in
+      the number of vertices implies Hamilton-connectedness. We read only
+      the registry entry and do not use this code.
+
+status:
+  scope: >-
+    Five theorems are compared: Corollary 5, Theorem 4, the example of
+    Remark 1 on 42 vertices, and the conditions which exclude Hamilton
+    paths and cycles. The last two are Theorem 3 and its variant for cycles
+    in Remark 1, for H = L only; the paper states them for every graph H
+    without a Hamilton path between x and y. We do not formalize Remark 2,
+    or Section 3 on chordal graphs. We claim no mathematical priority. We
+    found no earlier Lean proof in a limited search of Palomar and GitHub.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author selected the target and scope. AI assistance covered the
+    literature search, proof design, Lean implementation, debugging,
+    review, documentation and local verification.
+
+fidelity:
+  divergences: >-
+    The paper considers t-toughness for t >= 0; here t is any real number,
+    and for t <= 0 the condition always holds. The toughness of a graph is
+    not defined as a number: Theorem 4 is stated as the equivalence between
+    being t-tough and t <= (l + 4m)/(2m + 1). The graph L is given by its
+    list of edges, read from Fig. 1. Mathlib counts the graph on one vertex
+    as Hamiltonian; Corollary 5 also records that the graph has at least
+    three vertices. The variant for cycles assumes l >= 1, which the paper
+    does not write. The bound 9/4 - epsilon may be negative when epsilon is
+    large.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The definitions and statements were compared with the paper, including
+    Fig. 1. A separate automated review checked an earlier version with
+    rational t and epsilon, and derived the real version of Corollary 5
+    from it. A computation outside Lean, over all subsets of L, gave
+    toughness 2 for the graph on 42 vertices. Local comparison and two external kernels
+    accepted the proof. No independent human mathematical review is
+    claimed.
+
+alignment:
+  namespace: "Toughness"
+  statements:
+    - source: "Bauer, Broersma and Veldman, Corollary 5"
+      lean: "Toughness.exists_tough_nontraceable"
+      module: "Solution"
+      status: "proved"
+    - source: "Bauer, Broersma and Veldman, Theorem 4"
+      lean: "Toughness.bbv_tough_iff"
+      module: "Solution"
+      status: "proved"
+      note: "Stated as an equivalence for every real t."
+    - source: "Bauer, Broersma and Veldman, Remark 1, graph on 42 vertices"
+      lean: "Toughness.bbv_two_five"
+      module: "Solution"
+      status: "proved"
+    - source: "Bauer, Broersma and Veldman, Theorem 3"
+      lean: "Toughness.bbv_nontraceable"
+      module: "Solution"
+      status: "proved"
+      note: "Case H = L."
+    - source: "Bauer, Broersma and Veldman, Remark 1, variant of Theorem 3 for cycles"
+      lean: "Toughness.bbv_nonhamiltonian"
+      module: "Solution"
+      status: "proved"
+      note: "Case H = L, with l >= 1."
