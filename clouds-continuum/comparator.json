@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Clouds.komjath_schmerl",
+    "Clouds.komjath",
+    "Clouds.komjath_schmerl_general",
+    "Clouds.iUnion_ne_univ_of_collinear",
+    "Clouds.two_clouds_ne_univ"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

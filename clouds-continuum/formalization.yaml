@@ -1,0 +1,185 @@
+version: "v0.4"
+
+project:
+  name: "Three clouds cover the plane if and only if the continuum hypothesis holds"
+  description: >-
+    A cloud around a point a of the plane is a set that every line through a
+    meets in finitely many points. Komjáth proved that the continuum
+    hypothesis is equivalent to the statement that three clouds cover the
+    plane. We give a Lean proof of this equivalence and of its extension by
+    Komjáth and Schmerl: for every n at least 1, the continuum is at most
+    aleph_n if and only if n + 2 clouds cover the plane, and then clouds
+    around any n + 2 distinct noncollinear points do. The same is proved in
+    every real normed space of finite dimension at least 2. We also show that
+    finitely many clouds with collinear centers, and in particular two
+    clouds, never cover. The mathematics is known. The contribution is the
+    formalization.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.LO", "math.MG"]
+  msc2020: ["03E50", "03E05", "03E10", "51M05"]
+
+sources:
+  - title: "How many clouds cover the plane?"
+    authors: ["James H. Schmerl"]
+    type: "paper"
+    id: "https://doi.org/10.4064/fm177-3-2"
+    location: "Fund. Math. 177 (2003), 209–211. Theorems 1, 2 and 3"
+    relationship: "formalizes"
+    note: >-
+      Read in full. Source of the definition of a cloud, of the converse for
+      every n (Theorem 2), and of the statement for any distinct noncollinear
+      centers, which it attributes to Komjáth. Our proof of the converse
+      follows its projective map, written in coordinates. We do not formalize
+      Theorems 4 and 5, on circles and sprays.
+  - title: "Three clouds may cover the plane"
+    authors: ["Péter Komjáth"]
+    type: "paper"
+    id: "https://doi.org/10.1016/S0168-0072(01)00042-2"
+    location: "Ann. Pure Appl. Logic 109 (2001), 71–75"
+    relationship: "formalizes"
+    note: >-
+      Original source of clouds, of the equivalence for three clouds, and of
+      the direction from the continuum to clouds for every n. We could not
+      obtain this paper and did not read it. We cite its results through
+      Schmerl, Desrochers, Soukup and Soukup, and Andretta and Notaro.
+  - title: "Clouds in Higher Dimensions"
+    authors: ["Samuel Desrochers"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1910.06406v1"
+    location: "Theorems 1.1 and 1.3"
+    relationship: "formalizes"
+    note: >-
+      Read. States the theorem as the equivalence of three conditions
+      (Theorem 1.1) and extends it to R^N (Theorem 1.3). We prove the case of
+      higher dimension directly, without its reduction to the plane. We do
+      not formalize Theorem 1.4, on countably many clouds.
+  - title: "Infinite combinatorics plain and simple"
+    authors: ["Dániel T. Soukup", "Lajos Soukup"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1705.06195"
+    location: "J. Symb. Log. 83 (2018), 1247–1281. Section 6 and Theorem 6.2 of the arXiv version"
+    relationship: "adapts"
+    note: >-
+      We read Section 6. It states the equivalence and proves the direction
+      from the continuum to clouds, following Komjáth, with Davies trees and
+      centers of which no three are collinear. We replace the trees by an
+      induction on n that needs only that the centers are not all collinear.
+      It also observes that one or two clouds cannot cover the plane, with
+      the argument used here.
+  - title: "The breadth of constructibility degrees and definable Sierpiński's coverings"
+    authors: ["Alessandro Andretta", "Lorenzo Notaro"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2408.10182v2"
+    location: "Section 5.1, Theorem 20 and the remark after it"
+    relationship: "background"
+    note: >-
+      We read the part of Section 5.1 on clouds. It states, without proof,
+      that finitely many clouds with collinear centers do not cover the
+      plane. We do not formalize its Corollary 21, on the plane without a
+      line.
+  - title: "Sur une caractérisation des alephs"
+    authors: ["Casimir Kuratowski"]
+    type: "paper"
+    id: "https://doi.org/10.4064/fm-38-1-14-17"
+    location: "Fund. Math. 38 (1951), 14–17"
+    relationship: "background"
+    note: >-
+      Characterization of the sets with at most aleph_n elements by coverings
+      of a finite power. We prove the half that the converse needs. We did
+      not read the paper and cite it through Schmerl.
+
+related_formalizations:
+  - id: "https://github.com/liuhua3251/erdos-623-erdos-hajnal/tree/838f6131899fc74cd10b1f1bd26494010c0e6c62"
+    relationship: "independent"
+    note: >-
+      PALOMAR-2026-12-08-000007, on Erdős Problem 623. According to its
+      documentation it proves an indexed form of Kuratowski's construction
+      for sets with at most aleph_n elements. This is the opposite half to
+      the one proved here. We did not use this code.
+  - id: "https://github.com/EdwardAThomson/mathematics/tree/b9e34b9e6e060f3ee6bfab8bbb8fca32963460f8/continuum-hypothesis/lean"
+    relationship: "independent"
+    note: >-
+      According to its documentation it proves finite versions of the problem
+      for two and three clouds and Sierpiński's equivalence of the continuum
+      hypothesis with a decomposition of the plane. It does not contain the
+      theorem on clouds that cover the plane. We did not use this code.
+
+status:
+  scope: >-
+    Five theorems are compared. The main one is komjath_schmerl, and komjath
+    is the case of three clouds and the continuum hypothesis.
+    komjath_schmerl_general is the same theorem in real normed spaces of
+    finite dimension at least 2. The last two show that the centers cannot be
+    collinear and that two clouds never suffice. We do not treat coverings by
+    countably many clouds, circles, sprays or the plane without a line. The
+    theorems were known, and we claim no priority. We found no earlier formal
+    proof in a search of Palomar and GitHub, including ATLAS and Formal
+    Papers, on 24 December 2026. The search used keywords and was partial for
+    Isabelle, Rocq and Mizar.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author selected the target and scope. AI assistance covered the
+    literature search, proof design, Lean implementation, debugging, review,
+    documentation and local verification.
+
+fidelity:
+  divergences: >-
+    The plane is the Euclidean space of dimension 2 over the reals, and a
+    line is an affine subspace whose direction has dimension 1. In the second
+    condition of the main theorem the centers are arbitrary, so equal centers
+    are allowed. This makes the converse formally stronger. In the third
+    condition they are distinct and not all on one line, as in the sources.
+    The hypothesis that n is at least 1 is needed: for n = 0 the third
+    condition is vacuous and the other two are false. The general theorem is
+    stated for any norm on a real space of finite dimension, while Desrochers
+    states it for R^N.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Two separate AI-assisted reviews read the proofs, compared the statements
+    with the sources and rebuilt the proofs from scratch, before the files
+    were translated and arranged as this package. One of the reviewers had
+    also proposed the outline of the proof. After the arrangement, local
+    comparison and three kernels accepted the five theorems. No independent
+    human mathematical review is claimed.
+
+alignment:
+  namespace: "Clouds"
+  statements:
+    - source: "Desrochers, Theorem 1.1; Schmerl, Theorems 1 and 2"
+      lean: "Clouds.komjath_schmerl"
+      module: "Solution"
+      status: "proved"
+      note: "Equivalence of the three conditions for every n at least 1."
+    - source: "Komjáth (2001), as cited by Schmerl and Desrochers"
+      lean: "Clouds.komjath"
+      module: "Solution"
+      status: "proved"
+      note: "Three clouds cover the plane if and only if the continuum hypothesis holds."
+    - source: "Desrochers, Theorem 1.3"
+      lean: "Clouds.komjath_schmerl_general"
+      module: "Solution"
+      status: "proved"
+      note: "For every real normed space of finite dimension at least 2."
+    - source: "Andretta and Notaro, Section 5.1, remark after Theorem 20"
+      lean: "Clouds.iUnion_ne_univ_of_collinear"
+      module: "Solution"
+      status: "proved"
+      note: "For clouds, not for the sigma-clouds of the remark, and in every nontrivial real normed space."
+    - source: "Soukup and Soukup, Section 6"
+      lean: "Clouds.two_clouds_ne_univ"
+      module: "Solution"
+      status: "proved"
+      note: "Two clouds never cover. The case of one cloud follows by repeating it."
