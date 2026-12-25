@@ -1,0 +1,213 @@
+version: "v0.4"
+
+project:
+  name: "Danielewski surfaces and the cancellation problem"
+  description: >-
+    For a complex polynomial P of degree at least 2 with simple roots, the
+    surfaces x^n y = P(z) with different exponents n at least 1 are not
+    isomorphic, but their products with a line are. The case of x y = z^2 - 1
+    and x^2 y = z^2 - 1 is the counterexample of Danielewski (1989) to the
+    generalized cancellation problem. We give a Lean proof in terms of
+    coordinate rings, and compute the Makar-Limanov invariant of these
+    surfaces: it is C[x] for n at least 2, and C for n = 1. The proof that the
+    surfaces are not isomorphic is an elementary variant of the method of
+    Makar-Limanov. The mathematics is known. The contribution is the
+    formalization.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.AG", "math.AC"]
+  msc2020: ["14R10", "13N15", "14R20"]
+
+sources:
+  - title: "Isomorphisms between cylinders over Danielewski surfaces"
+    authors: ["Lucy Moser-Jauslin", "Pierre-Marie Poloni"]
+    type: "paper"
+    id: "https://doi.org/10.1007/s13366-020-00548-x"
+    location: "Beitr. Algebra Geom. 62 (2021), 755–771. Sections 1, 2.2 and 5.1, and Proposition 5.2.1"
+    relationship: "formalizes"
+    note: >-
+      Proposition 5.2.1 gives explicit isomorphisms between the cylinders over
+      x^n y = P(z) and x^m y = Q(z) when P and Q have simple roots and the same
+      degree. We formalize the statement for P = Q. We compose isomorphisms
+      between consecutive exponents. For exponents 1 and 2 our isomorphism is
+      the one in Section 5.1. For z^2 - 1 the authors attribute it to Russell,
+      citing Shpilrain and Yu (J. Algebra 251 (2002), 295–307), which we did
+      not read. The introduction attributes the original family
+      x^n y = z^2 - 1 to Danielewski. We read these parts in
+      arXiv:2002.12202v1.
+  - title: "Classification(s) of Danielewski hypersurfaces"
+    authors: ["Pierre-Marie Poloni"]
+    type: "paper"
+    id: "https://doi.org/10.1007/s00031-011-9146-5"
+    location: "Transform. Groups 16 (2011), 579–597. Section 1 and Theorem 3.1"
+    relationship: "formalizes"
+    note: >-
+      Theorem 3.1 states the values of the Makar-Limanov invariant for the more
+      general equations x^n y = Q(x, z) and outlines the proof of
+      Makar-Limanov. The introduction surveys who proved each result on
+      isomorphism classes. We read these parts in arXiv:0912.3241v1. We
+      formalize only the case in which Q does not depend on x.
+  - title: "On automorphisms of Danielewski surfaces"
+    authors: ["Anthony J. Crachiola"]
+    type: "paper"
+    id: "https://doi.org/10.1090/S1056-3911-05-00414-5"
+    location: "J. Algebraic Geom. 15 (2006), 111–132. Sections 3 and 5"
+    relationship: "background"
+    note: >-
+      Treats x^n y = z^2 + h(x) z over any field with exponential maps and
+      filtrations, and gives algebraic formulas for some cylinders. We read
+      most of arXiv:math/0406415. Our formulas for the cylinders started from
+      those of Section 5.
+  - title: "On the cancellation problem and automorphism groups of affine algebraic varieties"
+    authors: ["Włodzimierz Danielewski"]
+    type: "other"
+    location: "Preprint, Warsaw, 1989"
+    relationship: "independently-proves"
+    note: >-
+      Original source of the counterexample. It was not published. We did not
+      read it and cite it through Poloni, Crachiola, and Moser-Jauslin and
+      Poloni.
+  - title: "On complex affine surfaces with C+-action"
+    authors: ["Karl-Heinz Fieseler"]
+    type: "paper"
+    id: "https://doi.org/10.1007/BF02564471"
+    location: "Comment. Math. Helv. 69 (1994), 5–27"
+    relationship: "independently-proves"
+    note: >-
+      Poloni attributes to this paper that x^n y = z(z - 1) and
+      x^m y = z(z - 1) are not isomorphic for all n different from m. We did
+      not read it.
+      Moser-Jauslin and Poloni attribute the whole family to Danielewski.
+  - title: "On the group of automorphisms of a surface x^n y = P(z)"
+    authors: ["Leonid Makar-Limanov"]
+    type: "paper"
+    id: "https://doi.org/10.1007/BF02802499"
+    location: "Israel J. Math. 121 (2001), 113–123"
+    relationship: "independently-proves"
+    note: >-
+      Origin of the method. According to Poloni, it finds the kernels of the
+      locally nilpotent derivations and the isomorphism classes of the surfaces
+      x^n y = P(z) for n at least 2. We did not read it and know its proof
+      through the outline of Poloni.
+  - title: "Locally nilpotent derivations and Danielewski surfaces"
+    authors: ["Daniel Daigle"]
+    type: "paper"
+    location: "Osaka J. Math. 41 (2004), 37–80"
+    relationship: "independently-proves"
+    note: >-
+      According to Poloni, extends the classification of Makar-Limanov to all
+      exponents n at least 1. We did not read it.
+
+related_formalizations:
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/02ed0eed30e07b9aae60f311bdb2ac9935d85b08/proofs/mo-464499.lean"
+    relationship: "independent"
+    note: >-
+      Earlier Lean proof that the cylinders over x y = z(z - 1) and
+      x^2 y = z(z - 1) are isomorphic, as an auxiliary result on points of C^4.
+      Its isomorphism is the case P = z(z - 1) of ours, for exponents 1 and 2.
+      The file does not state that the surfaces are not isomorphic. We read it
+      and did not use its code.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/61033e07ef5f6c230e0cec97e00d37dc893540e3/PaperLib/AlgebraicGeometry/AffineSurfaceFibration/MakarLimanov.lean"
+    relationship: "independent"
+    note: >-
+      Definition of the Makar-Limanov invariant and its transport by
+      isomorphisms. We did not use this code.
+  - id: "https://github.com/TauCetiProject/TauCetiRoadmap/tree/37fddd3f5d15ba749925a0504c7faa5452cb744c/TauCetiRoadmap/LocallyNilpotentDerivationsAndExponentialMaps"
+    relationship: "other"
+    note: >-
+      Plan for a formal theory of locally nilpotent derivations and exponential
+      maps. Section 4.5 plans the Makar-Limanov invariant of
+      x^n y = z^2 + h(x) z with h(0) nonzero, over any field, and the
+      non-isomorphism of the surfaces with n = 1 and n at least 2. It leaves out
+      the isomorphism of cylinders. None of Section 4.5 was done when we
+      consulted it on 25 December 2026.
+
+status:
+  scope: >-
+    Six theorems are compared. The main one is danielewski_surfaces, which
+    combines cylinders and exponent_eq. The theorem danielewski is the original
+    example, written without the polynomial P. Two theorems compute the
+    Makar-Limanov invariant. The base field is the field of complex numbers.
+    We do not classify the surfaces with the same exponent, and we do not treat
+    cylinders over two different polynomials or equations x^n y = Q(x, z). The
+    theorems were known, and we claim no priority.
+    We found no earlier formal proof of the non-isomorphism, or of the
+    Makar-Limanov invariant of these surfaces, in a search of Palomar, ATLAS,
+    Formal Papers, TauCeti, Left to Solve and GitHub on 25 December 2026. The
+    search was partial on ATLAS, TauCeti, GitHub, the Archive of Formal Proofs,
+    Rocq and Mizar.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author selected the target and scope. AI assistance covered the
+    literature search, proof design, Lean implementation, debugging, review,
+    documentation and local verification.
+
+fidelity:
+  divergences: >-
+    A surface is represented by its coordinate ring, the quotient of C[x, y, z]
+    by the ideal of the equation, and isomorphisms are isomorphisms of
+    C-algebras. The product with a line is represented by the ring of
+    polynomials in one variable over the coordinate ring. The statements
+    therefore do not mention varieties or schemes. The hypothesis that P has
+    simple roots is Polynomial.Separable. The sources state the
+    non-isomorphism as part of a classification. We state only that isomorphic
+    surfaces have equal exponents, for two polynomials P and Q that may differ.
+    The Makar-Limanov invariant is defined as a subalgebra, by the condition
+    that every locally nilpotent derivation vanishes on the element.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    A separate AI-assisted review read all the Lean files of this package,
+    rebuilt them in a copy and checked the axioms of the six theorems. It
+    derived restatements of four theorems that do not use the definitions of
+    the package, and compared the statements and the metadata with the sources
+    listed as read. The same reviewer had earlier reviewed the case
+    z^2 - 1 and proposed the extension to P(z) with an outline of its proof.
+    Local Comparator, run without its sandbox, accepted the six theorems with
+    Lean's kernel, con-ron and NanoDa. No independent human mathematical
+    review is claimed.
+
+alignment:
+  namespace: "DanielewskiSurfaces"
+  statements:
+    - source: "Moser-Jauslin and Poloni, Proposition 5.2.1, case P = Q"
+      lean: "DanielewskiSurfaces.cylinders"
+      module: "Solution"
+      status: "proved"
+      note: "The cylinders over x^n y = P(z) are isomorphic for all n at least 1."
+    - source: "Makar-Limanov (2001) and Daigle (2004), as cited by Poloni, Section 1"
+      lean: "DanielewskiSurfaces.exponent_eq"
+      module: "Solution"
+      status: "proved"
+      note: "Only the equality of the exponents, for polynomials with simple roots."
+    - source: "Danielewski (1989) and Fieseler (1994), as cited by Poloni, for general P"
+      lean: "DanielewskiSurfaces.danielewski_surfaces"
+      module: "Solution"
+      status: "proved"
+      note: "Combines the two previous statements."
+    - source: "Danielewski (1989), as cited by Moser-Jauslin and Poloni, Section 1"
+      lean: "DanielewskiSurfaces.danielewski"
+      module: "Solution"
+      status: "proved"
+      note: "The surfaces x y = z^2 - 1 and x^2 y = z^2 - 1."
+    - source: "Poloni, Theorem 3.1, case n at least 2 and Q independent of x"
+      lean: "DanielewskiSurfaces.makarLimanov_coord"
+      module: "Solution"
+      status: "proved"
+      note: "The polynomial P may have multiple roots."
+    - source: "Poloni, Theorem 3.1, case n = 1"
+      lean: "DanielewskiSurfaces.makarLimanov_coord_one"
+      module: "Solution"
+      status: "proved"
+      note: "Stated for every nonconstant P. Poloni assumes degree at least 2. In degree 1 the surface is a plane."

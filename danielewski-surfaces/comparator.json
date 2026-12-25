@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DanielewskiSurfaces.cylinders",
+    "DanielewskiSurfaces.exponent_eq",
+    "DanielewskiSurfaces.danielewski_surfaces",
+    "DanielewskiSurfaces.danielewski",
+    "DanielewskiSurfaces.makarLimanov_coord",
+    "DanielewskiSurfaces.makarLimanov_coord_one"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
