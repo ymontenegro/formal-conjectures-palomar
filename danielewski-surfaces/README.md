@@ -59,7 +59,10 @@ The mathematics is known, and we claim no priority. The example is due to
 Danielewski, in an unpublished preprint. Poloni
 [attributes](https://doi.org/10.1007/s00031-011-9146-5) the case of all exponents
 for $z(z-1)$ to Fieseler, and the classification of the surfaces $x^ny=P(z)$ to
-Makar-Limanov for $n\ge2$ and Daigle for $n\ge1$. Explicit isomorphisms of the
+Makar-Limanov for $n\ge2$ and Daigle for $n\ge1$. Remark 1.5 of
+[Fieseler](https://doi.org/10.1007/BF02564471) gives the general reason why the
+cylinders are isomorphic, and Lemma 2.10 of [Daigle](https://doi.org/10.18910/7758)
+treats the case $n=1$. Explicit isomorphisms of the
 cylinders, also for two polynomials of the same degree, are in
 [Moser-Jauslin and Poloni](https://doi.org/10.1007/s13366-020-00548-x).
 

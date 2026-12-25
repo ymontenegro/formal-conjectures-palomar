@@ -34,8 +34,8 @@ sources:
       degree. We formalize the statement for P = Q. We compose isomorphisms
       between consecutive exponents. For exponents 1 and 2 our isomorphism is
       the one in Section 5.1. For z^2 - 1 the authors attribute it to Russell,
-      citing Shpilrain and Yu (J. Algebra 251 (2002), 295–307), which we did
-      not read. The introduction attributes the original family
+      citing Shpilrain and Yu (J. Algebra 251 (2002), 295–307), whose Remark
+      3.1 confirms this in arXiv:math/0110324. The introduction attributes the original family
       x^n y = z^2 - 1 to Danielewski. We read these parts in
       arXiv:2002.12202v1.
   - title: "Classification(s) of Danielewski hypersurfaces"
@@ -74,12 +74,16 @@ sources:
     authors: ["Karl-Heinz Fieseler"]
     type: "paper"
     id: "https://doi.org/10.1007/BF02564471"
-    location: "Comment. Math. Helv. 69 (1994), 5–27"
+    location: "Comment. Math. Helv. 69 (1994), 5–27. Remark 1.5 and Theorems 2.4 and 2.5"
     relationship: "independently-proves"
     note: >-
       Poloni attributes to this paper that x^n y = z(z - 1) and
-      x^m y = z(z - 1) are not isomorphic for all n different from m. We did
-      not read it.
+      x^m y = z(z - 1) are not isomorphic for all n different from m. Remark
+      1.5 proves that affine total spaces of principal bundles of the additive
+      group over the same base have isomorphic cylinders, and says that this is
+      basic for the examples of Danielewski. Theorems 2.4 and 2.5 compute the
+      first homology at infinity, which distinguishes such surfaces. We read
+      pages 5–6, 9–11 and 23–26. Our proof is algebraic and different.
       Moser-Jauslin and Poloni attribute the whole family to Danielewski.
   - title: "On the group of automorphisms of a surface x^n y = P(z)"
     authors: ["Leonid Makar-Limanov"]
@@ -88,18 +92,24 @@ sources:
     location: "Israel J. Math. 121 (2001), 113–123"
     relationship: "independently-proves"
     note: >-
-      Origin of the method. According to Poloni, it finds the kernels of the
-      locally nilpotent derivations and the isomorphism classes of the surfaces
-      x^n y = P(z) for n at least 2. We did not read it and know its proof
-      through the outline of Poloni.
+      Origin of the method. It finds the locally nilpotent derivations and the
+      invariant for n at least 2 and P of degree at least 2, with multiple
+      roots allowed, and Theorem 2 classifies these surfaces. We read the
+      introduction and passages of pages 119–122 in the public text of the
+      author's copy, and know the rest of the proof through the outline of
+      Poloni.
   - title: "Locally nilpotent derivations and Danielewski surfaces"
     authors: ["Daniel Daigle"]
     type: "paper"
-    location: "Osaka J. Math. 41 (2004), 37–80"
+    id: "https://doi.org/10.18910/7758"
+    location: "Osaka J. Math. 41 (2004), 37–80. Lemma 2.10"
     relationship: "independently-proves"
     note: >-
-      According to Poloni, extends the classification of Makar-Limanov to all
-      exponents n at least 1. We did not read it.
+      Lemma 2.10 classifies the surfaces x y = P(z) over any field of
+      characteristic zero, up to an affine change of z and a nonzero factor of
+      P. This is the case n = 1. Poloni attributes to this paper the extension
+      of the classification of Makar-Limanov to all exponents n at least 1. We
+      read pages 37–38, 43 and 52–55.
 
 related_formalizations:
   - id: "https://github.com/lefttosolve2/open-math-agents/blob/02ed0eed30e07b9aae60f311bdb2ac9935d85b08/proofs/mo-464499.lean"
@@ -172,7 +182,9 @@ review:
     rebuilt them in a copy and checked the axioms of the six theorems. It
     derived restatements of four theorems that do not use the definitions of
     the package, and compared the statements and the metadata with the sources
-    listed as read. The same reviewer had earlier reviewed the case
+    listed as read. The papers of Fieseler, Makar-Limanov, Daigle, and Shpilrain
+    and Yu were consulted later, in a separate AI-assisted search of the
+    literature. The same reviewer had earlier reviewed the case
     z^2 - 1 and proposed the extension to P(z) with an outline of its proof.
     Local Comparator, run without its sandbox, accepted the six theorems with
     Lean's kernel, con-ron and NanoDa. No independent human mathematical
@@ -186,12 +198,12 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "The cylinders over x^n y = P(z) are isomorphic for all n at least 1."
-    - source: "Makar-Limanov (2001) and Daigle (2004), as cited by Poloni, Section 1"
+    - source: "Makar-Limanov (2001), Theorem 2, for n, m at least 2; Poloni, Section 1, for all exponents"
       lean: "DanielewskiSurfaces.exponent_eq"
       module: "Solution"
       status: "proved"
       note: "Only the equality of the exponents, for polynomials with simple roots."
-    - source: "Danielewski (1989) and Fieseler (1994), as cited by Poloni, for general P"
+    - source: "Moser-Jauslin and Poloni, Proposition 5.2.1, case P = Q, with the sources of exponent_eq"
       lean: "DanielewskiSurfaces.danielewski_surfaces"
       module: "Solution"
       status: "proved"
