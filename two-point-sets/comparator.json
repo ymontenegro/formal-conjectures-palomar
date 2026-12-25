@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "TwoPointSets.extension_prescribed",
+    "TwoPointSets.extension",
+    "TwoPointSets.mazurkiewicz",
+    "TwoPointSets.exists_not_extendable",
+    "TwoPointSets.no_one_point_set",
+    "TwoPointSets.extension_prescribed_one",
+    "TwoPointSets.exists_curve_prescribed",
+    "TwoPointSets.exists_curve_two"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

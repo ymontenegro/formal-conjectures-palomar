@@ -1,0 +1,205 @@
+version: "v0.4"
+
+project:
+  name: "Two-point sets of Mazurkiewicz and prescribed intersections with lines"
+  description: >-
+    Mazurkiewicz proved in 1914 that some subset of the plane meets every
+    line in exactly two points. Bagemihl and Erdős (1955) prescribed for each
+    line its own cardinal between 2 and the continuum. We give a Lean proof
+    of this theorem that also starts from any set with fewer than continuum
+    many points that does not exceed the prescribed cardinals. The case of
+    the constant 2 says that every partial two-point set with fewer than
+    continuum many points extends to a two-point set. We show that this
+    bound is needed: the unit circle does not extend. We also prove a version
+    in which the cardinal 1 is allowed on some lines, and obtain a function
+    from the reals to the reals whose graph meets every nonvertical line in
+    exactly two points. The mathematics is known. The contribution is the
+    formalization.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.LO", "math.GN", "math.MG"]
+  msc2020: ["03E75", "03E10", "51M04"]
+
+sources:
+  - title: "Intersections of prescribed power, type, or measure"
+    authors: ["Frederick Bagemihl", "Paul Erdős"]
+    type: "paper"
+    id: "https://doi.org/10.4064/fm-41-1-57-67"
+    location: "Fund. Math. 41 (1955), 57–67. Theorem 1 and Corollaries 1, 2 and 3"
+    relationship: "formalizes"
+    note: >-
+      Source of the main statement (Corollary 1, without an initial set) and of
+      the statements with the cardinal 1 (Corollaries 2 and 3). We read the
+      copy at https://users.renyi.hu/~p_erdos/1954-02.pdf. Corollary 2 is
+      formalized with the convention explained under fidelity. We do not
+      formalize the abstract Theorem 1 or the results on order types and
+      measure.
+  - title: "Hausdorff measures and two point set extensions"
+    authors: ["Jan J. Dijkstra", "Kenneth Kunen", "Jan van Mill"]
+    type: "paper"
+    id: "https://doi.org/10.4064/fm-157-1-43-60"
+    location: "Fund. Math. 157 (1998), 43–60. Section 1"
+    relationship: "formalizes"
+    note: >-
+      States that every partial two-point set with fewer than continuum many
+      points is extendable, and attributes it to the proof of Mazurkiewicz.
+      Gives the circle as the standard example of a partial two-point set
+      that is not extendable. We read the parts on these statements. The
+      results on measures are not formalized.
+  - title: "Three-point sets"
+    authors: ["Khalid Bouhjar", "Jan J. Dijkstra", "Jan van Mill"]
+    type: "paper"
+    id: "https://doi.org/10.1016/S0166-8641(99)00232-1"
+    location: "Topology Appl. 112 (2001), 215–227. Sections 1 and 5"
+    relationship: "background"
+    note: >-
+      Says that the extension of partial n-point sets with fewer than
+      continuum many points is implicit in the proof of Mazurkiewicz. We read
+      the parts on this statement.
+  - title: "On Mazurkiewicz sets"
+    authors: ["Marta N. Charatonik", "Włodzimierz J. Charatonik"]
+    type: "paper"
+    location: "Comment. Math. Univ. Carolin. 41 (2000), 817–819"
+    relationship: "background"
+    note: >-
+      Transfinite construction of a two-point set with additional
+      properties. We read it and took from it the outline of the recursion.
+  - title: "O pewnej mnogości płaskiej, która ma z każdą prostą dwa i tylko dwa punkty wspólne"
+    authors: ["Stefan Mazurkiewicz"]
+    type: "paper"
+    location: >-
+      C. R. Soc. Sci. Varsovie 7 (1914), 382–384. French translation in
+      Travaux de topologie et ses applications, PWN, Warsaw, 1969, 46–47
+    relationship: "independently-proves"
+    note: >-
+      Original source of the existence of a two-point set. We did not read it
+      and cite it through Bouhjar, Dijkstra and van Mill.
+  - title: "A theorem on intersections of prescribed cardinality"
+    authors: ["Frederick Bagemihl"]
+    type: "paper"
+    id: "https://doi.org/10.2307/1969417"
+    location: "Ann. of Math. (2) 55 (1952), 34–37"
+    relationship: "independently-proves"
+    note: >-
+      Earlier version of the theorem with prescribed cardinals, under an
+      additional condition on their sums. We did not read it and cite it
+      through Bagemihl and Erdős.
+  - title: "Une généralisation des théorèmes de S. Mazurkiewicz et F. Bagemihl"
+    authors: ["Wacław Sierpiński"]
+    type: "paper"
+    id: "https://doi.org/10.4064/fm-40-1-1-2"
+    location: "Fund. Math. 40 (1953), 1–2"
+    relationship: "independently-proves"
+    note: >-
+      Independent proof of Corollary 1 of Bagemihl and Erdős, according to
+      them. We did not read it.
+
+related_formalizations:
+  - id: "https://github.com/DRMacIver/topology-by-example/blob/bc1c08a364f3d55beca7e2b637ebbd1035ff1ab9/lean/TopologyByExample/OpenProblems/Resolved/Opit1MobiOrderedCpMauldin.lean"
+    relationship: "independent"
+    note: >-
+      Uses definitions of two-point sets and partial two-point sets from the
+      same repository, and proves in Lean that some compact partial two-point
+      set does not extend. It does not prove that two-point sets exist. We did
+      not use this code.
+
+status:
+  scope: >-
+    Eight theorems are compared. The main one is extension_prescribed. Its
+    consequences extension and mazurkiewicz are the case of the constant 2.
+    Two theorems show that hypotheses are needed: exists_not_extendable and
+    no_one_point_set. The last three allow the cardinal 1 on some lines and
+    give functions with prescribed intersections. The library also has the
+    main theorem for affine spaces over an infinite field with at most as
+    many points as the field. The proof uses the axiom of choice and gives no
+    explicit set, and nothing is proved about Borel sets. The theorems and
+    the method were known, and we claim no priority. We did not find the
+    combination of prescribed cardinals and an initial set stated in the
+    sources that we read. We found no earlier formal proof in a search of
+    Palomar, ATLAS, Formal Papers and GitHub on 24 December 2026. The search
+    was partial on GitHub, Rocq, Mizar and the Archive of Formal Proofs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author selected the target and scope. AI assistance covered the
+    literature search, proof design, Lean implementation, debugging, review,
+    documentation and local verification.
+
+fidelity:
+  divergences: >-
+    The plane is the Euclidean space of dimension 2 over the reals, and a line
+    is an affine subspace whose direction has dimension 1. The main theorem
+    adds an initial set to Corollary 1 of Bagemihl and Erdős. Corollary 2 of
+    that paper associates with each point p a set S_p of f_p lines through p
+    and allows the cardinal 1 on the union S' of these sets. We read S_p as the
+    set of all lines of S' through p. This is how the paper applies the
+    corollary: for Corollary 3 it takes S' to be the set of all vertical lines
+    and obtains f_p = 1. In extension_prescribed_one the hypothesis counts only
+    the lines of cardinal 1 through each point, and there is an initial set.
+    The theorem fails_for_assigned_lines in TwoPointSets.Ones shows why the
+    count must include all such lines. In Corollary 3 we write a nonvertical
+    line as y = m x + b and count the solutions x of f x = m x + b.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    A separate AI-assisted review read the proofs, compared the statements with
+    the sources and rebuilt the original development, first for the first five
+    theorems and later for the last three. It then checked in Lean that the
+    eight statements of this package agree with the reviewed ones, and that
+    Lean's kernel, con-ron and NanoDa accept the package. Local Comparator, run
+    without its sandbox, accepted all eight. No independent human mathematical
+    review is claimed.
+
+alignment:
+  namespace: "TwoPointSets"
+  statements:
+    - source: "Bagemihl and Erdős, Corollary 1"
+      lean: "TwoPointSets.extension_prescribed"
+      module: "Solution"
+      status: "proved"
+      note: "The corollary is the case of the empty initial set."
+    - source: "Dijkstra, Kunen and van Mill, Section 1, attributed to Mazurkiewicz"
+      lean: "TwoPointSets.extension"
+      module: "Solution"
+      status: "proved"
+      note: "Partial two-point sets with fewer than continuum many points are extendable."
+    - source: "Mazurkiewicz (1914), as cited by Bouhjar, Dijkstra and van Mill"
+      lean: "TwoPointSets.mazurkiewicz"
+      module: "Solution"
+      status: "proved"
+      note: "Existence of a two-point set."
+    - source: "Dijkstra, Kunen and van Mill, Section 1, example of the circle"
+      lean: "TwoPointSets.exists_not_extendable"
+      module: "Solution"
+      status: "proved"
+      note: "The proof uses the unit circle."
+    - source: "Elementary remark: there is no one-point set"
+      lean: "TwoPointSets.no_one_point_set"
+      module: "Solution"
+      status: "proved"
+      note: "Shows that the lower bound 2 cannot be replaced by 1 on all lines."
+    - source: "Bagemihl and Erdős, Corollary 2, with S_p the set of all lines of S' through p"
+      lean: "TwoPointSets.extension_prescribed_one"
+      module: "Solution"
+      status: "proved"
+      note: "With an initial set. The hypothesis counts only the lines of cardinal 1."
+    - source: "Bagemihl and Erdős, Corollary 3"
+      lean: "TwoPointSets.exists_curve_prescribed"
+      module: "Solution"
+      status: "proved"
+      note: "A curve is the graph of a function from the reals to the reals."
+    - source: "Bagemihl and Erdős, Corollary 3, constant 2"
+      lean: "TwoPointSets.exists_curve_two"
+      module: "Solution"
+      status: "proved"
+      note: "The graph meets every nonvertical line in exactly two points."
