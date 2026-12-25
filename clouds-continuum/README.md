@@ -31,6 +31,7 @@ measures the size of the continuum by the number of clouds needed.
    initial segments have at most $\aleph_{n-1}$ elements, and close each segment
    under adding all the lines of $x$ when it has two of them. In the layer where
    this first happens, $x$ has at least $n+1$ lines, and the layers are disjoint.
+   This is the induction in Komjáth's paper.
 3. The cloud around $a$ contains the points whose chosen line passes through $a$.
    A line through two centers misses some other center and is added
    [to its cloud](CloudsContinuum/Cover.lean).
@@ -55,9 +56,10 @@ The mathematics is known, and we claim no priority. The contribution is the
 formalization.
 
 - P. Komjáth, *Three clouds may cover the plane*, Ann. Pure Appl. Logic 109
-  (2001), 71–75. **We could not obtain this paper.** We cite it through Schmerl,
-  Desrochers, Soukup and Soukup, and Andretta and Notaro. According to them it
-  proves the direction to clouds for every $n$ and the converse for $n=1$.
+  (2001), 71–75, read in the [author's version](https://kope.web.elte.hu/html/pprs.html).
+  The definition of a cloud, the direction to clouds for every $n$ (Theorems 1
+  and 1′) and the converse for $n=1$ (Theorem 2). The proof of the first
+  direction here follows its induction, with lines in place of half-lines.
 - J. H. Schmerl, *How many clouds cover the plane?*, Fund. Math. 177 (2003),
   209–211. The converse for every $n$.
 - S. Desrochers, [*Clouds in Higher Dimensions*](https://arxiv.org/abs/1910.06406).

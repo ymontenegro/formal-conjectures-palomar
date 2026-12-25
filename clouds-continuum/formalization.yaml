@@ -43,9 +43,12 @@ sources:
     relationship: "formalizes"
     note: >-
       Original source of clouds, of the equivalence for three clouds, and of
-      the direction from the continuum to clouds for every n. We could not
-      obtain this paper and did not read it. We cite its results through
-      Schmerl, Desrochers, Soukup and Soukup, and Andretta and Notaro.
+      the direction from the continuum to clouds for every n (Theorems 1, 1'
+      and 2). Read in the author's version, dated 29 January 2001, at
+      https://kope.web.elte.hu/html/pprs.html. Our proof of the direction to
+      clouds follows the induction of its Theorem 1', with lines in place of
+      half-lines. For the converse we follow Schmerl, whose argument covers
+      every n. We do not formalize Theorem 3, on circles.
   - title: "Clouds in Higher Dimensions"
     authors: ["Samuel Desrochers"]
     type: "paper"
@@ -66,8 +69,9 @@ sources:
     note: >-
       We read Section 6. It states the equivalence and proves the direction
       from the continuum to clouds, following Komjáth, with Davies trees and
-      centers of which no three are collinear. We replace the trees by an
-      induction on n that needs only that the centers are not all collinear.
+      centers of which no three are collinear. We use the induction of
+      Komjáth's paper instead, which needs only that the centers are not all
+      collinear.
       It also observes that one or two clouds cannot cover the plane, with
       the argument used here.
   - title: "The breadth of constructibility degrees and definable Sierpiński's coverings"
