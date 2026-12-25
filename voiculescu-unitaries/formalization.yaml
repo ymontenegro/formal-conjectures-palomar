@@ -1,0 +1,206 @@
+version: "v0.4"
+
+project:
+  name: "The distance from the unitaries of Voiculescu to commuting unitaries"
+  description: >-
+    The cyclic shift S and the clock matrix Omega = diag(1, w, ..., w^(n-1)),
+    with w = exp(2 pi i/n), are unitary matrices of size n whose commutator has
+    operator norm 2 sin(pi/n). They almost commute when n is large, but
+    Voiculescu (1983) proved that they stay away from all pairs of commuting
+    unitaries. We give a Lean proof that, for n at least 2, the minimum of
+    ||U - S|| + ||V - Omega|| over all pairs of commuting unitaries U, V is
+    exactly 2 cos(pi/(2n)), attained at U = V = S. It follows that no
+    dimension-free version of Lin's theorem holds for pairs of unitaries. The
+    lower bound for n at least 3 is due to Loring (2014). The exact value
+    appears in a preprint of December 2026. The mathematics is known. The
+    contribution is the formalization.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.OA", "math.FA"]
+  msc2020: ["15A60", "47A55", "46L05"]
+
+sources:
+  - title: "Quantitative K-theory related to spin Chern numbers"
+    authors: ["Terry A. Loring"]
+    type: "paper"
+    id: "https://doi.org/10.3842/SIGMA.2014.077"
+    location: "SIGMA 10 (2014), 077. Section 2, Theorem 2.3 and Proposition 2.5"
+    relationship: "independently-proves"
+    note: >-
+      Theorem 2.3 bounds the distance from commuting unitaries for every pair
+      of unitaries whose commutator has norm d < 2 and whose winding number
+      invariant is not zero. For the shift and the clock matrix, d is
+      2 sin(pi/n) and the bound is 2 cos(pi/(2n)), for n at least 3. The proof
+      of Proposition 2.5 contains the inequality between arcs that we prove.
+      We formalize only the case of these two matrices, by a different proof:
+      Loring follows analytic paths of eigenvalues. We did not find in
+      Section 2 that the bound is attained. We read Section 2 in
+      arXiv:1302.0349.
+  - title: "Voiculescu's clock and shift matrices have asymptotic commuting distance one"
+    contributors:
+      - name: "Floris Alderliefste"
+        role: "contributor of the preprint"
+    type: "preprint"
+    id: "https://hexagonmath.org/2612.01180v1"
+    location: "Hexagon preprint hexagon:2612.01180v1, 9 December 2026. Theorem 1.1 and Proposition 3.2"
+    relationship: "formalizes"
+    note: >-
+      Theorem 1.1 contains our main theorem, with n = 2 and the equality case,
+      and also the distances to commuting normal and arbitrary matrices, which
+      we do not treat. It credits the unitary lower bound for n at least 3 to
+      Loring. The preprint declares that its text is primarily AI-generated and
+      that no human has checked it. Our factorization is close to the one in
+      its Proposition 3.2: both write the commutation of U and V as a relation
+      Q = w P between two products of conjugated factors, and both add angles
+      by the triangle inequality. The end of the argument differs. The
+      preprint compares traces of logarithms and counts an eigenvalue that
+      crosses the branch cut. We use two homotopies and a winding number. Our
+      Lean proof was written before we read the preprint, but after a
+      review had pointed out its argument with traces and logarithms.
+  - title: "Almost commuting matrices, localized Wannier functions, and the quantum Hall effect"
+    authors: ["Matthew B. Hastings", "Terry A. Loring"]
+    type: "paper"
+    id: "https://doi.org/10.1063/1.3274817"
+    location: "J. Math. Phys. 51 (2010), 015214. Section 4"
+    relationship: "formalizes"
+    note: >-
+      States the lower bound 2(1 - sin(pi/n)) for the same sum of distances,
+      with the diagonal matrix diag(w, w^2, ..., w^n). Our theorem
+      two_cos_le_source gives a larger lower bound for this matrix. The
+      formalization started from this section. We read it in
+      arXiv:0910.5490v1 and could not consult the journal version.
+  - title: "Almost commuting unitary matrices"
+    authors: ["Ruy Exel", "Terry A. Loring"]
+    type: "paper"
+    id: "https://doi.org/10.1090/S0002-9939-1989-0975641-9"
+    location: "Proc. Amer. Math. Soc. 106 (1989), 913–915"
+    relationship: "background"
+    note: >-
+      Elementary proof, with the winding number of a loop of determinants, that
+      the shift and the clock matrix stay away from all pairs of commuting
+      matrices, unitary or not, for n at least 7. Our proof also uses winding
+      numbers of determinants, but treats only commuting unitaries. This paper was read
+      during the review of the project.
+  - title: "Asymptotically commuting finite rank unitary operators without commuting approximants"
+    authors: ["Dan Voiculescu"]
+    type: "paper"
+    id: "https://acta.bibl.u-szeged.hu/14910/1/math_045_429-431.pdf"
+    location: "Acta Sci. Math. (Szeged) 45 (1983), 429–431. Proposition"
+    relationship: "independently-proves"
+    note: >-
+      Original source of the example and of the qualitative theorem. The
+      proposition says that the commutators of the shift and the clock matrix
+      tend to 0, and that no commuting unitaries approximate both matrices with
+      errors that tend to 0. The proof uses spectral projections and gives no
+      explicit bound. Our proof is different. We read the paper.
+  - title: "The soft torus and applications to almost commuting matrices"
+    authors: ["Ruy Exel"]
+    type: "paper"
+    id: "https://doi.org/10.2140/pjm.1993.160.207"
+    location: "Pacific J. Math. 160 (1993), 207–217"
+    relationship: "background"
+    note: >-
+      Defines the winding number invariant of a pair of unitaries whose
+      commutator has norm less than 2, and computes it with a trace of a
+      logarithm. We do not formalize this invariant. The relevant parts were
+      read during the review of the project.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/25addd1f9048aa96a5b27e538f332004ce1564c8/PaperLib/Analysis/Toeplitz/LoopWinding.lean"
+    relationship: "independent"
+    note: >-
+      Winding numbers of nowhere vanishing loops and their invariance under
+      free homotopy, and the homotopy classification of loops of invertible
+      matrices. We did not use this code.
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/a95df791fb4503b05fe4d06415952ec2dc2634cf/TauCeti/Topology/Circle/Degree.lean"
+    relationship: "independent"
+    note: >-
+      Degree of loops in the unit circle and its invariance under homotopies
+      through loops. We did not use this code.
+  - id: "https://github.com/google-deepmind/formal-papers-2026/tree/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2607.20135"
+    relationship: "other"
+    note: >-
+      According to the header of its file AlmostCommutingProj.lean, a positive
+      result for almost commuting projections in the Hilbert-Schmidt norm. The
+      norm and the matrices are different from ours.
+
+status:
+  scope: >-
+    Four theorems are compared. The main one is isLeast_distance. The theorem
+    norm_commutator computes the norm of the commutator, two_cos_le_source is
+    the lower bound for the diagonal matrix of Hastings and Loring, and
+    not_uniformly_close_to_commuting is the qualitative form. We treat only the
+    sum of the two distances, commuting unitary matrices, and these two
+    matrices. We do not formalize the theorem of Loring for general pairs, the
+    winding number invariant of a pair, the maximum of the two distances, or
+    the distances to commuting matrices that are not unitary. The theorems were
+    known, and we claim no priority for the mathematics.
+    We found no earlier formal proof in a search of Palomar, ATLAS, Formal
+    Papers, TauCeti, LeanPool, Left to Solve, Formal Conjectures, Mathlib and
+    GitHub on 25 December 2026. The search of the large repositories was mostly
+    by file name, and the search of the Archive of Formal Proofs, Rocq and
+    Mizar was partial.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author selected the target and scope. AI assistance covered the
+    literature search, proof design, Lean implementation, debugging, review,
+    documentation and local verification.
+
+fidelity:
+  divergences: >-
+    The norm is the operator norm of matrices induced by the Euclidean norm.
+    The size n is a natural number, assumed nonzero where the shift is used,
+    and at least 2 in the bounds. The clock matrix starts with the entry 1. The
+    diagonal matrix of Hastings and Loring starts with w, and is w times the
+    clock matrix. The main theorem is stated with IsLeast, so it says that the
+    minimum exists and is attained. The qualitative theorem quantifies over
+    matrices of all sizes, including the trivial size 0.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    A separate AI-assisted review read the definitions, statements and proofs
+    of the four compared theorems, found no problem in the code, and compared
+    the attributions with the sources listed as read. It restated the main
+    theorem with its own definitions of the norm, the matrices and unitarity,
+    deduced this restatement in Lean from the theorem of the project, and
+    computed the norm of S - Omega directly for n = 2. A second pass read this
+    package, compared its modules with the reviewed code, and checked the new
+    proof of the qualitative theorem, the statements and the metadata. It did
+    not rebuild the package. Local Comparator, run without its
+    sandbox, accepted the four theorems with the Lean kernel, con-ron and
+    NanoDa. No independent human mathematical review is claimed.
+
+alignment:
+  namespace: "VoiculescuUnitaries"
+  statements:
+    - source: "Hexagon preprint 2612.01180v1, Theorem 1.1, sum distance for unitary pairs; lower bound for n at least 3 in Loring (2014), Theorem 2.3"
+      lean: "VoiculescuUnitaries.isLeast_distance"
+      module: "Solution"
+      status: "proved"
+      note: "Minimum of the sum of the two distances over commuting unitaries, for n at least 2."
+    - source: "Hastings and Loring, Section 4"
+      lean: "VoiculescuUnitaries.norm_commutator"
+      module: "Solution"
+      status: "proved"
+      note: "Stated for all n at least 1."
+    - source: "Hastings and Loring, Section 4, with the constant of Loring (2014)"
+      lean: "VoiculescuUnitaries.two_cos_le_source"
+      module: "Solution"
+      status: "proved"
+      note: "Lower bound for diag(w, w^2, ..., w^n), for n at least 2."
+    - source: "Voiculescu (1983), Proposition"
+      lean: "VoiculescuUnitaries.not_uniformly_close_to_commuting"
+      module: "Solution"
+      status: "proved"
+      note: "Stated as the failure of a bound independent of the size of the matrices."
