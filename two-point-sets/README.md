@@ -1,16 +1,20 @@
 # Two-point sets of Mazurkiewicz and prescribed intersections with lines
 
 Mazurkiewicz proved in 1914 that some subset of the plane meets every line in
-exactly two points. Such a set is called a *two-point set*. Bagemihl and Erdős
-[prescribed in 1955](https://doi.org/10.4064/fm-41-1-57-67) a separate cardinal
-between 2 and the continuum $\mathfrak c$ for each line.
+exactly two points. Such a set is called a *two-point set*. Sierpiński
+[proved in 1953](https://doi.org/10.4064/fm-40-1-1-2) that one can prescribe a
+separate cardinal between 2 and the continuum $\mathfrak c$ for each line.
+Bagemihl and Erdős [obtained the same theorem in 1955](https://doi.org/10.4064/fm-41-1-57-67)
+as a corollary of a more general one, and also allowed the cardinal 1 on some
+lines.
 
 [The statements](Challenge.lean) are the following.
 
 - `extension_prescribed`, the main theorem: assign to each line $L$ a cardinal
   $\kappa(L)$ with $2\le\kappa(L)\le\mathfrak c$. Every set with fewer than
   $\mathfrak c$ points that meets each $L$ in at most $\kappa(L)$ points is
-  contained in a set that meets each $L$ in exactly $\kappa(L)$ points.
+  contained in a set that meets each $L$ in exactly $\kappa(L)$ points. The
+  theorem of Sierpiński is the case of the empty initial set.
 - `extension`: every set with fewer than $\mathfrak c$ points that meets each
   line in at most two points is contained in a two-point set.
 - `mazurkiewicz`: two-point sets exist.
@@ -26,6 +30,7 @@ between 2 and the continuum $\mathfrak c$ for each line.
 ## Proof outline
 
 The proof is the classical transfinite recursion, with one new point at a time.
+Sierpiński proves his theorem with a recursion of this kind.
 
 1. There is one task for each line $L$ and each element of a set of size
    $\kappa(L)$. There are at most $\mathfrak c$ tasks. Well-order them so that
@@ -63,7 +68,11 @@ chosen.
 
 ## Sources
 
-The mathematics is known, and we claim no priority. Dijkstra, Kunen and van Mill
+The mathematics is known, and we claim no priority. The theorem with prescribed
+cardinals is due to Sierpiński, who generalized results of Mazurkiewicz and
+Bagemihl.
+
+Dijkstra, Kunen and van Mill
 [attribute](https://doi.org/10.4064/fm-157-1-43-60) the extension theorem to the
 proof of Mazurkiewicz and give the circle as the standard example of a set that
 does not extend. We did not find the combination of prescribed cardinals and an

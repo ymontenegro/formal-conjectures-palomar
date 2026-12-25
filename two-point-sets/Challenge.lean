@@ -11,9 +11,12 @@ public import Mathlib.SetTheory.Cardinal.Continuum
 # Two-point sets of Mazurkiewicz and prescribed intersections with lines
 
 S. Mazurkiewicz proved in 1914 that some subset of the plane meets every line in exactly two points.
+W. Sierpiński, *Une généralisation des théorèmes de S. Mazurkiewicz et F. Bagemihl*, Fund. Math. 40
+(1953), proved that one can prescribe for each line its own cardinal between `2` and `𝔠`.
 F. Bagemihl and P. Erdős, *Intersections of prescribed power, type, or measure*, Fund. Math. 41
-(1955), prescribed for each line its own cardinal between `2` and `𝔠`. The main theorem
-`extension_prescribed` also starts from any admissible set with fewer than `𝔠` points.
+(1955), obtained this theorem from a more general one and allowed the cardinal `1` on some lines.
+The main theorem `extension_prescribed` adds to the theorem of Sierpiński an initial set, which can
+be any admissible set with fewer than `𝔠` points.
 
 `#X` is the cardinal of `X` and `𝔠` is the cardinal of the continuum. `Set.encard` is the number of
 elements of a set, with value `⊤` for infinite sets.
@@ -33,8 +36,8 @@ def IsLine (L : AffineSubspace ℝ Plane) : Prop := Module.finrank ℝ L.directi
 
 /-- **Main theorem.** To each line `L` assign a cardinal `κ L` between `2` and `𝔠`. A set `A` with
 fewer than `𝔠` points that meets each line `L` in at most `κ L` points is contained in a set that
-meets each line `L` in exactly `κ L` points. For `A = ∅` this is Corollary 1 of Bagemihl and
-Erdős. -/
+meets each line `L` in exactly `κ L` points. For `A = ∅` this is the theorem of
+Sierpiński (1953), which is also Corollary 1 of Bagemihl and Erdős. -/
 theorem extension_prescribed (κ : AffineSubspace ℝ Plane → Cardinal.{0})
     (hκ2 : ∀ L, IsLine L → 2 ≤ κ L) (hκc : ∀ L, IsLine L → κ L ≤ 𝔠)
     (A : Set Plane) (hA : #A < 𝔠)

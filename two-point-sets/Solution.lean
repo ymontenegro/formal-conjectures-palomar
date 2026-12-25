@@ -20,8 +20,8 @@ namespace TwoPointSets
 
 /-- **Main theorem.** To each line `L` assign a cardinal `κ L` between `2` and `𝔠`. A set `A` with
 fewer than `𝔠` points that meets each line `L` in at most `κ L` points is contained in a set that
-meets each line `L` in exactly `κ L` points. For `A = ∅` this is Corollary 1 of Bagemihl and
-Erdős. -/
+meets each line `L` in exactly `κ L` points. For `A = ∅` this is the theorem of
+Sierpiński (1953), which is also Corollary 1 of Bagemihl and Erdős. -/
 theorem extension_prescribed (κ : AffineSubspace ℝ Plane → Cardinal.{0})
     (hκ2 : ∀ L, IsLine L → 2 ≤ κ L) (hκc : ∀ L, IsLine L → κ L ≤ 𝔠)
     (A : Set Plane) (hA : #A < 𝔠)

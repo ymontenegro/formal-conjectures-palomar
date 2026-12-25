@@ -4,10 +4,11 @@ project:
   name: "Two-point sets of Mazurkiewicz and prescribed intersections with lines"
   description: >-
     Mazurkiewicz proved in 1914 that some subset of the plane meets every
-    line in exactly two points. Bagemihl and Erdős (1955) prescribed for each
-    line its own cardinal between 2 and the continuum. We give a Lean proof
-    of this theorem that also starts from any set with fewer than continuum
-    many points that does not exceed the prescribed cardinals. The case of
+    line in exactly two points. Sierpiński (1953) proved that one can prescribe
+    for each line its own cardinal between 2 and the continuum, and Bagemihl
+    and Erdős (1955) obtained the same theorem from a more general one. We
+    give a Lean proof of the theorem of Sierpiński that also starts from any
+    set with fewer than continuum many points that does not exceed the prescribed cardinals. The case of
     the constant 2 says that every partial two-point set with fewer than
     continuum many points extends to a two-point set. We show that this
     bound is needed: the unit circle does not extend. We also prove a version
@@ -24,6 +25,18 @@ classification:
   msc2020: ["03E75", "03E10", "51M04"]
 
 sources:
+  - title: "Une généralisation des théorèmes de S. Mazurkiewicz et F. Bagemihl"
+    authors: ["Wacław Sierpiński"]
+    type: "paper"
+    id: "https://doi.org/10.4064/fm-40-1-1-2"
+    location: "Fund. Math. 40 (1953), 1–2. Théorème"
+    relationship: "formalizes"
+    note: >-
+      Source of the main statement, without an initial set: every assignment
+      of cardinals between 2 and the continuum to the lines of the plane is
+      realized by a set. The proof is a transfinite recursion that adds one
+      point at a time. We read it at
+      http://matwbn.icm.edu.pl/ksiazki/fm/fm40/fm4011.pdf.
   - title: "Intersections of prescribed power, type, or measure"
     authors: ["Frederick Bagemihl", "Paul Erdős"]
     type: "paper"
@@ -31,8 +44,8 @@ sources:
     location: "Fund. Math. 41 (1955), 57–67. Theorem 1 and Corollaries 1, 2 and 3"
     relationship: "formalizes"
     note: >-
-      Source of the main statement (Corollary 1, without an initial set) and of
-      the statements with the cardinal 1 (Corollaries 2 and 3). We read the
+      Corollary 1 is the theorem of Sierpiński, which the authors cite. Source
+      of the statements with the cardinal 1 (Corollaries 2 and 3). We read the
       copy at https://users.renyi.hu/~p_erdos/1954-02.pdf. Corollary 2 is
       formalized with the convention explained under fidelity. We do not
       formalize the abstract Theorem 1 or the results on order types and
@@ -87,15 +100,6 @@ sources:
       Earlier version of the theorem with prescribed cardinals, under an
       additional condition on their sums. We did not read it and cite it
       through Bagemihl and Erdős.
-  - title: "Une généralisation des théorèmes de S. Mazurkiewicz et F. Bagemihl"
-    authors: ["Wacław Sierpiński"]
-    type: "paper"
-    id: "https://doi.org/10.4064/fm-40-1-1-2"
-    location: "Fund. Math. 40 (1953), 1–2"
-    relationship: "independently-proves"
-    note: >-
-      Independent proof of Corollary 1 of Bagemihl and Erdős, according to
-      them. We did not read it.
 
 related_formalizations:
   - id: "https://github.com/DRMacIver/topology-by-example/blob/bc1c08a364f3d55beca7e2b637ebbd1035ff1ab9/lean/TopologyByExample/OpenProblems/Resolved/Opit1MobiOrderedCpMauldin.lean"
@@ -138,8 +142,9 @@ fidelity:
   divergences: >-
     The plane is the Euclidean space of dimension 2 over the reals, and a line
     is an affine subspace whose direction has dimension 1. The main theorem
-    adds an initial set to Corollary 1 of Bagemihl and Erdős. Corollary 2 of
-    that paper associates with each point p a set S_p of f_p lines through p
+    adds an initial set to the theorem of Sierpiński, which is Corollary 1 of
+    Bagemihl and Erdős. Corollary 2 of that paper associates with each point p
+    a set S_p of f_p lines through p
     and allows the cardinal 1 on the union S' of these sets. We read S_p as the
     set of all lines of S' through p. This is how the paper applies the
     corollary: for Corollary 3 it takes S' to be the set of all vertical lines
@@ -163,11 +168,11 @@ review:
 alignment:
   namespace: "TwoPointSets"
   statements:
-    - source: "Bagemihl and Erdős, Corollary 1"
+    - source: "Sierpiński (1953), Théorème; also Bagemihl and Erdős, Corollary 1"
       lean: "TwoPointSets.extension_prescribed"
       module: "Solution"
       status: "proved"
-      note: "The corollary is the case of the empty initial set."
+      note: "The theorem of Sierpiński is the case of the empty initial set."
     - source: "Dijkstra, Kunen and van Mill, Section 1, attributed to Mazurkiewicz"
       lean: "TwoPointSets.extension"
       module: "Solution"
