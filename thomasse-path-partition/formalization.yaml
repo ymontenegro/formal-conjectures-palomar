@@ -1,0 +1,202 @@
+version: "v0.4"
+
+project:
+  name: "Covering a strong digraph by α − 1 disjoint paths (Thomassé's proof of Las Vergnas' conjecture)"
+  description: >-
+    By the theorem of Gallai and Milgram, the vertices of a finite digraph with
+    stability number alpha can be partitioned into alpha directed paths. Las
+    Vergnas conjectured that a strongly connected digraph with alpha at least 2
+    has a spanning arborescence with at most alpha - 1 leaves. Hence its
+    vertices can be partitioned into alpha - 1 directed paths. Thomassé proved
+    the conjecture in 2001. We give a Lean proof of both statements, following
+    his argument, and of the two numbered theorems of his article. These are
+    the theorem of Las Vergnas on spanning forests with at most alpha leaves,
+    and the existence of a connected spanning functional digraph with at most
+    alpha - 1 leaves. We also prove that the bound alpha - 1 is optimal for
+    every alpha, by a simple family of examples. The contribution is the
+    formalization.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C38", "05C05", "05C69"]
+
+sources:
+  - title: "Covering a Strong Digraph by α−1 Disjoint Paths: A Proof of Las Vergnas' Conjecture"
+    authors: ["Stéphan Thomassé"]
+    type: "paper"
+    id: "https://doi.org/10.1006/jctb.2001.2055"
+    location: "J. Combin. Theory Ser. B 83 (2001), 331–333. Theorems 1 and 2, Corollaries 1.1, 2.1 and 2.2"
+    relationship: "formalizes"
+    note: >-
+      Source of the statements and of the proof. We read the whole article in
+      the author's version at
+      https://perso.ens-lyon.fr/stephan.thomasse/liste/lasvergnas.pdf and use
+      its numbering. The article attributes the conjecture to Las Vergnas,
+      through Berge (1983) and Bondy (1995), which we did not read.
+  - title: "Sur les arborescences dans un graphe orienté"
+    authors: ["Michel Las Vergnas"]
+    type: "paper"
+    id: "https://doi.org/10.1016/0012-365X(76)90107-2"
+    location: "Discrete Math. 15 (1976), 27–39. Theorem 3.1"
+    relationship: "independently-proves"
+    note: >-
+      Theorem 3.1 gives a spanning arborescence with at most alpha leaves in
+      every digraph with a vertex from which all the others are reachable. It
+      refers to earlier work of the author of 1971 and 1972. We consulted pages
+      28–30 and 38–39 in the machine-read text of the publisher's open archive.
+      For the form with a prescribed root in each initial strong component we
+      follow Thomassé, who attributes it to this paper. We also cite the
+      conjecture through him.
+  - title: "Every finite strongly connected digraph of stability 2 has a Hamiltonian path"
+    authors: ["C. C. Chen", "P. Manalastas"]
+    type: "paper"
+    id: "https://doi.org/10.1016/0012-365X(83)90188-7"
+    location: "Discrete Math. 44 (1983), 243–250"
+    relationship: "background"
+    note: >-
+      The case alpha = 2. Theorem 1 covers a strong digraph with alpha at most 2
+      by two consistent circuits, which gives a Hamiltonian path. The
+      introduction attributes the conjecture on the Hamiltonian path to Las
+      Vergnas, communicated by Berge. We read only page 243.
+  - title: "Verallgemeinerung eines graphentheoretischen Satzes von Rédei"
+    authors: ["Tibor Gallai", "Arthur N. Milgram"]
+    type: "paper"
+    id: "https://acta.bibl.u-szeged.hu/29471/1/math_021_fasc_003_004_181-186.pdf"
+    location: "Acta Sci. Math. (Szeged) 21 (1960), 181–186. Theorem 2.2"
+    relationship: "background"
+    note: >-
+      Theorem 2.2 covers any orientation of a finite graph by at most alpha
+      directed paths. For the partition into paths we follow the statement of
+      Thomassé. We read pages 181–183.
+  - title: "Chemins et circuits hamiltoniens des graphes complets"
+    authors: ["Paul Camion"]
+    type: "paper"
+    location: "C. R. Acad. Sci. Paris 249 (1959), 2151–2152"
+    relationship: "background"
+    note: >-
+      The case alpha = 1 of Theorem 2, on Hamiltonian circuits. We did not read
+      it and cite it through Thomassé.
+
+related_formalizations:
+  - id: "https://github.com/ymontenegro/formal-conjectures-palomar/tree/e211980bb476eb828c3ecedec9287c3b623e18ff/gallai-circuit-cover"
+    relationship: "independent"
+    note: >-
+      Registered as PALOMAR-2026-12-25-000082, by the same author. Proves
+      Gallai's conjecture (Bessy and Thomassé, 2007): the vertices of a strong
+      digraph are covered by alpha circuits, which may share vertices. Here we
+      obtain alpha - 1 disjoint paths and an arborescence, by a different
+      proof. Both projects derive Camion's theorem. They share no code.
+  - id: "https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/MathlibExt/Combinatorics/Digraph/GallaiMilgram.lean"
+    relationship: "independent"
+    note: >-
+      Earlier Lean proof of the theorem of Gallai and Milgram, which gives at
+      most alpha paths for any finite digraph. It does not treat strong
+      digraphs or arborescences. We read its statements and did not use its
+      code.
+  - id: "https://github.com/mlelarge/linial-berge-lean/tree/8ac1f5dfd538f95d3d21225ae4dc197a442183ae"
+    relationship: "independent"
+    note: >-
+      Registered as PALOMAR-2026-12-18-000183. Proves the numerical
+      Linial-Berge inequality for path partitions of finite loopless digraphs.
+      Its case k = 1 is the theorem of Gallai and Milgram. It does not treat
+      strong digraphs or arborescences. We read its statement and did not use
+      its code.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/7f25530861ff70bbdf0eaaf1e2710275dd63c378/PaperLib/Combinatorics/Digraph/Semicomplete.lean"
+    relationship: "independent"
+    note: >-
+      Earlier Lean proof of Camion's theorem for semicomplete digraphs. We did
+      not use this code.
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/a95df791fb4503b05fe4d06415952ec2dc2634cf/TauCeti/Combinatorics/Digraph/Tournament/Camion.lean"
+    relationship: "independent"
+    note: >-
+      Lean proof of Camion's theorem for tournaments, by a longest cycle. We
+      read its statement and did not use its code.
+
+status:
+  scope: >-
+    Five theorems are compared. The main ones are arborescence and
+    path_partition. The other three are the optimality of the bound, and
+    Theorems 1 and 2 of Thomassé's article. The library also derives the
+    theorems of Gallai and Milgram, of Chen and Manalastas, and of Camion as
+    corollaries, which are not compared. The theorems and the proof were known,
+    and we claim no priority, also not for the examples of optimality.
+    We found no earlier formal proof of the theorem of Thomassé, or of the
+    theorem of Las Vergnas on forests, in a search of Palomar, ATLAS, Formal
+    Papers, TauCeti, LeanPool, Left to Solve, Formal Conjectures, Mathlib,
+    GitHub, the Archive of Formal Proofs and Mizar on 25 December 2026. The
+    search went mostly by file names and titles, so it may have missed proofs
+    with unrelated names.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author selected the target and scope. AI assistance covered the
+    literature search, proof design, Lean implementation, debugging, review,
+    documentation and local verification.
+
+fidelity:
+  divergences: >-
+    Digraphs are finite, with loops allowed and without multiple arcs, which do
+    not affect the statements. Arborescences and functional digraphs are given
+    by a parent function, and connectivity by the condition that its iterates
+    reach the root or a common vertex. Stable sets have no arc between distinct
+    vertices, so loops do not count. Theorem 2 is stated for at least two
+    vertices, which the article leaves implicit, and gives a parent different
+    from the vertex. In Theorem 1 the condition of one root in each initial
+    strong component is stated through reachability. The proof follows the
+    article, with three differences. The reduction of forests allows arbitrary
+    roots, so it may turn a root into a child. In the proof of Theorem 2, the
+    roots are chosen in a simpler way. Strong components appear only through
+    reachability outside a path.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    A separate AI-assisted review read the article and all the Lean files of
+    the main proof, rebuilt them, and derived the statements again from
+    independent definitions of strong connectivity, degrees and stability.
+    It also contributed the proof of optimality and first versions of the proofs
+    of Theorem 1, of the loop-free form of Theorem 2 and of the corollaries.
+    After the files were arranged as this package, the same reviewer read all
+    new and changed files, compiled a copy, and proved that the condition on R
+    in Theorem 1 is equivalent to having exactly one vertex in each initial
+    strong component and none elsewhere. Local Comparator, run without its
+    sandbox, accepted the five theorems with Lean's kernel, con-ron and NanoDa.
+    No independent human mathematical review is claimed.
+
+alignment:
+  namespace: "Thomasse"
+  statements:
+    - source: "Thomassé, Corollary 2.1 (conjecture of Las Vergnas)"
+      lean: "Thomasse.arborescence"
+      module: "Solution"
+      status: "proved"
+      note: "At most alpha - 1 leaves, as in the article."
+    - source: "Thomassé, Corollary 2.2"
+      lean: "Thomasse.path_partition"
+      module: "Solution"
+      status: "proved"
+      note: "Exactly alpha - 1 nonempty paths."
+    - source: "Not stated in the article"
+      lean: "Thomasse.bound_optimal"
+      module: "Solution"
+      status: "proved"
+      note: "Optimality of alpha - 1 for leaves and for paths, for every alpha at least 1. The examples are stars with arcs in both directions."
+    - source: "Thomassé, Theorem 2"
+      lean: "Thomasse.functional_digraph"
+      module: "Solution"
+      status: "proved"
+      note: "For digraphs on at least two vertices, including alpha = 1."
+    - source: "Las Vergnas (1976), as stated in Thomassé, Theorem 1"
+      lean: "Thomasse.las_vergnas_forest"
+      module: "Solution"
+      status: "proved"
+      note: "The set of roots is exactly the given set R."

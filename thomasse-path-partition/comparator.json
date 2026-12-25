@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Thomasse.arborescence",
+    "Thomasse.path_partition",
+    "Thomasse.bound_optimal",
+    "Thomasse.functional_digraph",
+    "Thomasse.las_vergnas_forest"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
