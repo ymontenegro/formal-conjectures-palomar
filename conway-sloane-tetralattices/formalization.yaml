@@ -1,0 +1,233 @@
+version: "v0.4"
+
+project:
+  name: "The Conway-Sloane tetralattice pairs"
+  description: >-
+    For positive real numbers a, b, c, d, Conway and Sloane (1992) defined two
+    lattices L+ and L- in R^4 with the same number of vectors of each length,
+    and conjectured that they are not isometric when a < b < c < d. Cerviño
+    and Hein (2011) proved this conjecture. We give a Lean proof of the full
+    statement for arbitrary positive parameters, as stated in Theorem 4.2 of
+    Nilsson, Rowlett and Rydell: L+ and L- have the same number of vectors of
+    each length, through a bijection that preserves the absolute value of
+    every coordinate, and they are isometric if and only if two of the
+    parameters coincide. Isometry is understood both as an isometry between
+    the lattices as metric spaces and as a linear isometry of R^4. Corollaries
+    give the same dichotomy for integral equivalence of the Gram matrices and
+    for the flat tori R^4/L+ and R^4/L- as metric spaces with the quotient
+    distance, and recover the pair of quaternary quadratic forms of Schiemann
+    (1990), which is the case (1, 7, 13, 19). The proof of non-isometry follows
+    the strategy of Cerviño and Hein, with a finite sum in place of their
+    theta series. The mathematics is known. The contribution is the
+    formalization.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT", "math.MG", "math.SP"]
+  msc2020: ["11H06", "11E12", "58J53"]
+
+sources:
+  - title: "The Conway-Sloane tetralattice pairs are non-isometric"
+    authors: ["Juan Marcos Cerviño", "Georg Hein"]
+    type: "paper"
+    id: "arXiv:0910.2127"
+    location: "Adv. Math. 228 (2011), 153–166, https://doi.org/10.1016/j.aim.2011.05.016. Sections 2–5"
+    relationship: "formalizes"
+    note: >-
+      Theorem 5.1 proves that L+ and L- are not isometric when
+      0 < a < b < c < d. Remark 3 extends this to pairwise distinct
+      parameters by citing Remark (ii) of Conway and Sloane. We read
+      arXiv:0910.2127v1 completely. Our proof follows its strategy: the
+      cancellation of Lemma 3.6 and Corollary 3.7, and the first coefficient
+      of Section 5, with the values -12(b-a)(d-c) and -96a(c-b). We use for
+      each t the finite sum of <l,k>^2 over pairs with |l|^2 + |k|^2 = t in
+      place of the series Theta_{1,1}, and we replace the table of minimal
+      vectors of Lemmas 4.2 and 4.3 and Proposition 4.4 by coordinatewise
+      bounds and linear inequalities in the parameters.
+  - title: "Four-dimensional lattices with the same theta series"
+    authors: ["John H. Conway", "Neil J. A. Sloane"]
+    type: "paper"
+    id: "https://doi.org/10.1155/S1073792892000102"
+    location: "Int. Math. Res. Notices 1992, no. 4, 93–96. Theorem 1 and Remarks (ii), (iii) and (v)"
+    relationship: "formalizes"
+    note: >-
+      Theorem 1 defines the lattices and proves that they have the same
+      theta series, by changing the sign of the first coordinate divisible by
+      3. Our bijection is this map. Remark (ii) relates permutations of the
+      parameters and the two signs, and deduces that L+ and L- are
+      equivalent when two parameters coincide. Remark (iii) identifies the
+      case (1, 7, 13, 19) with the pair of Schiemann. Remark (v) conjectures
+      that L+ and L- are inequivalent whenever a < b < c < d. We read a copy
+      distributed by the authors at
+      http://neilsloane.com/doc/nipp.pdf, and did not compare it with the
+      printed version.
+  - title: "The isospectral problem for flat tori from three perspectives"
+    authors: ["Erik Nilsson", "Julie Rowlett", "Felix Rydell"]
+    type: "paper"
+    id: "arXiv:2110.09457"
+    location: "Bull. Amer. Math. Soc. 60 (2023), 39–83, https://doi.org/10.1090/bull/1770. Sections 4.2 and 4.3, Theorem 4.2"
+    relationship: "formalizes"
+    note: >-
+      Theorem 4.2 states, for all a, b, c, d > 0, the bijection preserving
+      absolute values of coordinates and that the lattices are non-isometric
+      if and only if a, b, c, d are distinct, attributing it to Conway and
+      Sloane and to Cerviño and Hein. Its matrices A+ and A- are the
+      generators of our L 1 a and L (-1) a. Section 4.2 gives the matrices of
+      Schiemann. We read these sections in arXiv:2110.09457v2.
+  - title: "Ein Beispiel positiv definiter quadratischer Formen der Dimension 4 mit gleichen Darstellungszahlen"
+    authors: ["Alexander Schiemann"]
+    type: "paper"
+    id: "https://doi.org/10.1007/BF01189584"
+    location: "Arch. Math. 54 (1990), 372–375"
+    relationship: "independently-proves"
+    note: >-
+      First pair of quaternary positive definite forms with the same
+      representation numbers that are not equivalent. We did not read it. We
+      cite it, and take the matrices S1 and S2, through Conway and Sloane and
+      Nilsson, Rowlett and Rydell.
+
+related_formalizations:
+  - id: "https://github.com/typhdotcom/theaetetus/blob/b5bb537423cfe2f0f9793c9ec3344d157a992752/Theaetetus/CosetSeparation.lean"
+    relationship: "independent"
+    note: >-
+      Earlier Lean proof that the two forms of Schiemann are not integrally
+      equivalent, by an invariant of vectors modulo 2. Its README states
+      that the equality of their theta series is not formalized. It does not
+      treat the family. We did not use its code.
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/a95df791fb4503b05fe4d06415952ec2dc2634cf/TauCeti/NumberTheory/ModularForms/ThetaSeries/RankSixteen.lean"
+    relationship: "other"
+    note: >-
+      Earlier Lean proof that the lattices E8 + E8 and D16+ in dimension 16
+      have the same theta series and are not isometric (TauCeti pull request
+      25457). It is a different pair, in dimension 16. We did not use its
+      code.
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/a95df791fb4503b05fe4d06415952ec2dc2634cf/TauCeti/Geometry/Manifold/Quotient/Isospectral.lean"
+    relationship: "other"
+    note: >-
+      Isospectrality of quotient manifolds and, in the neighbouring file
+      Sunada.lean, the method of Sunada. These files do not treat flat tori of
+      dimension 4. We did not use their code.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/25addd1f9048aa96a5b27e538f332004ce1564c8/PaperLib/Geometry/Riemannian/LatticeFlatTorus/Isometry.lean"
+    relationship: "other"
+    note: >-
+      Classification of Riemannian isometry classes of flat tori by the
+      double coset O(d) \ GL_d(R) / GL_d(Z). Our theorem
+      quotient_isometric_iff is a related statement for the quotient metric
+      spaces, proved independently. We did not use this code.
+
+status:
+  scope: >-
+    Eight theorems are compared. The main one is conway_sloane, for all
+    positive real parameters in any order. The others state that L+ and L-
+    are full lattices, the bijection preserving absolute values of
+    coordinates, the version for Gram matrices, the classification of
+    isometries of flat tori by linear isometries, its consequence for
+    R^4/L+ and R^4/L-, and the two statements on the forms of Schiemann.
+    Equal lengths with multiplicity is stated as equality of the finite
+    numbers of lattice vectors of each norm, which is equality of theta
+    series. We make no claim on the Laplace spectrum of the tori, and the
+    statements on tori concern metric spaces, not Riemannian manifolds. The
+    results were known, and we claim no priority. We found no earlier formal
+    proof for the family in a search on 25 December 2026 of Palomar, ATLAS,
+    Formal Papers, TauCeti, LeanPool, Left to Solve, formal-conjectures,
+    Mathlib, GitHub code search, the titles of the Archive of Formal Proofs and
+    the article names of Mizar. The search of the large repositories was by
+    file name and therefore partial.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author selected the target and scope. AI assistance covered the
+    literature search, proof design, Lean implementation, debugging, review,
+    documentation and local verification.
+
+fidelity:
+  divergences: >-
+    The parameters a, b, c, d are a function a : Fin 4 -> R, and pairwise
+    distinct means Function.Injective a. The lattices are subgroups of
+    EuclideanSpace R (Fin 4) spanned by the columns of
+    diag(sqrt a0, ..., sqrt a3) T+- / sqrt 12, as in Theorem 4.2 of Nilsson,
+    Rowlett and Rydell; Conway and Sloane use an orthogonal basis with the
+    same Gram matrix. Cerviño and Hein state their Theorem 5.1 for a lattice
+    that differs from L+ by the reflection diag(1, -1, 1, 1). The Gram
+    matrices omit the factor 1/12, which does not affect equivalence. The
+    forms S1 and S2 of Schiemann are Gram matrices of L- and of L+
+    respectively, divided by 12.
+    The sources compare lattices up to linear isometry or integral
+    equivalence. The equivalence for isometries of L+ and L- as metric
+    spaces is our addition. Its non-isometry part is formally stronger, and
+    it follows from the same invariant after moving the origin.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    A separate AI-assisted review was done in two passes by the same reviewer.
+    The first pass, on the development before it was packaged, read all its
+    Lean files, the full text of Cerviño and Hein, Sections 4.2-4.3 of
+    Nilsson, Rowlett and Rydell, and the copy of Conway and Sloane named
+    above. It reused the existing build. From definitions of the lattices
+    written directly from Nilsson, Rowlett and Rydell and from Cerviño and
+    Hein, it derived in Lean the equality of the numbers of vectors of each
+    length, Theorem 4.2 of the former and the non-isometry of Theorem 5.1 of
+    the latter. It checked the versions for Gram matrices and tori and the
+    forms of Schiemann by reading. It also proved the theorem on isometries
+    of the lattices as metric spaces, which this package adopts, so that
+    theorem was not written independently of the review. The second pass, on
+    this package, compared its code with the reviewed version, read the eight
+    statements, the documentation and the metadata against the sources, and
+    checked the links. It did not rebuild the package. The port to Lean
+    modules changed no proof beyond names, imports and the unfolding of one
+    definition. Local Comparator, run without its sandbox, accepted the eight
+    theorems with Lean's kernel, con-ron and NanoDa. No independent human
+    mathematical review is claimed.
+
+alignment:
+  namespace: "ConwaySloane"
+  statements:
+    - source: "Nilsson, Rowlett and Rydell, Theorem 4.2; Conway and Sloane, Theorem 1 and Remark (ii); Cerviño and Hein, Theorem 5.1"
+      lean: "ConwaySloane.conway_sloane"
+      module: "Solution"
+      status: "proved"
+      note: "Equal lengths with multiplicity, and isometry if and only if two parameters coincide, for intrinsic and for linear isometries."
+    - source: "Conway and Sloane, Theorem 1"
+      lean: "ConwaySloane.isZLattice"
+      module: "Solution"
+      status: "proved"
+      note: "L+ and L- are discrete subgroups spanning R^4."
+    - source: "Conway and Sloane, proof of Theorem 1; Nilsson, Rowlett and Rydell, Theorem 4.2"
+      lean: "ConwaySloane.exists_equiv_abs"
+      module: "Solution"
+      status: "proved"
+      note: "The bijection preserves the absolute value of every coordinate."
+    - source: "Cerviño and Hein, Theorem 5.1, and Conway and Sloane, Remark (ii), for Gram matrices"
+      lean: "ConwaySloane.cervino_hein"
+      module: "Solution"
+      status: "proved"
+      note: "Integral equivalence of the Gram matrices without the factor 1/12."
+    - source: "Standard; compare the classification of flat tori by double cosets"
+      lean: "ConwaySloane.quotient_isometric_iff"
+      module: "Solution"
+      status: "proved"
+      note: "For discrete subgroups of a finite-dimensional real inner product space, with the quotient distance."
+    - source: "Nilsson, Rowlett and Rydell, Section 4.3, for flat tori as metric spaces"
+      lean: "ConwaySloane.flat_tori_isometric_iff"
+      module: "Solution"
+      status: "proved"
+      note: "Isometry of metric spaces with the quotient distance. No statement on the Laplace spectrum."
+    - source: "Schiemann (1990), as cited by Conway and Sloane, Remark (iii)"
+      lean: "ConwaySloane.schiemann_same_representations"
+      module: "Solution"
+      status: "proved"
+      note: "Deduced from the bijection of Conway and Sloane for a = (1, 7, 13, 19)."
+    - source: "Schiemann (1990), as cited by Nilsson, Rowlett and Rydell, Section 4.2"
+      lean: "ConwaySloane.schiemann_not_equivalent"
+      module: "Solution"
+      status: "proved"
+      note: "Deduced from the main theorem for a = (1, 7, 13, 19)."

@@ -1,0 +1,15 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ConwaySloane.conway_sloane",
+    "ConwaySloane.isZLattice",
+    "ConwaySloane.exists_equiv_abs",
+    "ConwaySloane.cervino_hein",
+    "ConwaySloane.quotient_isometric_iff",
+    "ConwaySloane.flat_tori_isometric_iff",
+    "ConwaySloane.schiemann_same_representations",
+    "ConwaySloane.schiemann_not_equivalent"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
