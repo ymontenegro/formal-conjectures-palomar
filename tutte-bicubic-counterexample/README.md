@@ -24,9 +24,11 @@ nothing about the planar case. Its building block is still in use: in 2026
 Ellingham and Horton to answer Grötschel's 1978 question on bipartite
 hypotraceable graphs.
 
-We could not obtain the 1983 article. The account above follows Brinkmann,
-Goedgebeur and McKay, and Jooken. The [metadata](formalization.yaml) says which
-sources were read.
+The account above follows the 1983 article, which we read as extracted text
+without its figures, together with Brinkmann, Goedgebeur and McKay, and Jooken.
+The article also states that the graph is cyclically 4-edge-connected and
+extends it to an infinite family; neither is formalized here. The
+[metadata](formalization.yaml) says which sources were read.
 
 ## The graph
 
@@ -54,8 +56,9 @@ this identification.
    $w$, the vertices numbered below $w$ descend to $s$ and those above ascend
    to $t$. See [Connectivity](TutteBicubic/Connectivity.lean).
 
-This differs from an argument by hand through the structure of the graph, which
-we checked by computer but did not formalize. Vertices 16–33 and 34–51 each
+Ellingham and Horton argue by hand through the structure of the graph. We did not
+formalize that argument, but checked by computer that our graph has the parts and
+the two local properties it needs. Vertices 16–33 and 34–51 each
 induce a copy of the 18-vertex block with two edges removed. Each copy is joined to
 vertices 0–15 by two edges, and a Hamiltonian cycle using both must link them
 inside the copy. In vertices 0–15 the cycle uses each of these two pairs of edges

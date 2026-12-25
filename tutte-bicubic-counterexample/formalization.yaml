@@ -29,10 +29,13 @@ sources:
     location: "J. Combin. Theory Ser. B 34 (1983), 350-353"
     relationship: "independently-proves"
     note: >-
-      Source of the 54-vertex counterexample. We could not obtain the
-      article, and cite it through Brinkmann, Goedgebeur and McKay and
-      through Jooken. Our proof is a certificate checked in Lean; we do not
-      know how closely it relates to the argument of the article.
+      Source of the 54-vertex counterexample. Read as extracted text,
+      without its figures. The article joins a 16-vertex block, two copies of
+      an 18-vertex block and one edge, and excludes a Hamiltonian cycle by
+      following its paths through the blocks. Our proof is different: a
+      certificate checked in Lean. A computation outside Lean confirmed that
+      our graph decomposes in this way and that its blocks have the two
+      properties used in the article.
   - title: "Horton's counterexample on 96 vertices"
     authors: ["J. D. Horton"]
     type: "other"
@@ -103,9 +106,10 @@ status:
     for all finite graphs. The second gives a counterexample on 54 vertices.
     We do not prove that 50 is the minimum, that the 54-vertex graph is
     cyclically 4-connected, or anything about Barnette's conjecture, which
-    is the planar case. That the graph in the proof is the one in the 1983
-    article rests on SageMath and the House of Graphs, and the theorems do
-    not depend on it. We claim no priority. We found no earlier Lean proof in
+    is the planar case. The graph in the proof has the construction described
+    in the 1983 article. That it is the graph drawn there rests on SageMath
+    and the House of Graphs, and the theorems do not depend on it. We claim
+    no priority. We found no earlier Lean proof in
     a limited search of Palomar and GitHub.
   sorry_count: 0
   sorry_in_definitions: 0
