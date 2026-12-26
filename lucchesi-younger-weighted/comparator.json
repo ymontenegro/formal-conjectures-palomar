@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LucchesiYounger.weighted",
+    "LucchesiYounger.weighted_min_max",
+    "LucchesiYounger.unweighted"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

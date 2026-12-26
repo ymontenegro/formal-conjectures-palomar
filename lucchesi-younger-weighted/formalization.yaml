@@ -1,0 +1,200 @@
+version: "v0.4"
+
+project:
+  name: "The weighted Lucchesi-Younger theorem"
+  description: >-
+    A directed cut of a finite directed multigraph is a nonempty set formed by
+    all the arcs that leave a set of vertices that no arc enters. A dijoin is
+    a set of arcs that meets every directed cut. We give a Lean proof that,
+    for all natural weights on the arcs, zero included, the minimum weight of
+    a dijoin is the maximum number of directed cuts, with repetitions allowed,
+    such that each arc is in at most as many of them as its weight. Both
+    optima are attained. Loops, parallel arcs and disconnected digraphs are
+    allowed. For weights one this is the theorem of Lucchesi and Younger
+    (1978), which already had Lean proofs. The weighted theorem is known and
+    follows from that case by subdividing arcs. One of those proofs gives the
+    weighted equality for weakly connected digraphs after small changes. The
+    contribution is a complete proof of the weighted statement in this
+    generality, by induction on the sum of the weights, without linear
+    programming. The proof follows the argument of Lovász (1976) as presented
+    by Abdi (2017).
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C20", "05C70", "90C27"]
+
+sources:
+  - title: "CO 750 Packing and Covering: Lecture 13"
+    authors: ["Ahmad Abdi"]
+    type: "other"
+    id: "https://ahmadabdi.com/co750/lecture_13.pdf"
+    location: "Lemma 8.2, Theorem 8.3 and Corollary 8.4"
+    relationship: "formalizes"
+    note: >-
+      Source of the statement and of the argument. We read it completely. The
+      uncrossing, the coloring lemma and the essential arc come from here. The
+      proof is changed in three points, listed under fidelity.
+  - title: "A Minimax Theorem for Directed Graphs"
+    authors: ["Cláudio L. Lucchesi", "Daniel H. Younger"]
+    type: "paper"
+    id: "https://doi.org/10.1112/jlms/s2-17.3.369"
+    location: "J. London Math. Soc. (2) 17 (1978), 369–374"
+    relationship: "formalizes"
+    note: >-
+      Original source of the theorem. We did not read this paper. Abdi credits
+      the theorem and the coloring lemma to Lucchesi and Younger (1976).
+  - title: "On two minimax theorems in graph"
+    authors: ["László Lovász"]
+    type: "paper"
+    id: "https://doi.org/10.1016/0095-8956(76)90049-6"
+    location: "J. Combin. Theory Ser. B 21 (1976), 96–103"
+    relationship: "formalizes"
+    note: >-
+      Original source of the proof by uncrossing and an essential arc, cited
+      through Abdi. We did not read this paper. The formal proof follows Abdi.
+
+related_formalizations:
+  - id: "https://github.com/lefttosolve2/open-math-agents/pull/189708"
+    relationship: "independent"
+    note: >-
+      Lean proof by dynamicwebpaige, 4 December 2026, in a pull request that was
+      not merged on 26 December, of the case of weights one for weakly connected
+      finite multigraphs without loops. It uses linear programming. A lemma
+      gives an optimal family of cuts for every natural weight function. A
+      dijoin is constructed only for weights one. File
+      proofs/arxiv-1909.08373.R1.H1.lean at commit
+      8c9e1008945c311e520b09e13b4192818b128890.
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/e208a108b215b8924f2118be215c53a3fc053a92/proofs/arxiv-1909.08373.R1.H1.lean"
+    relationship: "independent"
+    note: >-
+      Lean proof by mattdorman, merged on 24 December 2026, of the case of
+      weights one for weakly connected finite multigraphs without loops. It uses
+      linear programming. A lemma gives, for every natural capacity function, a
+      family of cuts that attains the optimum of the linear program. The dijoin
+      is constructed only for capacities one, but the argument works for all
+      natural capacities. We checked this in Lean on a modified copy, which
+      gives the weighted equality for weakly connected digraphs. We used no code
+      from it.
+  - id: "https://github.com/fuglede/multiagent-comparator-jones/blob/2cce3ddebb1c33992ab12aab68471c1d27efd107/topology/ArborescentTopology/LucchesiYounger.lean"
+    relationship: "independent"
+    note: >-
+      Lean proof by fuglede, 17 December 2026, of the case of weights one for
+      weakly connected finite multigraphs, with a set of arcs that the cuts
+      must avoid. This amounts to weights zero and one. It also colors by
+      counting, without a tree.
+  - id: "https://github.com/GurdjieffTrader/lean-aportes/blob/10a2cee73900a096a5a7e7aba6b340533eafb597/LeanAportes/LucchesiYounger/Solution.lean"
+    relationship: "independent"
+    note: >-
+      Lean proof by GurdjieffTrader, 20 December 2026, of the statement of
+      Formal Conjectures for digraphs without parallel arcs: if every dijoin has
+      at least k arcs, there are k disjoint directed cuts. Its general form
+      counts only the arcs of a chosen set. A lemma that halves a family of cuts
+      allows arbitrary capacities, but the theorem is for capacities one.
+  - id: "https://github.com/dumbjack/lucchesi-younger-lean/blob/2c1901fc9b15abb2d14bcfcf740c5316b948a576/Solution.lean"
+    relationship: "independent"
+    note: >-
+      Lean proof by dumbjack, 26 December 2026, of the same statement of Formal
+      Conjectures. A lemma that keeps at least half of a family of cuts allows
+      arbitrary capacities, but the theorem is for capacities one.
+  - id: "https://github.com/facebookresearch/atlas-lean/blob/59c15124e53acaaffcf98f9888fad4b827fa182e/library/WantedExt/GraphTheory/LucchesiYoungerWanted.lean"
+    relationship: "other"
+    note: >-
+      Statements of the theorem and of its weighted form in ATLAS, without
+      proof. We do not prove the ATLAS statements, which use other
+      definitions.
+
+status:
+  scope: >-
+    Three theorems are compared: the existence of a dijoin and a family of
+    directed cuts of the same value for arbitrary natural weights, the
+    equality of the attained minimum and maximum, and the case of weights one
+    with pairwise disjoint cuts. The digraphs are finite. We do not treat
+    infinite digraphs or real weights, and give no algorithm. The results were
+    known, and we claim no priority. The case of weights one had at least five
+    Lean proofs before this one, one of them in an open pull request. We found
+    no Lean proof of the weighted statement in searches on 26 December 2026 of
+    GitHub code, repositories, issues and pull requests, of Palomar, and of
+    the web. The searches also covered Isabelle and Rocq files on GitHub. They
+    were by keyword, we did not open every result, and the index of GitHub is
+    not complete. They are therefore partial.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author asked for the complete theorem and approved the direction and
+    the preparation of this package. AI assistance covered the search for and
+    selection of the theorem, the literature search, proof design, Lean
+    implementation, debugging, review, documentation and local verification.
+
+fidelity:
+  divergences: >-
+    A directed cut must be nonempty: IsShore asks that no arc enter the set and
+    that some arc leave it. Abdi asks instead that the set be nonempty and
+    proper. The definitions agree for weakly connected digraphs. With his
+    definition a disconnected digraph has an empty cut and no dijoin. With ours
+    a dijoin is a set of arcs whose contraction makes every weak component
+    strongly connected. This last equivalence is not proved in Lean. Cuts are
+    counted by their shores, in families indexed by Fin k, so a cut may be
+    repeated. The proof differs from Abdi's in three points. He proves the case
+    of weights one by contracting an essential arc and deduces the weighted
+    case by contraction and subdivision, while we use induction on the sum of
+    the weights and lower the weight of an essential arc by one. He colors by
+    the layers of a directed tree, while we compute the color by counting. He
+    reduces to connected digraphs, while we use a weaker cross-free condition,
+    in which the intersection or the union of two shores may have an empty cut.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    A separate AI-assisted review was carried out by the same reviewer in two
+    stages. The first examined the development before it was packaged. It
+    compared the statement with Abdi's notes, read the definitions and all the
+    proofs, rebuilt the files from source, checked the type of the main
+    theorem against a statement fixed in advance, and checked the axioms. With
+    programs of its own it compared the minimum and the maximum in 14488 small
+    weighted digraphs, including loops, parallel arcs, disconnected digraphs
+    and arcs of weight zero, and found no difference. It asked that the
+    convention of nonempty cuts be explained and that the earlier Lean proofs
+    it had found of the case of weights one be cited, which was done. The Lean
+    code of the package is the reviewed code with translated names, split into
+    other files, with different comments and imports. A script checked this.
+    The second stage read the package: the Challenge, the README, the
+    docstrings, the metadata and the local records. It did not rebuild the
+    package. It found no defect in the Lean code. It asked for a fifth earlier
+    proof to be cited, for the distance to the earlier proofs to be stated
+    more exactly, for a correction in the credits, and for the docstring of
+    IsDijoin to say that the equivalence with contraction is not proved. For
+    the distance it compiled a modified copy of the proof by mattdorman. The
+    corrections were applied afterwards, with some changes in wording, and the
+    reviewer has not read the result. After the second stage only comments
+    changed in the Lean files, and the package was rebuilt from source. Local
+    Comparator, run again without its sandbox, accepted the three theorems
+    with Lean's kernel, con-ron and NanoDa. No independent human mathematical
+    review is claimed.
+
+alignment:
+  namespace: "LucchesiYounger"
+  statements:
+    - source: "Abdi, Corollary 8.4"
+      lean: "LucchesiYounger.weighted"
+      module: "Solution"
+      status: "proved"
+      note: "A dijoin and a family of directed cuts with the same value, for arbitrary natural weights."
+    - source: "Abdi, Corollary 8.4"
+      lean: "LucchesiYounger.weighted_min_max"
+      module: "Solution"
+      status: "proved"
+      note: "Equality of the minimum and the maximum, both attained."
+    - source: "Lucchesi and Younger (1978), as cited by Abdi, Theorem 8.3"
+      lean: "LucchesiYounger.unweighted"
+      module: "Solution"
+      status: "proved"
+      note: "The case of weights one, with pairwise disjoint cuts."
