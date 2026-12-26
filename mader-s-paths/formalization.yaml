@@ -1,0 +1,198 @@
+version: "v0.4"
+
+project:
+  name: "Mader's theorem on disjoint S-paths"
+  description: >-
+    Let some vertices of a finite simple graph be divided into disjoint
+    classes. An S-path is a path whose ends are in different classes. Mader
+    (1978) proved a min-max formula for the maximum number of pairwise
+    vertex-disjoint S-paths: it is the minimum of |U0| + sum of
+    floor(|Bi| / 2) over the partitions U0, U1, ..., Un of the vertices such
+    that every S-path that avoids U0 traverses an edge with both ends in the
+    same Ui, where Bi is the set of vertices of Ui that are in a class or
+    have a neighbour outside U0 and Ui. We give a Lean proof for all finite
+    simple graphs and all families of disjoint classes, with a family of
+    paths and a partition that attain the common value. The theorem is also
+    proved for paths with no vertex of a class in their interior, and
+    Gallai's theorem on disjoint T-paths (1961) is included. The proof
+    follows Schrijver (2001), who deduces the theorem from Gallai's theorem
+    and this one from the Tutte-Berge formula. The formula is adapted from
+    an existing Lean proof. The mathematics is known. The contribution is
+    the formalization.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C38", "05C70"]
+
+sources:
+  - title: "A Short Proof of Mader's S-Paths Theorem"
+    authors: ["Alexander Schrijver"]
+    type: "paper"
+    id: "https://doi.org/10.1006/jctb.2000.2029"
+    location: "J. Combin. Theory Ser. B 82 (2001), 319–321"
+    relationship: "formalizes"
+    note: >-
+      Source of the statement and of the proof. We read it completely in the
+      author's copy at https://homepages.cwi.nl/~lex/files/mader5.pdf. As in
+      our main theorem, an S-path may have vertices of the classes in its
+      interior. The article deduces the case of classes with one vertex from
+      the Tutte-Berge formula.
+  - title: "Tutte-Berge => Gallai => Mader. Notes for our seminar"
+    authors: ["Alexander Schrijver"]
+    type: "other"
+    id: "https://homepages.cwi.nl/~lex/files/mader_gallai_tutteb.pdf"
+    location: "Theorems 2 and 3 and their proofs"
+    relationship: "formalizes"
+    note: >-
+      Longer version of the same proof, which we read completely and used as
+      a guide. The notes exclude vertices of the classes from the interior of
+      an S-path. With that definition, the assertion after (9) that each
+      S-path is an S''-path is not literally true, since the added vertex u
+      may be in the interior. It is enough to pass to a part of the path, and
+      the conclusion that the minimum does not decrease holds. Our proof uses
+      the convention of the article at that step. We extract the paths of
+      Gallai's theorem by counting in the components of a projected matching,
+      where the notes follow the components of the union of two matchings. We
+      did not formalize the proof of the Tutte-Berge formula in the notes.
+  - title: "Über die Maximalzahl kreuzungsfreier H-Wege"
+    authors: ["Wolfgang Mader"]
+    type: "paper"
+    id: "https://doi.org/10.1007/BF01226465"
+    location: "Arch. Math. (Basel) 31 (1978), 387–402"
+    relationship: "formalizes"
+    note: >-
+      Original source of the theorem, cited through Schrijver. We did not
+      read this paper. The formal proof follows Schrijver.
+  - title: "Maximum-Minimum Sätze und verallgemeinerte Faktoren von Graphen"
+    authors: ["Tibor Gallai"]
+    type: "paper"
+    id: "https://doi.org/10.1007/BF02066678"
+    location: "Acta Math. Acad. Sci. Hungar. 12 (1961), 131–173"
+    relationship: "formalizes"
+    note: >-
+      Original source of the theorem on disjoint T-paths, cited through
+      Schrijver. We did not read this paper. The formal proof follows
+      Schrijver.
+
+related_formalizations:
+  - id: "https://github.com/LeanPool/lean-pool/blob/8fdef0c2313f559cc2e3a45ef7676f57c8d19abd/LeanPool/ClassicalMatchingFactors/Matching/Berge.lean"
+    relationship: "adapts"
+    note: >-
+      Lean proof of the Tutte-Berge formula by Juan Pablo Traverso Gianini,
+      under Apache-2.0. Mader/TutteBerge.lean is adapted from this file. It
+      keeps the copyright notice and lists the changes: the theorem on
+      augmenting paths was removed, the header was replaced and one corollary
+      was added. The other proofs are unchanged.
+  - id: "https://github.com/jtraverso/berge-matching/blob/b9c91bfbbe08ee7266ee3cb3543dff4e4ca8bc8c/BergeLib/Berge.lean"
+    relationship: "adapts"
+    note: >-
+      Original repository of the LeanPool file, by Juan Pablo Traverso
+      Gianini, under Apache-2.0. This commit is version 1 of the registry
+      entry PALOMAR-2026-10-16-000011, "Berge's theorem and the Tutte-Berge
+      formula".
+
+status:
+  scope: >-
+    Four theorems are compared: the equivalence between m disjoint S-paths
+    and the lower bound m for all admissible partitions, the form with a
+    family of paths and a partition of the same value, the equivalence for
+    paths with no vertex of a class in their interior, and Gallai's theorem.
+    The graphs are finite and simple, and need not be connected. We do not
+    treat infinite graphs or multigraphs, and give no algorithm. The results
+    were known, and we claim no priority. We found no earlier formal proof of
+    Mader's theorem on disjoint S-paths in searches on 26 December 2026 of
+    Palomar, the pull requests of ATLAS, Formal Papers, TauCeti, Left to Solve
+    and formal-conjectures, GitHub code search, and web searches that
+    included the Archive of Formal Proofs. The searches were by keyword, and
+    therefore partial.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author asked for the formalization of a complete theorem and approved
+    the direction. AI assistance covered the search for and selection of the
+    theorem, the literature search, proof design, Lean implementation,
+    debugging, review, documentation and local verification.
+
+fidelity:
+  divergences: >-
+    The family of disjoint classes is given by a function s from V to
+    Option I, whose nonempty fibres are the classes. A partition is a
+    function U from V to the natural numbers, where U0 is the set of vertices
+    with label 0. The value is summed over the nonzero labels in use.
+    These finitely many nonempty sets can be renumbered as U1, ..., Un, and
+    labels that are not used contribute nothing. The set U0 may be empty. The condition that
+    the traversed edge is inside Ui with i > 0 is not written, because the
+    path avoids U0. The main theorem allows vertices of the classes in the
+    interior of an S-path, as in Schrijver's article. The theorem
+    mader_S_paths_strict excludes them, as in his notes, both in the family of
+    paths and in the condition on the partition. The minimum is expressed by
+    a bound for all partitions in mader_S_paths and as an attained value in
+    mader_min_max. Schrijver minimizes the number of edges minus the number of
+    unordered pairs of vertices in different classes. We use the number of
+    edges plus the number of ordered pairs, including pairs of equal
+    vertices, for which some vertex is in no class or both are in the same
+    class. This natural number decreases in each step of the induction.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    A separate AI-assisted review was carried out in three passes by the same
+    reviewer. The first compared the definitions and the main statement with
+    Schrijver's article and notes, examined the exchange argument, and
+    identified the issue of convention after (9) described in the sources.
+    With programs of its own, it compared both sides of the formula for all
+    graphs with at most four vertices, up to renaming the classes, and for 120
+    random cases with five to seven vertices. The second pass read the
+    completed exchange proof and the final theorems, rebuilt the Lean files,
+    and checked their axioms. It also deduced from mader_S_paths a separately
+    written Lean statement, with a finite family of disjoint nonempty sets and
+    a partition into U0 and n nonempty blocks, in which the maximum and the
+    minimum are attained and equal. That file is not part of this package.
+    The third pass reviewed this package, including Challenge.lean,
+    gallai_T_paths, the README, the docstrings, the metadata and the
+    attributions. It compared the seven proof modules and the thirteen
+    definitions of Mader/Basic.lean with the development reviewed before,
+    compared the six definitions and four statements of the Challenge with the
+    solution, and rebuilt the ten Lean files. The four theorems use only
+    propext, Classical.choice and Quot.sound. The review found no mathematical
+    defect and proposed corrections to the documentation, on the trimming in
+    the exchange, the description of Gallai's theorem, the relationships to
+    the sources and the account of the review. They were applied afterwards,
+    with changes in wording, and the reviewer has not read the result. No Lean
+    code changed after the review, only comments. Local Comparator, run
+    without its sandbox, accepted the four theorems with Lean's kernel,
+    con-ron and NanoDa. The third pass read its record and did not run it
+    again. No independent human mathematical review is claimed.
+
+alignment:
+  namespace: "SimpleGraph"
+  statements:
+    - source: "Schrijver (2001), Mader's S-paths theorem; Mader (1978), as cited there"
+      lean: "SimpleGraph.mader_S_paths"
+      module: "Solution"
+      status: "proved"
+      note: "For every m, there are m disjoint S-paths if and only if all admissible partitions have value at least m."
+    - source: "Schrijver (2001), Mader's S-paths theorem"
+      lean: "SimpleGraph.mader_min_max"
+      module: "Solution"
+      status: "proved"
+      note: "Equality of maximum and minimum, with a family of paths and a partition that attain them."
+    - source: "Schrijver, notes, Theorem 3"
+      lean: "SimpleGraph.mader_S_paths_strict"
+      module: "Solution"
+      status: "proved"
+      note: "The S-paths have no vertex of a class in their interior."
+    - source: "Schrijver, notes, Theorem 2; Gallai (1961), as cited there"
+      lean: "SimpleGraph.gallai_T_paths"
+      module: "Solution"
+      status: "proved"
+      note: "The T-paths have no interior vertex in T, as in the notes."
