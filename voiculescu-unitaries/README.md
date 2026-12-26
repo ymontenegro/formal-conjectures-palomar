@@ -31,10 +31,16 @@ $$\min\{\|U-S\|+\|V-\Omega\| : U,V\text{ unitary},\ UV=VU\}=2\cos\frac{\pi}{2n}.
    segment are invertible.
 3. **Two homotopies.** Suppose that $\alpha+\beta<\pi-\pi/n$, and consider the loop
    $$t\mapsto\frac{\det((1-t)+tYX')}{\det((1-t)+tXY')}.$$
-   Contracting $X$ and $Y$ to the identity shows that its winding number is 0.
-   Rotating $XY'$ to $\omega XY'$ shows that it is 1. This is a contradiction, so
-   $\alpha+\beta\ge\pi-\pi/n$, and the lower bound follows. The invariance of the
-   winding number is in [Winding](VoiculescuUnitaries/Winding.lean).
+   Contracting $X$ and $Y$ to the identity shows that its winding number is 0. For
+   the second homotopy, replace $YX'=\omega XY'$ by $e^{2\pi is/n}XY'$ with
+   $0\le s\le1$. The resulting path starts at $1$ and ends at
+   $\det(e^{2\pi is/n}I)=e^{2\pi is}$, so in general it is not closed. Multiplying it
+   by $e^{-2\pi ist}$ closes every path. For $s=0$ the loop is constant, so all these
+   loops have winding number 0. For $s=1$ the factor is $e^{-2\pi it}$, and removing
+   it adds one turn. Hence the original loop has winding number 1. This is a
+   contradiction, so $\alpha+\beta\ge\pi-\pi/n$, and the lower bound follows. The
+   invariance of the winding number is in
+   [Winding](VoiculescuUnitaries/Winding.lean).
 4. **Equality.** The matrix $S^*\Omega$ is unitary and its $n$-th power is a scalar.
    This restricts its eigenvalues and gives $\|S-\Omega\|\le2\cos(\pi/(2n))$. See
    [Distance](VoiculescuUnitaries/Distance.lean).
