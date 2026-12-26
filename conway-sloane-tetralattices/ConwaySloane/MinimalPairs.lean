@@ -9,9 +9,9 @@ public import ConwaySloane.Coordinates
 /-!
 # Minimal pairs of vectors in different classes
 
-This replaces Lemmas 4.2 and 4.3 and Proposition 4.4 of Cerviño and Hein. Every vector outside `3L`
-dominates a pattern coordinatewise, and patterns are compared by linear inequalities in
-`a₀ < a₁ < a₂ < a₃`.
+This replaces Lemmas 4.2 and 4.3 and Proposition 4.4 of Cerviño and Hein. The squares of the
+coordinates of every vector of `T₊ ℤ⁴` outside `3ℤ⁴` dominate a pattern, and patterns are compared
+by linear inequalities in `a₀ < a₁ < a₂ < a₃`.
 -/
 
 @[expose] public section
@@ -27,7 +27,7 @@ lemma sq_ge {x : ℤ} (n : ℕ) (h : x ≤ -n ∨ (n : ℤ) ≤ x) : (n : ℤ) ^
   rcases h with h | h <;> nlinarith [Int.natCast_nonneg n]
 
 set_option maxHeartbeats 4000000 in
-/-- Every vector outside `3L` dominates a pattern of its class. -/
+/-- Every vector of `T₊ ℤ⁴` outside `3ℤ⁴` dominates a pattern of its class. -/
 lemma exists_pat {v : Fin 4 → ℤ} (h : Mem 1 v) (hn : ¬ ∀ j, 3 ∣ v j) :
     ∃ k, ∀ j, pat (idx v) k j ≤ v j ^ 2 := by
   have hi := idx_dvd h

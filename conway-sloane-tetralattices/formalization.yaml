@@ -42,8 +42,9 @@ sources:
       arXiv:0910.2127v1 completely. Our proof follows its strategy: the
       cancellation of Lemma 3.6 and Corollary 3.7, and the first coefficient
       of Section 5, with the values -12(b-a)(d-c) and -96a(c-b). We use for
-      each t the finite sum of <l,k>^2 over pairs with |l|^2 + |k|^2 = t in
-      place of the series Theta_{1,1}, and we replace the table of minimal
+      each t the finite sum of B(l,k)^2 over pairs with B(l,l) + B(k,k) = t,
+      where l, k are in the integer coordinate lattice and B is the sum of
+      a_i l_i k_i, in place of the series Theta_{1,1}, and we replace the table of minimal
       vectors of Lemmas 4.2 and 4.3 and Proposition 4.4 by coordinatewise
       bounds and linear inequalities in the parameters.
   - title: "Four-dimensional lattices with the same theta series"
@@ -158,8 +159,10 @@ fidelity:
     same Gram matrix. Cerviño and Hein state their Theorem 5.1 for a lattice
     that differs from L+ by the reflection diag(1, -1, 1, 1). The Gram
     matrices omit the factor 1/12, which does not affect equivalence. The
-    forms S1 and S2 of Schiemann are Gram matrices of L- and of L+
-    respectively, divided by 12.
+    forms S1 and S2 of Schiemann are, for a = (1, 7, 13, 19), Gram matrices
+    of L- and of L+ respectively after integral changes of basis: 12 S1 =
+    V1^T gram(-1, a) V1 and 12 S2 = V2^T gram(1, a) V2 with V1 and V2
+    invertible over Z, where gram is the matrix without the factor 1/12.
     The sources compare lattices up to linear isometry or integral
     equivalence. The equivalence for isometries of L+ and L- as metric
     spaces is our addition. Its non-isometry part is formally stronger, and

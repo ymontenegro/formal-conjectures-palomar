@@ -9,8 +9,9 @@ public import ConwaySloane.Main
 /-!
 # The pair of Schiemann
 
-The case `a = (1, 7, 13, 19)`. The form `S₁` is a Gram matrix of `L₋` and `S₂` one of `L₊`, both
-divided by `12`.
+The case `a = (1, 7, 13, 19)`. After integral changes of basis `V₁` and `V₂`, the matrices
+`gram (-1) a` and `gram 1 a`, which omit the factor `1/12`, become `12 S₁` and `12 S₂`. Hence `S₁`
+is a Gram matrix of `L₋` and `S₂` one of `L₊`.
 -/
 
 @[expose] public section

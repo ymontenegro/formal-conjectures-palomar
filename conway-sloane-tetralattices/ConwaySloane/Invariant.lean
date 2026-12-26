@@ -10,18 +10,19 @@ public import ConwaySloane.Coordinates
 # The invariant of Cerviño and Hein, as a finite sum
 
 Cerviño and Hein use the series `Θ₁,₁`. Here it suffices to take, for each `t`, the sum of
-`⟨l,k⟩²` over the pairs of lattice vectors with `‖l‖² + ‖k‖² = t`.
+`B(l,k)²` over the pairs of vectors of `T s ℤ⁴` with `B(l,l) + B(k,k) = t`. The form `B` is `12`
+times the Euclidean inner product of the corresponding vectors of `L s a`.
 -/
 
 @[expose] public section
 
 namespace ConwaySloane
 
-/-- Pairs of lattice vectors with `‖l‖² + ‖k‖² = t` (up to the factor `12`). -/
+/-- Pairs of vectors of `T s ℤ⁴` with `B(l,l) + B(k,k) = t`. -/
 def pairs (s : ℤ) (a : Fin 4 → ℝ) (t : ℝ) : Set ((Fin 4 → ℤ) × (Fin 4 → ℤ)) :=
   {p | Mem s p.1 ∧ Mem s p.2 ∧ B a p.1 p.1 + B a p.2 p.2 = t}
 
-/-- The sum of `⟨l,k⟩²` over `pairs s a t`. -/
+/-- The sum of `B(l,k)²` over `pairs s a t`. -/
 noncomputable def S (s : ℤ) (a : Fin 4 → ℝ) (t : ℝ) : ℝ :=
   ∑ᶠ p ∈ pairs s a t, B a p.1 p.2 ^ 2
 

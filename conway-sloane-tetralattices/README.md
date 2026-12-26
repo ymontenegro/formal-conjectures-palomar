@@ -26,7 +26,11 @@ on the forms of Schiemann.
   isometric as metric spaces exactly when two parameters coincide.
 - `schiemann_same_representations` and `schiemann_not_equivalent`: the quaternary forms $S_1$ and
   $S_2$ of Schiemann represent every integer equally often and are not equivalent over
-  $\mathbb Z$. They are Gram matrices of $L_-$ and $L_+$ for $a=(1,7,13,19)$, divided by 12.
+  $\mathbb Z$. For $a=(1,7,13,19)$ and suitable $V_1,V_2\in GL_4(\mathbb Z)$, we have
+  $12S_1=V_1^{\mathsf T}G_-V_1$ and $12S_2=V_2^{\mathsf T}G_+V_2$, where
+  $G_\pm=T_\pm^{\mathsf T}\operatorname{diag}(a)T_\pm$ is the matrix `gram`, without the factor
+  $1/12$. Thus $S_1$ and $S_2$ are Gram matrices of $L_-$ and $L_+$ in other bases than the
+  generators displayed above.
 
 Equal lengths are stated as equal numbers of lattice vectors of each norm, that is, equal theta
 series. The statements on tori concern metric spaces; nothing is claimed about the Laplace
@@ -36,19 +40,26 @@ spectrum.
 
 1. **Integer coordinates** ([Coordinates](ConwaySloane/Coordinates.lean)). Since
    $T_\pm T_\pm^{\mathsf T}=12$, the lattice $T_\pm\mathbb Z^4$ is described by congruences modulo 2,
-   4 and 3. The condition modulo 3 is the same for both signs.
+   4 and 3. The condition modulo 3 is the same for both signs. From here on, a vector of $L_\pm$ is
+   represented by $v\in T_\pm\mathbb Z^4$, and we use the form $B(v,w)=\sum_i a_iv_iw_i$, which is
+   12 times the Euclidean inner product of the corresponding vectors of $L_\pm$.
 2. **Equal lengths** ([Main](ConwaySloane/Main.lean)). The map $\Psi$ of Conway and Sloane changes
    the sign of the first coordinate divisible by 3. It sends $L_+$ onto $L_-$.
 3. **Invariant** ([Invariant](ConwaySloane/Invariant.lean)). For each $t$, the sum of
-   $\langle l,k\rangle^2$ over pairs of lattice vectors with $|l|^2+|k|^2=t$ is finite and invariant
-   under isometries. Cerviño and Hein use the corresponding series $\Theta_{1,1}$.
-4. **Cancellation** ([Sorted](ConwaySloane/Sorted.lean)). Comparing the two sums through $\Psi$,
-   an involution cancels the pairs with exactly one vector in $3L$, and pairs in the same class
-   contribute zero, as in Lemma 3.6 and Corollary 3.7 of Cerviño and Hein.
+   $B(l,k)^2$ over the pairs $l,k\in T_\pm\mathbb Z^4$ with $B(l,l)+B(k,k)=t$ is finite and
+   invariant under isometries of $L_\pm$. Cerviño and Hein use the corresponding series $\Theta_{1,1}$.
+4. **Cancellation** ([Sorted](ConwaySloane/Sorted.lean)). Let $K=T_+\mathbb Z^4\cap3\mathbb Z^4$ be
+   the set of vectors of $T_+\mathbb Z^4$ with all coordinates divisible by 3. A vector of
+   $T_+\mathbb Z^4$ outside $K$ has exactly one coordinate divisible by 3, and its position is the
+   class of the vector; $K$ is one more class. Through $\Psi$, the difference of the two sums is the
+   sum of $B(l,k)^2-B(\Psi l,\Psi k)^2$ over the pairs in $T_+\mathbb Z^4$. An involution cancels the
+   pairs with exactly one vector in $K$, and pairs in the same class contribute zero, as in
+   Lemma 3.6 and Corollary 3.7 of Cerviño and Hein.
 5. **First term** ([MinimalPairs](ConwaySloane/MinimalPairs.lean)). If $a_0<a_1<a_2<a_3$, the first
-   $t$ with a contribution is $\min(10a_0+10a_1+2a_2+2a_3,\ 25a_0+5a_1+5a_2+a_3)$, and each
-   contribution there equals $-12(a_1-a_0)(a_3-a_2)$ or $-96a_0(a_2-a_1)$. Each vector outside $3L$
-   dominates one of a few patterns coordinatewise, so the comparison reduces to linear inequalities.
+   $t$ with a contribution left is $\min(10a_0+10a_1+2a_2+2a_3,\ 25a_0+5a_1+5a_2+a_3)$. There each
+   remaining pair, of two different classes other than $K$, contributes $-12(a_1-a_0)(a_3-a_2)$ or
+   $-96a_0(a_2-a_1)$. The squares of the coordinates of each vector of $T_+\mathbb Z^4$ outside $K$
+   dominate one of a few patterns, so the comparison reduces to linear inequalities.
 6. **Any order** ([Permutations](ConwaySloane/Permutations.lean)). A transposition of two
    parameters, with suitable signs, exchanges $L_+$ and $L_-$, as in Remark (ii) of Conway and
    Sloane. The separation by the invariant is symmetric in the two lattices, so the general case

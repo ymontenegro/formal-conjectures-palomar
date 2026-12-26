@@ -15,7 +15,7 @@ public import ConwaySloane.MinimalPairs
 
 namespace ConwaySloane
 
-/-- `v ∈ 3L`. -/
+/-- Every coordinate of `v` is divisible by `3`, that is, `v ∈ 3ℤ⁴`. -/
 def All3 (v : Fin 4 → ℤ) : Prop := ∀ j, 3 ∣ v j
 
 instance : DecidablePred All3 := fun v => inferInstanceAs (Decidable (∀ j, 3 ∣ v j))
@@ -25,7 +25,7 @@ lemma idx_of_all3 {v : Fin 4 → ℤ} (h : All3 v) : idx v = 0 := by simp [idx, 
 lemma all3_flip (i : Fin 4) (v : Fin 4 → ℤ) : All3 (flip i v) ↔ All3 v := by
   simp only [All3, dvd_flip]
 
-/-- Involution that cancels the pairs with exactly one entry in `3L`. -/
+/-- Involution that cancels the pairs with exactly one entry in `3ℤ⁴`. -/
 def τ (p : (Fin 4 → ℤ) × (Fin 4 → ℤ)) : (Fin 4 → ℤ) × (Fin 4 → ℤ) :=
   if All3 p.1 ∧ ¬ All3 p.2 then (flip 0 (flip (idx p.2) p.1), p.2)
   else if ¬ All3 p.1 ∧ All3 p.2 then (p.1, flip 0 (flip (idx p.1) p.2))
