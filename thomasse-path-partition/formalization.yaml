@@ -13,7 +13,7 @@ project:
     the theorem of Las Vergnas on spanning forests with at most alpha leaves,
     and the existence of a connected spanning functional digraph with at most
     alpha - 1 leaves. We also prove that the bound alpha - 1 is optimal for
-    every alpha, by a simple family of examples. The contribution is the
+    every alpha at least 2, by a simple family of examples. The contribution is the
     formalization.
   authors: ["Yerko Montenegro"]
   responsible_maintainers: ["Yerko Montenegro"]
@@ -189,7 +189,7 @@ alignment:
       lean: "Thomasse.bound_optimal"
       module: "Solution"
       status: "proved"
-      note: "Optimality of alpha - 1 for leaves and for paths, for every alpha at least 1. The examples are stars with arcs in both directions."
+      note: "Optimality of alpha - 1 for leaves and for paths, for every alpha at least 2. The formal statement also includes alpha = 1, where the lower bound is 0 and not sharp. The examples are stars with arcs in both directions."
     - source: "Thomassé, Theorem 2"
       lean: "Thomasse.functional_digraph"
       module: "Solution"

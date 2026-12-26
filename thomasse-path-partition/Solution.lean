@@ -66,9 +66,10 @@ theorem path_partition {V : Type*} [Fintype V] (D : Digraph V)
   exact path_partition_of_card_le D hstrong _ (by omega)
     (fun S hS => (card_le_indepNum D S hS).trans (by omega)) _ le_rfl (by omega)
 
-/-- **The bound `α - 1` is optimal.** For every `a ≥ 1` there is a strong digraph with stability
-number `a` in which every spanning arborescence has at least `a - 1` leaves and every partition into
-directed paths has at least `a - 1` paths. -/
+/-- **The bound `α - 1` is optimal for `α ≥ 2`.** For every `a ≥ 1` there is a strong digraph with
+stability number `a` in which every spanning arborescence has at least `a - 1` leaves and every
+partition into directed paths has at least `a - 1` paths. For `a = 1` these lower bounds are `0` and
+carry no information, since there is always at least one leaf and one path. -/
 theorem bound_optimal (a : ℕ) (ha : 1 ≤ a) :
     ∃ (V : Type) (_ : Fintype V) (D : Digraph V), (∀ u v, ReflTransGen D.Adj u v) ∧
       D.toSimpleGraphInclusive.indepNum = a ∧

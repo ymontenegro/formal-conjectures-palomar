@@ -59,9 +59,10 @@ theorem path_partition {V : Type*} [Fintype V] (D : Digraph V)
       (∀ l ∈ P, l ≠ [] ∧ l.IsChain D.Adj) ∧ P.flatten.Nodup ∧ ∀ v, v ∈ P.flatten := by
   sorry
 
-/-- **The bound `α - 1` is optimal.** For every `a ≥ 1` there is a strong digraph with stability
-number `a` in which every spanning arborescence has at least `a - 1` leaves and every partition into
-directed paths has at least `a - 1` paths. -/
+/-- **The bound `α - 1` is optimal for `α ≥ 2`.** For every `a ≥ 1` there is a strong digraph with
+stability number `a` in which every spanning arborescence has at least `a - 1` leaves and every
+partition into directed paths has at least `a - 1` paths. For `a = 1` these lower bounds are `0` and
+carry no information, since there is always at least one leaf and one path. -/
 theorem bound_optimal (a : ℕ) (ha : 1 ≤ a) :
     ∃ (V : Type) (_ : Fintype V) (D : Digraph V), (∀ u v, ReflTransGen D.Adj u v) ∧
       D.toSimpleGraphInclusive.indepNum = a ∧

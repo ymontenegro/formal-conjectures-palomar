@@ -8,7 +8,7 @@ public import ThomassePaths.Stability
 import Mathlib.Tactic
 
 /-!
-# The bound `α - 1` is optimal
+# The bound `α - 1` is optimal for `α ≥ 2`
 
 The example is the star with centre `none`, `a` other vertices, and arcs in both directions.
 -/

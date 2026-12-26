@@ -15,7 +15,8 @@ his proof in Lean.
 - `path_partition`: its vertices can be partitioned into exactly $\alpha-1$
   nonempty directed paths.
 - `bound_optimal`: for every $\alpha\ge1$, some strong digraph needs at least
-  $\alpha-1$ leaves and at least $\alpha-1$ paths.
+  $\alpha-1$ leaves and at least $\alpha-1$ paths. So both bounds are optimal for
+  $\alpha\ge2$. For $\alpha=1$ the lower bound is 0 and carries no information.
 - `functional_digraph`, Theorem 2 of the article: a strong digraph on at least two
   vertices has a connected spanning subdigraph with all indegrees equal to one and
   at most $\alpha-1$ leaves.
