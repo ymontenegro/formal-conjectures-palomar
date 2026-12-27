@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "NashWilliams.strong_orientation",
+    "NashWilliams.exists_optimal_odd_pairing",
+    "NashWilliams.global_orientation"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

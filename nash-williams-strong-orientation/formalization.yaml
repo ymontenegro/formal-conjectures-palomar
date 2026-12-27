@@ -1,0 +1,170 @@
+version: "v0.4"
+
+project:
+  name: "The strong orientation theorem of Nash-Williams"
+  description: >-
+    Nash-Williams (1960) proved that every finite graph has an orientation in
+    which, for every ordered pair of vertices x, y at the same time, the
+    connectivity from x to y is at least half the edge connectivity between x
+    and y, rounded down. We give a Lean proof for finite multigraphs, with
+    loops, parallel edges and disconnected graphs allowed. We also prove the
+    theorem from which he deduces it: every finite graph has an optimal
+    odd-vertex-pairing. The well-known global case, in which a
+    2k-edge-connected graph has a k-arc-connected orientation, is a corollary,
+    and it already had Lean proofs. The contribution is a complete proof of
+    the local statement, in which the bound changes with each pair of vertices
+    and one orientation serves all pairs. The proof follows the original
+    paper. Connectivity is defined by cuts, as in the paper. The equivalent
+    form with edge-disjoint paths is not formalized.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C40", "05C20"]
+
+sources:
+  - title: "On orientations, connectivity and odd-vertex-pairings in finite graphs"
+    authors: ["C. St. J. A. Nash-Williams"]
+    type: "paper"
+    id: "https://doi.org/10.4153/CJM-1960-049-6"
+    location: "Canad. J. Math. 12 (1960), 555–567, Theorems 1 and 2"
+    relationship: "formalizes"
+    note: >-
+      Source of the statements and of the proof. We read it completely. The
+      differences are listed under fidelity.
+  - title: "Combinatorial Optimization: Polyhedra and Efficiency, Volume B"
+    authors: ["Alexander Schrijver"]
+    type: "book"
+    id: "isbn:9783540443896"
+    location: "Section 61.3"
+    relationship: "other"
+    note: >-
+      A second exposition of the theorem. We read this section for comparison.
+      The formal proof follows the original paper.
+
+related_formalizations:
+  - id: "https://github.com/jtraverso/nash-williams-orientation/blob/3412d885cf3ba6680770cb8014df96af8fa3d042/Challenge.lean"
+    relationship: "independent"
+    note: >-
+      Lean proof by Juan Pablo Traverso Gianini of the global case, for finite
+      multigraphs without loops and for simple graphs. In Palomar as
+      PALOMAR-2026-10-28-000004. According to its README, it uses Mader's lemma
+      and Lovász's splitting lemma. It has one k for the whole graph and does
+      not treat local connectivities or pairings.
+  - id: "https://github.com/wxy460/xu-graph-theory-lean/blob/a76ef040aa1bef05d30147eacfd49ba23a92296c/XuGraph/Chapter04/StrongOrientation.lean"
+    relationship: "independent"
+    note: >-
+      Lean proof by wxy460 of the global case, as an equivalence between
+      orientations with arc connectivity k and edge connectivity 2k. It
+      prescribes the outdegrees of the vertices.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/7f25530861ff70bbdf0eaaf1e2710275dd63c378/PaperLib/Combinatorics/EdgeConnectivity/Orientation.lean"
+    relationship: "independent"
+    note: >-
+      Lean proof in PaperLib of the global case, as an equivalence, for finite
+      multigraphs and for simple graphs. It also proves a local converse: if
+      each of two vertices stays reachable from the other after deleting any
+      fewer than k arcs, the graph is 2k-edge-connected between them. It uses
+      Mader's lemma and Lovász's splitting-off.
+  - id: "https://github.com/google-deepmind/formal-papers-2025/blob/6ef2753ce1aa0af97ab518e696ca3cd9f6a75421/arxiv/2508.18637/Papers/arxiv_2508_18637/Mader.lean"
+    relationship: "independent"
+    note: >-
+      Lean proof of Mader's splitting-off theorem, which preserves all local
+      edge connectivities between vertices other than the split vertex, in
+      finite multigraphs without loops. It is a related tool. That development
+      does not treat orientations or odd-vertex-pairings.
+
+status:
+  scope: >-
+    Three theorems are compared: the orientation theorem for all local
+    connectivities at once, the existence of an optimal odd-vertex-pairing, and
+    the global case with one k for the whole graph. The graphs are finite. We
+    do not treat infinite graphs, give no algorithm, and do not formalize the
+    description of connectivity by edge-disjoint paths. The results were known,
+    and we claim no priority. The global case had at least three Lean proofs
+    before this one. We found no Lean proof of the local theorem or of the
+    theorem on odd-vertex-pairings in searches on 26 December 2026 of GitHub
+    code, repositories, issues and pull requests, of ATLAS and of Palomar. The
+    searches also covered Isabelle and Rocq files on GitHub. They were by
+    keyword or by phrase, some lists of results were truncated, we did not open
+    every result, and the index of GitHub is not complete. They are therefore
+    partial.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author asked for the complete theorem and approved the direction and
+    the preparation of this package. AI assistance covered the search for and
+    selection of the theorem, the literature search, proof design, Lean
+    implementation, debugging, review, documentation and local verification.
+
+fidelity:
+  divergences: >-
+    The paper considers graphs without loops and connectivities between
+    different vertices. Here loops are allowed; they are in no cut and count
+    twice in the degree. For equal vertices both connectivities are zero by
+    convention, so the inequality is trivial. An odd-vertex-pairing is a
+    partition of the odd vertices into pairs in the paper, and here an
+    involution whose fixed points are the vertices of even degree. The paper
+    calls a pairing optimal if its reduced connectivity equals the local
+    connectivity rounded down to an even number, for all pairs of vertices. We
+    use the inequalities for all sets of vertices, which the paper shows to be
+    equivalent in Corollary 3D. That equivalence is not stated in Lean. The
+    proof follows the paper with two changes. The contracted graphs keep the
+    edges inside the contracted side as loops. The orientation of a graph with
+    even degrees, for which the paper cites a book of Kőnig, is proved with
+    Hall's theorem. Lemma 14 is stated with the only proper subset of Y that
+    the proof in the paper uses.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    A separate AI-assisted review examined the development before it was
+    packaged. It compared the statement with the paper, read the written
+    argument for the gluing steps and the files with the gluing along odd cuts,
+    the repair of pairings and the inductions, rebuilt all the files from
+    source, derived from them the main theorem with definitions fixed in
+    advance, and checked the axioms. With programs of its own it checked both
+    theorems in small multigraphs, among them 1131 classes with at most five
+    vertices and bounded multiplicities and 60254 random graphs with six or
+    seven vertices, and found no failure. It found no gap in the proof. The
+    Lean code of the package is the reviewed code with different comments and
+    imports, two unused variables renamed and the final theorems moved to
+    another file; a script checked this. The corollary global_orientation, the
+    documentation and the metadata were added afterwards. In a second stage the
+    same reviewer read them, compared them with the paper and with the cited
+    Lean files, and rebuilt the package from source. It read the local
+    Comparator result and did not run Comparator again. It found no defect in
+    the Lean code. It asked for the formalization of Mader's splitting-off
+    theorem to be cited, for the comparison with Lemma 14 and the description
+    of the converse in PaperLib to be corrected, and for these notes to be
+    updated. The corrections were applied afterwards, with some additions, and
+    the reviewer has not read the result. They changed only the documentation
+    and the metadata, not the Lean files. Local Comparator, run without its
+    sandbox, accepted the three theorems with Lean's kernel, con-ron and NanoDa.
+    No independent human mathematical review is claimed.
+
+alignment:
+  namespace: "NashWilliams"
+  statements:
+    - source: "Nash-Williams (1960), Theorem 1"
+      lean: "NashWilliams.strong_orientation"
+      module: "Solution"
+      status: "proved"
+      note: "One orientation that keeps half of every local connectivity, rounded down."
+    - source: "Nash-Williams (1960), Theorem 2"
+      lean: "NashWilliams.exists_optimal_odd_pairing"
+      module: "Solution"
+      status: "proved"
+      note: "Existence of an optimal odd-vertex-pairing, in the form of Corollary 3D."
+    - source: "Nash-Williams (1960), introduction"
+      lean: "NashWilliams.global_orientation"
+      module: "Solution"
+      status: "proved"
+      note: "The global case, with one k for the whole graph, stated by cuts."
