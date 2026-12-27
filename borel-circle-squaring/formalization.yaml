@@ -1,0 +1,197 @@
+version: "v0.4"
+
+project:
+  name: "Borel circle squaring"
+  description: >-
+    Marks and Unger (2017) proved that two bounded Borel sets in R^k of equal
+    positive Lebesgue measure, whose boundaries have upper Minkowski dimension
+    less than k, are equidecomposable by translations with finitely many Borel
+    pieces. We give a Lean proof for every k at least 1. In particular, a
+    closed disc and a closed square of equal area are equidecomposable by
+    translations with finitely many Borel pieces. The disc and the square
+    already had a Lean proof with arbitrary pieces, without measurability. The
+    contribution here is that the pieces are Borel and that the theorem is
+    general. The proof follows the plan of the paper: discrepancy on the
+    torus, a bounded real flow, a Borel cover by finite regions with separated
+    boundaries, an integral flow, and a Borel bijection between cells.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.LO", "math.CO", "math.MG"]
+  msc2020: ["03E15", "52B45", "05C21", "37A20"]
+
+sources:
+  - title: "Borel circle squaring"
+    authors: ["Andrew S. Marks", "Spencer T. Unger"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1612.05833v2"
+    location: "Theorem 1.2; Ann. of Math. 186 (2017), 581–605"
+    relationship: "formalizes"
+    note: >-
+      Source of the statement and of the plan of the proof. We read version 2
+      in arXiv. In the published version we compared only the statement of
+      Theorem 1.2 and the two passages mentioned under fidelity. The
+      differences are listed there.
+  - title: "Equidecomposability and discrepancy; a solution of Tarski's circle-squaring problem"
+    authors: ["Miklós Laczkovich"]
+    type: "paper"
+    id: "https://doi.org/10.1515/crll.1990.404.77"
+    location: "J. Reine Angew. Math. 404 (1990), 77–117"
+    relationship: "background"
+    note: >-
+      First solution of the circle-squaring problem, by translations and with
+      arbitrary pieces. Cited through Marks and Unger; we did not read it.
+  - title: "Decomposition of sets with small boundary"
+    authors: ["Miklós Laczkovich"]
+    type: "paper"
+    id: "https://doi.org/10.1112/jlms/s2-46.1.58"
+    location: "J. London Math. Soc. 46 (1992), 58–64"
+    relationship: "background"
+    note: >-
+      The theorem for sets with small boundary, with arbitrary pieces, and the
+      discrepancy estimate cited by Marks and Unger. Cited through them; we did
+      not read it.
+  - title: "Measurable circle squaring"
+    authors: ["Łukasz Grabowski", "András Máthé", "Oleg Pikhurko"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1501.06122"
+    location: "Ann. of Math. 185 (2017), 671–710"
+    relationship: "background"
+    note: >-
+      The version with pieces that are Lebesgue measurable and have the
+      property of Baire. We read its definition of the dimension and its
+      discrepancy estimate.
+
+related_formalizations:
+  - id: "https://github.com/plby/lean-proofs/blob/8822f7ddef30fadbd92e1c6ab4ed897af356af5e/src/latest/ErdosProblems/Erdos1124.lean"
+    relationship: "independent"
+    note: >-
+      Earlier Lean proof that a closed disc and a closed square of equal area
+      are equidecomposable by translations. The pieces are arbitrary sets,
+      with no measurability, and the theorem is only for the disc and the
+      square.
+  - id: "https://github.com/Drag0ndddd1118/jsp-000934-formalization/blob/14876152dac3df93afb5454f3b6493b4c9fe330c/Challenge.lean"
+    relationship: "independent"
+    note: >-
+      A standalone project with the same theorem for the disc and the square.
+      Its main file is the same as the one in plby/lean-proofs.
+  - id: "https://github.com/VictorLiwentao/borel-equidecomposition/blob/14eb4aae76d837de3a92252c6b0d444dac643bcc/Challenge.lean"
+    relationship: "independent"
+    note: >-
+      Borel equidecomposition in dimension at least 3 for bounded Borel sets
+      with nonempty interiors and equal volume, with no condition on the
+      boundaries. The motions are rigid motions, with rotations. It does not
+      cover dimensions 1 and 2, nor equidecomposition by translations only.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/SetTheory/Descriptive/BaireToast.lean"
+    relationship: "independent"
+    note: >-
+      Borel toasts for Borel graphs of bounded degree, outside an invariant
+      meagre Borel set. The cover used here reaches every point, for free
+      actions of Z^d, d at least 2, with maximal Borel marker sets.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/SetTheory/Descriptive/LayeredBorelToast.lean"
+    relationship: "independent"
+    note: >-
+      Hyperfiniteness by layers of Borel equivalence relations, outside the
+      orbits of the points that stay near the boundaries.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/a83cc06f548cf3e81555fba2de928e8d66fbe8e5/PaperLib/SetTheory/Descriptive/MarkerRegions.lean"
+    relationship: "independent"
+    note: >-
+      Rectangular marker regions of Gao and Jackson for the free part of the
+      shift of Z^n on two symbols. The proof here uses other cells.
+  - id: "https://github.com/shalunov/math/tree/d2e6106fe66166ba824189baffee7ca60d814885/borel-hyperfiniteness"
+    relationship: "independent"
+    note: >-
+      Hyperfiniteness of the Borel actions of certain extensions of nilpotent
+      groups. Its README does not mention flows or equidecompositions.
+
+status:
+  scope: >-
+    Two theorems are compared: the theorem of Marks and Unger for bounded Borel
+    sets of equal positive measure with small boundary, in every dimension
+    k at least 1, and its case of a closed disc and a closed square of equal
+    area. We do not formalize Section 7 of the paper, on the Borel complexity
+    of the pieces, and give no bound for their number. The results were known,
+    and we claim no priority. The disc and the square, with arbitrary pieces,
+    already had a Lean proof. We found no Lean proof of either theorem with
+    Borel pieces in searches on 27 December 2026 of GitHub code, repositories,
+    issues and pull requests, of Palomar and of arXiv. The searches in GitHub
+    also covered Isabelle and Rocq projects. The site of the Archive of Formal
+    Proofs gave no content, and we consulted a mirror. The searches were by
+    keyword and depend on the index of each site. They are therefore partial.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author directed the project and asked for the preparation of this
+    package. AI assistance covered the selection of the theorem, the literature
+    search, proof design, Lean implementation, debugging, review,
+    documentation and local verification.
+
+fidelity:
+  divergences: >-
+    The statement is that of Theorem 1.2. The upper Minkowski dimension is
+    defined with the volumes of open neighbourhoods and takes values in the
+    extended reals, and the empty set has the least value. Pieces may be empty.
+    The proof follows the plan of the paper with these changes. The discrepancy
+    estimate, which the paper cites from Laczkovich, is replaced by a
+    sufficient one proved with a second moment and the Borel-Cantelli lemma; it
+    needs a larger number of random translations. The accumulation points of
+    Lemma A.2 are replaced by the pigeonhole principle at each scale. The scales
+    in the proof of Theorem 5.5 have ratio 24 instead of 12, because the bound
+    for the diameters written in the paper fails with ratio 12 from
+    i = 2 on. The Euler cycle used to make the flow integral on boundaries is
+    replaced by a measurable rounding on connected finite graphs,
+    with a different constant. The rectangular tilings are replaced by cells
+    around markers with a direct bound for their boundaries. This also avoids
+    Remark 6.2 of the paper, an alternative sketch whose count of equidistant
+    points can fail in the supremum norm. These two points concern single lines
+    of the text and do not affect the theorem. Section 7 of the paper is not
+    formalized.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    A separate AI-assisted review examined the development before it was
+    packaged. It compared the statement with the paper, restated the
+    definitions independently and derived from the development the main theorem
+    and the case of the disc and the square, read the written arguments for the
+    cover and for the integral flow, rebuilt all the files from source, checked
+    the axioms, and replayed the 17 modules with leanchecker. With a program of
+    its own it tested the absorption step of the cover on samples in dimensions
+    1 and 2. It found no gap in the proof. The Lean code of the package is the
+    reviewed code with names and comments in English, imports for the module
+    system, current names for deprecated Mathlib lemmas and a few changes to
+    remove linter warnings; the final theorems were moved to another file. A
+    script checked this, declaration by declaration, and the reviewed
+    statements were derived from the package in Lean. A second AI-assisted
+    review examined the package. It compared the code with the reviewed
+    development using a program of its own, rebuilt the package from a clean
+    copy, checked the axioms, and read the documentation, the metadata, the
+    related Lean files and the passages of the paper discussed in the README.
+    The corrections it asked for were applied afterwards, and the reviewer has
+    not read the result. In the Lean files they changed only two header
+    comments.
+    Local Comparator, run without its sandbox, accepted the two theorems with
+    Lean's kernel, con-ron and NanoDa. No independent human mathematical review
+    is claimed.
+
+alignment:
+  namespace: "MarksUnger"
+  statements:
+    - source: "Marks and Unger (2017), Theorem 1.2"
+      lean: "MarksUnger.borel_equidecomposition"
+      module: "Solution"
+      status: "proved"
+      note: "Bounded Borel sets of equal positive measure with small boundary, by translations."
+    - source: "Marks and Unger (2017), introduction"
+      lean: "MarksUnger.borel_circle_squaring"
+      module: "Solution"
+      status: "proved"
+      note: "A closed disc and a closed square of equal area, with Borel pieces."
