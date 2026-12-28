@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GollinHeuer.H1_counterexample",
+    "GollinHeuer.exists_uniform_counterexample",
+    "GollinHeuer.not_conjecture63",
+    "GollinHeuer.ak_counterexample",
+    "InfiniteLucchesiYounger.regular_bipartite"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

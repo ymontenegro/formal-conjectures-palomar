@@ -1,0 +1,224 @@
+version: "v0.4"
+
+project:
+  name: "Counterexamples to a conjecture on the Kőnig property of infinite hypergraphs"
+  description: >-
+    Gollin and Heuer conjectured (arXiv:1909.08373, Conjecture 6.3) that a
+    hypergraph with only finite hyperedges has the Kőnig property if every
+    finite set of its hyperedges lies in a finite set of hyperedges with that
+    property. We give a Lean proof that this is false, even if every hyperedge
+    has three vertices. The counterexample is a hypergraph of Hollom and
+    Randall Shaw, based on a simpler one of Ahlswede and Khachatrian that also
+    works. The infinite Lucchesi–Younger conjecture and Conjecture 6.2 of the
+    same paper are not decided. We also prove a special case of the former, for
+    regular bipartite digraphs that are finite or one-ended.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C65", "05C63", "05C70", "05C20"]
+
+sources:
+  - title: "On the infinite Lucchesi-Younger conjecture I"
+    authors: ["J. Pascal Gollin", "Karl Heuer"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1909.08373v3"
+    location: "Conjectures 1.3, 1.5, 6.2 and 6.3; J. Graph Theory 98 (2021)"
+    relationship: "background"
+    note: >-
+      Source of the conjecture that is refuted, of the definitions, and of the
+      conjecture of which a special case is proved. We follow version 3 on
+      arXiv; the published version states Conjectures 6.2 and 6.3 in the same
+      form.
+  - title: "Counterexamples to conjectures on strong maximality and minimality"
+    authors: ["Lawrence Hollom", "Benedict Randall Shaw"]
+    type: "paper"
+    id: "https://doi.org/10.37236/14948"
+    location: "Sections 1.1, 2 and 3.1; Electron. J. Combin. 33(2) (2026), P2.11"
+    relationship: "adapts"
+    note: >-
+      Origin of the gadget, of the hypergraph H1, of the proof that H1 has no
+      strongly maximal matching, and of the filling that makes it 3-uniform.
+      That H1 lacks the Kőnig property follows in one step; our proof of that
+      failure is direct. The article does not mention Conjecture 6.3 or its
+      hypothesis.
+  - title: "A counterexample to Aharoni's strongly maximal matching conjecture"
+    authors: ["Rudolf Ahlswede", "Levon H. Khachatrian"]
+    type: "paper"
+    id: "https://doi.org/10.1016/0012-365X(95)00243-P"
+    location: "Discrete Math. 149 (1996), 289"
+    relationship: "adapts"
+    note: >-
+      Origin of the hypergraph formed by the finite sets whose size equals their
+      minimum, with a proof that it has no strongly maximal matching. That it
+      lacks the Kőnig property follows in one step; our proof of that failure is
+      direct. The article does not treat the Kőnig property or the hypothesis of
+      Conjecture 6.3.
+  - title: "Heritability of Kőnig's Property from finite edge sets"
+    authors: ["Marc Kaufmann", "Dominic van der Zypen"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2406.12540"
+    location: "Proposition 3.1"
+    relationship: "background"
+    note: >-
+      Negative answer to the original question of Aharoni, with infinite
+      hyperedges. It does not apply to Conjecture 6.3, where all hyperedges are
+      finite.
+  - title: "Infinite matching theory"
+    authors: ["Ron Aharoni"]
+    type: "paper"
+    id: "https://doi.org/10.1016/0012-365X(91)90327-X"
+    location: "Problem 6.7; Discrete Math. 95 (1991), 5–22"
+    relationship: "background"
+    note: >-
+      Origin of the question that Conjecture 6.3 modifies. Cited through Gollin
+      and Heuer; we did not read it.
+  - title: "Polyhedral and Algorithmic Methods in Network Connectivity"
+    authors: ["Michael Zlatin"]
+    type: "thesis"
+    id: "https://mzlatin.github.io/mzlatin%20thesis.pdf"
+    location: "p. 12; Carnegie Mellon University, 2024"
+    relationship: "background"
+    note: >-
+      States that in a finite regular bipartite digraph each perfect matching is
+      a dijoin. We read that passage only.
+  - title: "Disjoint dijoins for classes of dicuts in finite and infinite digraphs"
+    authors: ["J. Pascal Gollin", "Karl Heuer", "Konstantinos Stavropoulos"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2109.03518"
+    location: "Corollary 6.4"
+    relationship: "background"
+    note: >-
+      Implies the partition into perfect matchings in the special case, but not
+      that they meet the finite dicuts of larger size. We read that part only.
+
+related_formalizations:
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/c2d22e4976d0cdfb040e2ddba17796d9fa32bcc6/proofs/opg-strong-matchings-and-covers.lean#L46"
+    relationship: "independent"
+    note: >-
+      By TheWaler, pull request 8237 of open-math-agents. Formalizes the argument
+      of Hollom and Randall Shaw: the version of H1 built from the sets with
+      minimum at least three has no strongly maximal matching. The lemma
+      exists_better_matching_star gives the same for the corresponding part of
+      the hypergraph of Ahlswede and Khachatrian. It does not treat the Kőnig
+      property or the hypothesis of Conjecture 6.3.
+  - id: "https://github.com/google-deepmind/formal-papers-2024/blob/386f845dce130a8604f86e8df99303918c544a9f/arxiv/2406.12540/README.md"
+    relationship: "independent"
+    note: >-
+      Formalizes the article of Kaufmann and van der Zypen, with the same
+      conditions for the Kőnig property and infinite hyperedges. It does not
+      treat Conjecture 6.3.
+
+status:
+  scope: >-
+    Five theorems are compared. The first says that the hypergraph H1 of Hollom
+    and Randall Shaw, with hyperedges of at most three vertices, satisfies the
+    hypothesis of Conjecture 6.3 of Gollin and Heuer without having the Kőnig
+    property. The second gives a 3-uniform hypergraph with the same properties,
+    the third says that the conjecture is false, and the fourth is the simpler
+    counterexample of Ahlswede and Khachatrian, with hyperedges of unbounded
+    size. The fifth is a special case of Conjectures 1.3 and 1.5 of Gollin and
+    Heuer: a connected regular bipartite multigraph that is finite or
+    one-ended, directed from one side to the other, has a nested optimal pair,
+    given by any perfect matching and the stars of one side. Conjectures 1.3,
+    1.5 and 6.2 are not decided. The hypergraphs, the filling and the absence
+    of strongly maximal matchings were known, and the failure of the Kőnig
+    property follows from that in one step. We claim no priority. We found no
+    earlier refutation of Conjecture 6.3, no earlier statement of the special
+    case, and no formalization of either, in searches on 28 December 2026 of
+    arXiv, Crossref, OpenCitations, Semantic Scholar, Palomar, GitHub and the
+    web, and in the theses of Gollin and Heuer. The searches were limited:
+    Google Scholar, MathSciNet and zbMATH were not consulted, the second part
+    announced by Gollin and Heuer was not found, and the article of Aharoni was
+    not read.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author directed the project and asked for the preparation of this
+    package. AI assistance covered the literature search, the search for the
+    counterexample and for the special case, proof design, Lean
+    implementation, debugging, review, documentation and local verification.
+
+fidelity:
+  divergences: >-
+    Hypergraphs are those of Mathlib, a set of vertices and a set of hyperedges
+    contained in it; like the paper, we do not exclude the empty hyperedge. The
+    conjecture is stated for vertex types in Type, which is enough to refute
+    it. The hypergraph with hyperedges F' keeps all the vertices, as in the
+    paper. In H1 the elements of each original hyperedge are numbered in
+    increasing order, while the article allows any order, and the gadget of {1}
+    is the single edge {1}, a case in which the formula of the article
+    degenerates. The second theorem does not name the hypergraph; its proof
+    fills the hyperedges of H1. In the last theorem the digraph is given by two
+    maps from edges to vertices, and the bipartition by the condition that
+    every edge goes from A to its complement. Having one end is expressed with
+    the ends of Mathlib, defined by compatible choices of components; their
+    agreement with the ends defined by rays, for connected locally finite
+    graphs, is not formalized. That the square grid lies outside the cases (i)
+    to (vi) of Theorem 1.7 of the paper, and that the counterexamples do not
+    satisfy the hypothesis of Conjecture 6.2, are remarks that are not
+    formalized.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The refutation with H1, the one with the hypergraph of Ahlswede and
+    Khachatrian, and the special case were each examined by an AI-assisted
+    process that had not developed it. Each review compared the statement and
+    the definitions with the papers, checked the written argument, compiled the
+    file and checked the axioms. None asked for changes in the Lean code. The
+    package is the reviewed code with comments in English, imports for the
+    module system, another namespace for the special case, other names for one
+    definition and some theorems, a single copy of the shared lemmas and a
+    division into modules. The statement that the stars are nested was added
+    afterwards, with its definition and proof. A separate AI-assisted review,
+    by a process that had not taken part in the development, then examined the
+    whole package. It compared the code with the reviewed files by a comparison
+    of its own, compared the statements with the papers, and proved in Lean
+    that the definition of nested dicuts agrees with the one of Gollin and
+    Heuer. It rebuilt the package from source, taking Mathlib as given, checked
+    the axioms of every declaration, replayed the modules of the solution with
+    leanchecker, and compared the documentation and the metadata with the code
+    and the cited sources. It found no defect in the Lean code. It asked for
+    these notes to be updated and for small corrections in the documentation,
+    which were applied afterwards; the reviewer has not read the result. It did
+    not run Comparator. Local Comparator, run without its sandbox, accepted the
+    five theorems with Lean's kernel, con-ron and NanoDa. No independent human
+    mathematical review is claimed.
+
+alignment:
+  namespace: "GollinHeuer"
+  statements:
+    - source: "Gollin and Heuer, arXiv:1909.08373v3, Conjecture 6.3; hypergraph H1 of Hollom and Randall Shaw"
+      lean: "GollinHeuer.H1_counterexample"
+      module: "Solution"
+      status: "proved"
+      note: "H1 has hyperedges of at most three vertices and satisfies the hypothesis, without the Kőnig property."
+    - source: "Gollin and Heuer, arXiv:1909.08373v3, Conjecture 6.3; filling of Hollom and Randall Shaw, Lemma 11"
+      lean: "GollinHeuer.exists_uniform_counterexample"
+      module: "Solution"
+      status: "proved"
+      note: "A hypergraph with all hyperedges of three vertices satisfies the hypothesis, without the Kőnig property."
+    - source: "Gollin and Heuer, arXiv:1909.08373v3, Conjecture 6.3"
+      lean: "GollinHeuer.not_conjecture63"
+      module: "Solution"
+      status: "proved"
+      note: "The conjecture, stated for all hypergraphs, is false."
+    - source: "Gollin and Heuer, arXiv:1909.08373v3, Conjecture 6.3; hypergraph of Ahlswede and Khachatrian"
+      lean: "GollinHeuer.ak_counterexample"
+      module: "Solution"
+      status: "proved"
+      note: "The explicit hypergraph has finite hyperedges and satisfies the hypothesis, without the Kőnig property."
+    - source: "Gollin and Heuer, arXiv:1909.08373v3, Conjectures 1.3 and 1.5, special case"
+      lean: "InfiniteLucchesiYounger.regular_bipartite"
+      module: "Solution"
+      status: "proved"
+      note: "Regular bipartite digraphs that are finite or one-ended have a nested optimal pair."
