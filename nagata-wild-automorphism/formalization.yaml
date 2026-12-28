@@ -1,0 +1,182 @@
+version: "v0.4"
+
+project:
+  name: "The Nagata automorphism is wild"
+  description: >-
+    Nagata conjectured in 1972 that a certain automorphism of the polynomial
+    ring in three variables is not a composition of affine and elementary
+    automorphisms. Shestakov and Umirbaev proved it in characteristic zero. We
+    give a Lean proof with no added axioms, for every field of characteristic
+    zero. The theorem was already stated in Lean in formal-papers-2024, where
+    it is derived from an added axiom that contains the criterion of Shestakov
+    and Umirbaev. The proof here follows Kuroda, with real weights that are
+    linearly independent over the rationals: inequalities for the degrees of
+    polynomials and differential forms, an analysis of the possible
+    reductions, and an induction on the total degree.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.AC", "math.AG"]
+  msc2020: ["14R10", "13F20"]
+
+sources:
+  - title: "The tame and the wild automorphisms of polynomial rings in three variables"
+    authors: ["Ivan P. Shestakov", "Ualbai U. Umirbaev"]
+    type: "paper"
+    id: "https://doi.org/10.1090/S0894-0347-03-00440-5"
+    location: "J. Amer. Math. Soc. 17 (2004), 197–227"
+    relationship: "independently-proves"
+    note: >-
+      First proof of the theorem. Cited through Kuroda; we did not read it. The
+      proof formalized here is the one of Kuroda.
+  - title: "Shestakov-Umirbaev reductions and Nagata's conjecture on a polynomial automorphism"
+    authors: ["Shigeru Kuroda"]
+    type: "paper"
+    id: "https://arxiv.org/abs/0801.0117v2"
+    location: "Corollary 2.2; Tohoku Math. J. 62 (2010), 75–115"
+    relationship: "formalizes"
+    note: >-
+      Source of the plan of the proof and of the form of the statement. We read
+      version 2 in arXiv, not the published version. The differences are
+      listed under fidelity.
+  - title: "A generalization of the Shestakov-Umirbaev inequality"
+    authors: ["Shigeru Kuroda"]
+    type: "paper"
+    id: "https://arxiv.org/abs/0707.1361v1"
+    location: "Theorems 2.1 and 5.2; J. Math. Soc. Japan 60 (2008), 495–510"
+    relationship: "background"
+    note: >-
+      Source of the inequalities on degrees of differential forms used in the
+      previous paper. We read version 1 in arXiv. Only the cases that the proof
+      needs are formalized.
+  - title: "On automorphism group of k[x,y]"
+    authors: ["Masayoshi Nagata"]
+    type: "book"
+    location: "Lectures in Mathematics, Kyoto University 5, Kinokuniya, Tokyo, 1972"
+    relationship: "background"
+    note: >-
+      Origin of the automorphism and of the conjecture. Cited through Kuroda;
+      we did not read it.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2024/blob/386f845dce130a8604f86e8df99303918c544a9f/arxiv/2401.12523/Papers/arxiv_2401_12523/WeightedAndWild.lean#L1261"
+    relationship: "independent"
+    note: >-
+      Earlier Lean statement of the same theorem,
+      classicalNagataAlgEquiv_not_mem_tameSubgroup, over every field of
+      characteristic zero. It depends on an added axiom, the wildness criterion
+      of Shestakov and Umirbaev for automorphisms that fix a variable.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/670b86ea99533d6d4b76c10eda151b2b3bb4d0ea/PaperLib/AlgebraicGeometry/Surface/AffineSurfaceFibration/WildAutomorphism.lean#L504"
+    relationship: "independent"
+    note: >-
+      The criterion used by the previous entry. It is declared with the command
+      megatheorem of the same repository, which creates an axiom.
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/cd4cf2b9429960aa768f98f8cf324e318bb19395/proofs/mo-361410.lean"
+    relationship: "independent"
+    note: >-
+      The Nagata automorphism and a family that generalizes it are not tame as
+      automorphisms of k[x][y,z] over k[x]. The factors allowed there fix x.
+      Here they may change all three variables.
+  - id: "https://github.com/google-deepmind/formal-papers-2024/blob/386f845dce130a8604f86e8df99303918c544a9f/arxiv/2407.04919/Papers/arxiv_2407_04919/WildAutomorphism.lean"
+    relationship: "independent"
+    note: >-
+      A wild automorphism of Anick type of the free Poisson algebra in three
+      variables. The automorphism that it induces on polynomials is tame.
+  - id: "https://github.com/google-deepmind/formal-papers-2024/blob/386f845dce130a8604f86e8df99303918c544a9f/arxiv/2401.07182/README.md"
+    relationship: "independent"
+    note: >-
+      Tame and wild automorphisms of free metabelian Lie algebras. We read only
+      the README.
+  - id: "https://github.com/google-deepmind/formal-papers-2025/blob/2b76adaaed316373e74e4d8467083fc1f8d8b6c7/arxiv/2512.11688/README.md"
+    relationship: "independent"
+    note: >-
+      Tame and wild automorphisms of free metabelian anticommutative algebras.
+      We read only the README.
+
+status:
+  scope: >-
+    One theorem is compared: over every field of characteristic zero, the
+    Nagata automorphism of the polynomial ring in three variables is not in the
+    subgroup generated by the elementary automorphisms. The development also
+    proves a reduction criterion for tame automorphisms, which is not compared.
+    It is weaker than Theorem 2.1 of Kuroda: the weights are fixed, sqrt 2, 1,
+    sqrt 3, and the reductions satisfy only the quasi Shestakov-Umirbaev
+    conditions.
+    The result was known, and we claim no priority. The statement already
+    existed in Lean with an added axiom. We found no Lean, Rocq or Isabelle
+    proof without added axioms in searches on 28 December 2026 of GitHub code,
+    issues, pull requests and repositories, of Palomar and of the web. The
+    searches were by keyword and depend on the index of each site. The index of
+    the Archive of Formal Proofs was not consulted directly. They are therefore
+    partial.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author directed the project and asked for the preparation of this
+    package. AI assistance covered the selection of the theorem, the literature
+    search, proof design, Lean implementation, debugging, review,
+    documentation and local verification.
+
+fidelity:
+  divergences: >-
+    The statement is Corollary 2.2 of Kuroda, with the variables numbered from
+    0. The tame subgroup is generated by the elementary automorphisms with any
+    nonzero scalar; over a field this is the same subgroup as with the affine
+    automorphisms added, a remark that is not part of the Lean proof. The proof
+    follows the plan of the paper with these changes. The weights are the real
+    numbers sqrt 2, 1, sqrt 3 instead of a general triple, so they have rank
+    three, as in Kuroda's application to Nagata's automorphism, and the cases
+    needed only for lower rank are omitted. The criterion ends with a quasi
+    Shestakov-Umirbaev reduction, without the passage to conditions (SU1) to
+    (SU6). The bound for the multiplicity in Lemma 3.2 uses iterated
+    derivatives over the base field instead of a factorization over an
+    algebraic closure, and the general inequality, Theorem 3.1, is not
+    formalized. On pages 37 and 38 of the arXiv version the paper passes from
+    the absence of elementary reductions that stay in the class of the
+    induction to the absence of all elementary reductions, without an argument.
+    The conclusion used there is correct, and the formal proof obtains it with
+    a lemma that uses the induction hypothesis. The statements of the paper are
+    not affected.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    A separate AI-assisted review examined the development before it was
+    packaged and approved it. It compared the statement with the paper, copied
+    the original definitions into another namespace and derived the theorem
+    there from the development, compared the written arguments with the paper,
+    rebuilt all the files from source, checked the axioms of every
+    declaration, and replayed the 14 modules with leanchecker, taking Mathlib
+    as given. It also constructed examples that satisfy the hypotheses of the
+    main reduction conditions. For Propositions 5.3 and 5.4 it has no example
+    with all the hypotheses at once; this does not affect the theorem. The Lean
+    code of the package is the reviewed code with names and comments in
+    English, imports for the module system, current names for three deprecated
+    Mathlib lemmas and a few changes to remove linter warnings. In a second
+    stage the same reviewer checked this with a comparison of its own, rebuilt
+    the package from source, derived the original statement from it, checked
+    the axioms again, replayed the package with leanchecker, and compared the
+    documentation and the metadata with the code, with the two papers of Kuroda
+    and with the cited Lean files. It found no defect in the Lean code. It
+    asked for these notes to be updated and for small corrections in the
+    documentation, which were applied afterwards; the reviewer has not read the
+    result. It did not run Comparator. Local Comparator, run without its
+    sandbox, accepted the theorem with Lean's kernel, con-ron and NanoDa. No
+    independent human mathematical review is claimed.
+
+alignment:
+  namespace: "Nagata"
+  statements:
+    - source: "Shestakov and Umirbaev (2004); Kuroda, arXiv:0801.0117v2, Corollary 2.2"
+      lean: "Nagata.nagata_not_mem_tame"
+      module: "Solution"
+      status: "proved"
+      note: "The Nagata automorphism is not tame, over every field of characteristic zero."

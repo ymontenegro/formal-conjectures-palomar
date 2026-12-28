@@ -1,0 +1,22 @@
+name: Verify Nagata wild automorphism
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@063828e4d5a13cb3a5f7a5f853b3c320e2d980dc
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: 063828e4d5a13cb3a5f7a5f853b3c320e2d980dc
+      request_id: nagatawild01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"nagata-wild-automorphism",
+         "comparator_config_path":"nagata-wild-automorphism/comparator.json",
+         "authorization_relationship":"I am a responsible author or maintainer"}
