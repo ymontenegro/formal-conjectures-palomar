@@ -1,32 +1,73 @@
-# Formal Conjectures proofs
+# Lean 4 proofs
 
-Each directory contains a Lean project with a statement for review in `Challenge.lean`
-and a proof in `Solution.lean`. The projects use the Apache License 2.0.
+This repository has 20 Lean projects, each in its own directory. In each one, `Challenge.lean` states the
+result for review and `Solution.lean` proves it. Eleven are registered with
+[Palomar](https://palomar-registry.org). The other nine passed Palomar's verification workflow on GitHub
+and await registration.
 
-## Induced non-separating paths
+The mathematics is due to the authors named in the tables, and the contribution here is the Lean proof.
+The README or the metadata of each project gives full sources, earlier Lean work and differences with the
+papers.
 
-[Lovász path removal, k = 1](lovasz-path-removal/Challenge.lean) proves that in a
-finite 3-connected graph one can join any two prescribed vertices by an induced
-path and delete all its vertices while leaving a connected graph on at least
-two vertices. The [proof](lovasz-path-removal/LovaszPathRemoval/One.lean)
-chooses a path with a largest possible component outside it. If another component
-remains, the attachment points on the path give a cut of size at most two.
+## Paths and connectivity in graphs
 
-The [metadata](lovasz-path-removal/formalization.yaml) links to the original
-Formal Conjectures statement and the source of the vertex connectivity definition.
+| Project | Result | Mathematics | Palomar |
+| --- | --- | --- | --- |
+| [Lovász path removal, k = 1](lovasz-path-removal) | In a 3-connected graph, any two vertices are joined by an induced path whose deletion leaves a connected graph on at least two vertices | Known; recorded by [Kriesell](https://users.fmf.uni-lj.si/mohar/Problems/P0504Kriesell1.pdf), and related to a theorem of [Tutte](https://doi.org/10.1112/plms/s3-13.1.743) (1963) | [Registered](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000098&version=1) |
+| [Lovász path removal, k = 2](lovasz-path-removal-two) | In a 5-connected graph, any two vertices are joined by an induced path whose deletion leaves a 2-connected graph | [Kriesell](https://onlinelibrary.wiley.com/doi/10.1002/1097-0118%28200101%2936%3A1%3C52%3A%3AAID-JGT5%3E3.0.CO%3B2-N) (2001); the proof adapts [Chen, Gould and Yu](https://yu.math.gatech.edu/Papers/tightpath.pdf#page=12) | [Registered](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000097&version=1) |
+| [Path removal, edge version](lovasz-path-removal-edge) | With connectivity at least 7776k⁴ + k + 2, any two vertices are joined by an induced path whose edges can be deleted leaving a k-connected graph | [Kawarabayashi, Lee, Reed and Wollan](https://doi.org/10.1016/j.jctb.2007.11.003) | [Registered](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000155&version=1) |
+| [Mader's theorem on disjoint S-paths](mader-s-paths) | A min-max formula for the number of vertex-disjoint paths joining different classes of vertices | [Mader](https://doi.org/10.1007/BF01226465) (1978); see also [Schrijver](https://doi.org/10.1006/jctb.2000.2029) | Awaiting registration |
+| [Strong orientation theorem](nash-williams-strong-orientation) | Every finite multigraph has an orientation that keeps, for every pair of vertices, at least half of the edge connectivity, rounded down | [Nash-Williams](https://doi.org/10.4153/CJM-1960-049-6) (1960) | Awaiting registration |
 
-## Checking the proof
+## Directed graphs
 
-With the Lean toolchain manager installed, run the following commands from the
-repository root. The last command uses Bubblewrap on Linux.
+| Project | Result | Mathematics | Palomar |
+| --- | --- | --- | --- |
+| [Counterexample to Ádám's conjecture](adam-conjecture) | An oriented graph on 70 vertices in which reversing any arc increases the number of directed cycles | Conjecture of Ádám; the construction adapts one of [Thomassen](https://doi.org/10.1016/j.jctb.2023.01.005) | [Registered](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000096&version=1) |
+| [Gallai's circuit cover conjecture](gallai-circuit-cover) | The vertices of a finite strong digraph with at least two vertices are covered by α directed circuits, where α is the stability number | Conjecture of Gallai; [Bessy and Thomassé](https://doi.org/10.1007/s00493-007-2073-3) (2007) | [Registered](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000082&version=1) |
+| [Partition into α − 1 paths](thomasse-path-partition) | The vertices of a strong digraph with stability number α ≥ 2 are partitioned into α − 1 directed paths | Conjecture of Las Vergnas; [Thomassé](https://doi.org/10.1006/jctb.2001.2055) (2001) | Awaiting registration |
+| [Weighted Lucchesi–Younger theorem](lucchesi-younger-weighted) | The minimum weight of a dijoin is the maximum packing of directed cuts within the weights | [Lucchesi and Younger](https://doi.org/10.1112/jlms/s2-17.3.369) (1978) | Awaiting registration |
+
+## Hamiltonicity, degrees and polynomials of graphs
+
+| Project | Result | Mathematics | Palomar |
+| --- | --- | --- | --- |
+| [Not every 2-tough graph is Hamiltonian](two-tough-nonhamiltonian) | For every ε > 0 there is a (9/4 − ε)-tough graph without a Hamiltonian path | [Bauer, Broersma and Veldman](https://doi.org/10.1016/S0166-218X(99)00141-9) (2000) | [Registered](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000083&version=1) |
+| [Counterexample to Tutte's conjecture](tutte-bicubic-counterexample) | A cubic, bipartite, 3-connected graph on 54 vertices that is not Hamiltonian | [Ellingham and Horton](https://doi.org/10.1016/0095-8956(83)90046-1) (1983) | [Registered](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000087&version=2) |
+| [Stiebitz's theorem](stiebitz-partition) | If every vertex v has degree at least a(v) + b(v) + 1, the vertices split into two parts that keep degrees at least a(v) and b(v) | [Stiebitz](https://doi.org/10.1002/%28SICI%291097-0118%28199611%2923:3%3C321::AID-JGT12%3E3.0.CO;2-H) (1996) | [Registered](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000096&version=1) |
+| [Peak-nesting polynomials](peak-nesting-ulc) | A conjecture on ultra log-concavity fails at 130 vertices, and at 139 for connected graphs | Conjecture of [Alexandersson and Leite](https://arxiv.org/abs/2609.38084v1); the refutation was [already public](https://github.com/the-omega-institute/trureturing/issues/25927) | [Registered](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000183&version=1) |
+
+## Geometry and set theory
+
+| Project | Result | Mathematics | Palomar |
+| --- | --- | --- | --- |
+| [Two-point sets](two-point-sets) | Some subset of the plane meets every line in exactly two points, and each line can be given its own cardinal from 2 to the continuum | Mazurkiewicz (1914); [Sierpiński](https://doi.org/10.4064/fm-40-1-1-2) (1953) | [Registered](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000217&version=1) |
+| [Three clouds and the continuum hypothesis](clouds-continuum) | Three clouds cover the plane if and only if the continuum hypothesis holds | Komjáth (2001); [Schmerl](https://doi.org/10.4064/fm177-3-2) (2003) | [Registered](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000218&version=1) |
+| [Borel circle squaring](borel-circle-squaring) | A disc can be cut into finitely many Borel pieces that are translated to form a square of the same area | [Marks and Unger](https://arxiv.org/abs/1612.05833v2) (2017), after [Laczkovich](https://doi.org/10.1515/crll.1990.404.77) (1990) | Awaiting registration |
+| [Conway–Sloane tetralattices](conway-sloane-tetralattices) | Two lattices in dimension 4 with the same number of vectors of each length are isometric only when two parameters coincide | Conjecture of Conway and Sloane; [Cerviño and Hein](https://arxiv.org/abs/0910.2127) (2011) | Awaiting registration |
+
+## Algebra and matrices
+
+| Project | Result | Mathematics | Palomar |
+| --- | --- | --- | --- |
+| [The Nagata automorphism is wild](nagata-wild-automorphism) | In characteristic zero, it is not a composition of elementary automorphisms | Conjecture of Nagata; [Shestakov and Umirbaev](https://doi.org/10.1090/S0894-0347-03-00440-5) (2004); the proof follows [Kuroda](https://arxiv.org/abs/0801.0117v2) | Awaiting registration |
+| [Danielewski surfaces](danielewski-surfaces) | Two complex surfaces can be non-isomorphic even though their products with a line are isomorphic | Danielewski (1989); see also [Fieseler](https://doi.org/10.1007/BF02564471) | Awaiting registration |
+| [The unitaries of Voiculescu](voiculescu-unitaries) | For n ≥ 2, the distance from Voiculescu's n × n pair to the commuting pairs of unitaries is exactly 2cos(π/2n) | [Voiculescu](https://acta.bibl.u-szeged.hu/14910/1/math_045_429-431.pdf) (1983); [Loring](https://doi.org/10.3842/SIGMA.2014.077) (2014); [preprint](https://hexagonmath.org/2612.01180v1) with the exact value | Awaiting registration |
+
+## Checking a proof
+
+With the Lean toolchain manager installed, run these commands from the repository root, with the
+directory of the project you want to check. The last command uses Bubblewrap on Linux.
 
 ```sh
-cd lovasz-path-removal
+cd nagata-wild-automorphism
 lake exe cache get
-lake --wfail build Challenge Solution
+lake --wfail build
 lake comparator
 ```
 
-The deliberate placeholder in the challenge marks the theorem that Comparator
-checks against the solution. The solution may use only `propext`,
-`Classical.choice` and `Quot.sound`.
+The placeholder in `Challenge.lean` marks the statement that Comparator checks against the solution. The
+solutions use only the axioms `propext`, `Classical.choice` and `Quot.sound`.
+
+All projects use the [Apache License 2.0](LICENSE). They are AI-assisted, as recorded in the metadata of
+each project.
