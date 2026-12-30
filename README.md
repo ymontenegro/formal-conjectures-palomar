@@ -1,8 +1,8 @@
 # Lean 4 proofs
 
-This repository has 22 Lean projects, each in its own directory. In each one, `Challenge.lean` states the
+This repository has 23 Lean projects, each in its own directory. In each one, `Challenge.lean` states the
 result for review and `Solution.lean` proves it. Eleven are registered with
-[Palomar](https://palomar-registry.org). The other eleven passed Palomar's verification workflow on GitHub
+[Palomar](https://palomar-registry.org). The other twelve passed Palomar's verification workflow on GitHub
 and await registration.
 
 The mathematics is due mainly to the authors named in the tables, and the main contribution here is the
@@ -49,10 +49,11 @@ papers.
 | [Borel circle squaring](borel-circle-squaring) | A disc can be cut into finitely many Borel pieces that are translated to form a square of the same area | [Marks and Unger](https://arxiv.org/abs/1612.05833v2) (2017), after [Laczkovich](https://doi.org/10.1515/crll.1990.404.77) (1990) | Awaiting registration |
 | [Conway–Sloane tetralattices](conway-sloane-tetralattices) | Two lattices in dimension 4 with the same number of vectors of each length are isometric only when two parameters coincide | Conjecture of Conway and Sloane; [Cerviño and Hein](https://arxiv.org/abs/0910.2127) (2011) | Awaiting registration |
 
-## Algebra and matrices
+## Groups, algebra and matrices
 
 | Project | Result | Mathematics | Palomar |
 | --- | --- | --- | --- |
+| [Asymptotic cones with fundamental group ℤ](lacunary-hyperbolic-cone) | Some group with two generators has, for a suitable scaling sequence, asymptotic cones that are bi-Lipschitz equivalent to the product of a real tree and a circle, which answers a question of Gromov | [Ol'shanskii, Osin and Sapir](https://doi.org/10.2140/gt.2009.13.2051) (2009); uses adapted code from [formal-papers](https://github.com/google-deepmind/formal-papers) and [Tau Ceti](https://github.com/TauCetiProject/TauCeti) | Awaiting registration |
 | [The Nagata automorphism is wild](nagata-wild-automorphism) | In characteristic zero, it is not a composition of elementary automorphisms | Conjecture of Nagata; [Shestakov and Umirbaev](https://doi.org/10.1090/S0894-0347-03-00440-5) (2004); the proof follows [Kuroda](https://arxiv.org/abs/0801.0117v2) | Awaiting registration |
 | [Danielewski surfaces](danielewski-surfaces) | Two complex surfaces can be non-isomorphic even though their products with a line are isomorphic | Danielewski (1989); see also [Fieseler](https://doi.org/10.1007/BF02564471) | Awaiting registration |
 | [The unitaries of Voiculescu](voiculescu-unitaries) | For n ≥ 2, the distance from Voiculescu's n × n pair to the commuting pairs of unitaries is exactly 2cos(π/2n) | [Voiculescu](https://acta.bibl.u-szeged.hu/14910/1/math_045_429-431.pdf) (1983); [Loring](https://doi.org/10.3842/SIGMA.2014.077) (2014); [preprint](https://hexagonmath.org/2612.01180v1) with the exact value | Awaiting registration |
