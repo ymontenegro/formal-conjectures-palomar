@@ -1,8 +1,8 @@
 # Lean 4 proofs
 
-This repository has 21 Lean projects, each in its own directory. In each one, `Challenge.lean` states the
+This repository has 22 Lean projects, each in its own directory. In each one, `Challenge.lean` states the
 result for review and `Solution.lean` proves it. Eleven are registered with
-[Palomar](https://palomar-registry.org). The other ten passed Palomar's verification workflow on GitHub
+[Palomar](https://palomar-registry.org). The other eleven passed Palomar's verification workflow on GitHub
 and await registration.
 
 The mathematics is due mainly to the authors named in the tables, and the main contribution here is the
@@ -29,6 +29,7 @@ papers.
 | [Partition into α − 1 paths](thomasse-path-partition) | The vertices of a strong digraph with stability number α ≥ 2 are partitioned into α − 1 directed paths | Conjecture of Las Vergnas; [Thomassé](https://doi.org/10.1006/jctb.2001.2055) (2001) | Awaiting registration |
 | [Weighted Lucchesi–Younger theorem](lucchesi-younger-weighted) | The minimum weight of a dijoin is the maximum packing of directed cuts within the weights | [Lucchesi and Younger](https://doi.org/10.1112/jlms/s2-17.3.369) (1978) | Awaiting registration |
 | [Counterexample on the Kőnig property](konig-hypergraph-counterexample) | A conjecture on the Kőnig property of infinite hypergraphs fails, even when every hyperedge has exactly three vertices. Also a special case of the infinite Lucchesi–Younger conjecture | Conjecture of [Gollin and Heuer](https://arxiv.org/abs/1909.08373v3); hypergraphs of [Hollom and Randall Shaw](https://arxiv.org/abs/2511.13709) (2026) and of [Ahlswede and Khachatrian](https://doi.org/10.1016/0012-365X(95)00243-P) (1996) | Awaiting registration |
+| [Special cases on the Kőnig property](konig-property-special-cases) | A hypergraph with only finite hyperedges has the Kőnig property if all its finite subhypergraphs do, when its intersection graph is chordal or is the comparability or incomparability graph of a partial order | Special cases of a conjecture of [Gollin and Heuer](https://arxiv.org/abs/1909.08373v3); prior results of Zaguia, Aharoni and Korman, and Aharoni and Loebl are credited in the package. No claim of priority | Awaiting registration |
 
 ## Hamiltonicity, degrees and polynomials of graphs
 
