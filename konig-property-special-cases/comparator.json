@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "KonigSpecialCases.exists_chain_antichain_partition",
+    "KonigSpecialCases.exists_antichain_chain_partition",
+    "KonigSpecialCases.exists_indepSet_clique_partition",
+    "KonigSpecialCases.konig_of_incomparability",
+    "KonigSpecialCases.konig_of_comparability",
+    "KonigSpecialCases.konig_of_chordal"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

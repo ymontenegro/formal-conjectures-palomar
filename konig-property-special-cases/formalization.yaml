@@ -1,0 +1,320 @@
+version: "v0.4"
+
+project:
+  name: "Special cases of a conjecture on the Kőnig property of infinite hypergraphs"
+  description: >-
+    Gollin and Heuer conjectured (arXiv:1909.08373, Conjecture 6.2) that a
+    hypergraph with only finite hyperedges has the Kőnig property if all its
+    finite subhypergraphs do. We give a Lean proof when the intersection graph
+    of the hyperedges is the incomparability graph of a partial order, the
+    comparability graph of a partial order, or a chordal graph. The cases follow
+    from three theorems on orders and chordal graphs in which every element lies
+    in finitely many maximal antichains, chains or cliques. The conjecture is
+    not settled in general.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C65", "05C63", "06A07", "05C17", "05C70"]
+
+sources:
+  - title: "Three special cases of Conjecture 6.2 of Gollin and Heuer, and the theorems on orders and chordal graphs behind them"
+    authors: ["Yerko Montenegro"]
+    type: "original-proof"
+    relationship: "other"
+    note: >-
+      The proofs are presented in this package. This source type is used because
+      we know of no earlier presentation of the six statements. It is not a claim
+      of priority: the search was limited, as described under status. If an
+      earlier proof is found, this entry will be replaced by a citation of it.
+      Known results cover the subcases without infinite antichains, chains or
+      cliques, and the tree structure used in the chordal case is known; see the
+      entries below.
+  - title: "On the infinite Lucchesi-Younger conjecture I"
+    authors: ["J. Pascal Gollin", "Karl Heuer"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1909.08373v3"
+    location: "Conjectures 1.3, 6.2 and 6.3, Lemmas 6.5 and 6.6; J. Graph Theory 98 (2021), no. 1, 27–48"
+    relationship: "background"
+    note: >-
+      Source of the conjecture and of the definitions. Lemmas 6.5 and 6.6 prove
+      the cases where the hypergraph has a finite cover or is locally finite,
+      under the weaker premise of Conjecture 6.3.
+  - title: "The Aharoni-Korman conjecture for posets whose incomparability graph is locally finite"
+    authors: ["Imed Zaguia"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2303.01689v1"
+    location: "Theorem 4, Lemmas 6 and 7; Discrete Math. 347 (2024), no. 10, 114139"
+    relationship: "other"
+    note: >-
+      Prior result extended here. Proves the conclusion of the
+      first theorem when every element is
+      incomparable to only finitely many others, which covers the case without
+      infinite antichains. Records the folklore decomposition into components of
+      the incomparability graph. We read the preprint; the article is entitled
+      "Some progress on the Aharoni–Korman conjecture".
+  - title: "Greene-Kleitman's theorem for infinite posets"
+    authors: ["Ron Aharoni", "Vladimir Korman"]
+    type: "paper"
+    id: "https://doi.org/10.1007/BF00383948"
+    location: "Order 9 (1992), no. 3, 245–253"
+    relationship: "other"
+    note: >-
+      Prior result extended here. Proves the conclusion of the
+      second theorem for posets with no infinite
+      chains, and conjectures the version with chains and antichains exchanged.
+      Cited through Hollom and Zaguia; we did not read it.
+  - title: "Strongly perfect infinite graphs"
+    authors: ["Ron Aharoni", "Martin Loebl"]
+    type: "paper"
+    id: "https://doi.org/10.1007/BF02783207"
+    location: "Israel J. Math. 90 (1995), 81–91"
+    relationship: "other"
+    note: >-
+      Prior result extended here. Proves that chordal graphs and
+      their complements are strongly perfect when
+      they have no infinite independent set. After passing to complements, this
+      covers the third theorem for graphs with no infinite clique. We read only
+      the abstract.
+  - title: "The Aharoni-Korman conjecture is false"
+    authors: ["Lawrence Hollom"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2411.16844v5"
+    location: "Israel J. Math. (2026), doi:10.1007/s11856-026-2940-5"
+    relationship: "background"
+    note: >-
+      The poset of the refutation does not satisfy the hypothesis of the first
+      theorem.
+  - title: "The structure of FAC posets and the Aharoni-Korman conjecture"
+    authors: ["Lawrence Hollom"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2607.02500v2"
+    location: "Theorem 1.11"
+    relationship: "background"
+    note: >-
+      Proves the same conclusion for a broad class of countable posets without
+      infinite antichains. We read parts of it.
+  - title: "Strongly maximal antichains in posets"
+    authors: ["Ron Aharoni", "Eli Berger"]
+    type: "paper"
+    id: "https://doi.org/10.1016/j.disc.2010.12.023"
+    location: "Discrete Math. 311 (2011), no. 15, 1518–1522"
+    relationship: "background"
+    note: >-
+      On countable posets. The proof here does not use it. We read only the
+      abstract.
+  - title: "The vertex sets of subtrees of a tree"
+    authors: ["Maria Chudnovsky", "Tung Nguyen", "Alex Scott", "Paul Seymour"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2506.03603v1"
+    location: "Theorem 1.1"
+    relationship: "background"
+    note: >-
+      Shows that a family of finite sets with the finite Helly property and a
+      chordal intersection graph can be represented by subtrees of a tree. This
+      is the tree structure behind the chordal case. The proof here is
+      self-contained.
+  - title: "On tree-decompositions for infinite chordal graphs"
+    authors: ["Max Pitz", "Lucas Real", "Roman Schaut"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2603.24305v1"
+    location: "Theorem 1.2"
+    relationship: "background"
+    note: >-
+      Shows that chordal graphs without a strict comb of cliques have
+      tree-decompositions into maximal cliques.
+  - title: "On the representation of triangulated graphs in trees"
+    authors: ["Rudolf Halin"]
+    type: "paper"
+    id: "https://doi.org/10.1016/S0195-6698(84)80014-1"
+    location: "European J. Combin. 5 (1984), no. 1, 23–28"
+    relationship: "background"
+    note: >-
+      Earlier result on clique trees. Cited through the two preceding entries;
+      we did not read it.
+  - title: "Clique-sums, tree-decompositions and compactness"
+    authors: ["Igor Kříž", "Robin Thomas"]
+    type: "paper"
+    id: "https://doi.org/10.1016/0012-365X(90)90150-G"
+    location: "Discrete Math. 81 (1990), no. 2, 177–185"
+    relationship: "background"
+    note: >-
+      Earlier result on clique trees. Cited through Pitz, Real and Schaut; we
+      did not read it.
+  - title: "Clique trees of infinite locally finite chordal graphs"
+    authors: ["Christoph Hofer-Temmel", "Florian Lehner"]
+    type: "paper"
+    id: "https://doi.org/10.37236/3928"
+    location: "Electron. J. Combin. 25 (2018), no. 2, P2.9"
+    relationship: "background"
+    note: "Clique trees in the locally finite case. We read parts of it."
+  - title: "On rigid circuit graphs"
+    authors: ["G. A. Dirac"]
+    type: "paper"
+    id: "https://doi.org/10.1007/BF02992776"
+    location: "Abh. Math. Sem. Univ. Hamburg 25 (1961), 71–76"
+    relationship: "background"
+    note: >-
+      Usual attribution of the existence of a simplicial vertex, which is proved
+      here. We checked only the bibliographic data.
+  - title: "A proof of Dilworth's chain decomposition theorem"
+    authors: ["Fred Galvin"]
+    type: "paper"
+    id: "https://doi.org/10.1080/00029890.1994.11996954"
+    location: "Amer. Math. Monthly 101 (1994), no. 4, 352–353"
+    relationship: "background"
+    note: >-
+      Usual attribution of the short induction by which Dilworth's theorem for
+      finite orders is proved here. We checked only the bibliographic data.
+  - title: "A dual of Dilworth's decomposition theorem"
+    authors: ["L. Mirsky"]
+    type: "paper"
+    id: "https://doi.org/10.1080/00029890.1971.11992886"
+    location: "Amer. Math. Monthly 78 (1971), no. 8, 876–877"
+    relationship: "background"
+    note: >-
+      Usual attribution of the partition of a finite order into antichains by
+      heights, an idea used here. We checked only the bibliographic data.
+
+related_formalizations:
+  - id: "https://github.com/ymontenegro/formal-conjectures-palomar/tree/e499c6bcaa591c041f843b0f100616a8c74f4ad0/konig-hypergraph-counterexample"
+    relationship: "other"
+    note: >-
+      By the same author. Refutes Conjecture 6.3 of the same paper. The
+      definitions of matching, cover, optimal pair, Kőnig property and finite
+      subhypergraph are the same as here.
+  - id: "https://github.com/google-deepmind/formal-papers-2024/blob/386f845dce130a8604f86e8df99303918c544a9f/arxiv/2406.12540/Papers/arxiv_2406_12540/Defs.lean"
+    relationship: "independent"
+    note: >-
+      Formalizes M. Kaufmann and D. van der Zypen, arXiv:2406.12540, on the
+      Kőnig property of hypergraphs that may have infinite hyperedges. We read
+      only the description at the head of the file.
+  - id: "https://github.com/leanprover-community/mathlib4/blob/v4.37.1/Counterexamples/AharoniKorman.lean"
+    relationship: "independent"
+    note: "By Bhavik Mehta. Hollom's refutation of the Aharoni–Korman conjecture."
+  - id: "https://github.com/jtraverso/chordal-split-threshold-graphs/tree/ed65dcdc7339767d3e8e412420abbf54eae65ddb"
+    relationship: "independent"
+    note: >-
+      By Juan Pablo Traverso Gianini, PALOMAR-2026-10-18-000006. Structure of
+      finite chordal graphs, with the theorem of Dirac on simplicial vertices. We
+      read only its public description.
+  - id: "https://github.com/LeanPool/lean-pool/blob/4f82eb743c301b39ec5e78b1d8860497b2e22cb0/LeanPool/PaperIVCliqueTree.lean"
+    relationship: "independent"
+    note: >-
+      By Juan Pablo Traverso Gianini. Clique trees of finite chordal graphs. We
+      read only its public description.
+  - id: "https://github.com/cslib-community/cslib-frontier/blob/df1b09f737492d951c28fd8b685b3711999080ea/CslibFrontier/Foundations/Combinatorics/SimpleGraph/ChordalDiracGavrilAndLovaszPerfectGraphs.lean"
+    relationship: "independent"
+    note: >-
+      By Samuel Schlesinger. Theorems of Dirac and Gavril on finite chordal
+      graphs. The same repository has Dilworth's theorem for finite orders.
+  - id: "https://github.com/jtraverso/konig-edge-colouring/tree/7c60f7efb69c1747aaf39e5dfa7a89d907cd84ef"
+    relationship: "independent"
+    note: >-
+      By Juan Pablo Traverso Gianini, PALOMAR-2026-10-15-000019. Includes
+      Dilworth's theorem for finite orders. We read only its public description.
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/addc90d241877d5c6b91cbe09b4d502bc85bd91c/TauCeti/Order/Dilworth/Basic.lean"
+    relationship: "independent"
+    note: "By the Tau Ceti contributors. Dilworth's theorem for finite orders."
+
+status:
+  scope: >-
+    Six theorems are compared. The first three say that, if every element of a
+    partial order lies in finitely many maximal antichains, there are a chain and
+    a partition into antichains, each with exactly one element of the chain; that
+    the same holds with chains and antichains exchanged; and that the same holds
+    for independent sets and cliques in a chordal graph. The other three prove
+    Conjecture 6.2 of Gollin and Heuer when the intersection graph of the
+    hyperedges is the incomparability graph of a partial order, the comparability
+    graph of a partial order, or chordal. There is no restriction on cardinality.
+    Conjecture 6.2 in general and Conjecture 1.3 of the same paper are neither
+    proved nor refuted. We did not find the six statements in the literature we
+    searched, and we do not know of an earlier proof. We claim no priority. The
+    search, on 30 December 2026, covered zbMATH, OpenAlex, arXiv, Crossref,
+    Palomar, GitHub and the web, and most results were examined only by title.
+    Google Scholar did not give access and MathSciNet was not consulted. The full
+    texts of Aharoni and Korman, Aharoni and Loebl, Aharoni and Berger, and Halin
+    were not read, nor were two notes on infinite triangulated graphs, by S. Wagon
+    (Discrete Math. 22 (1978), 183–189) and R. Halin (Discrete Math. 31 (1980),
+    325–326).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author directed the project and asked for the preparation of this
+    package. AI assistance covered the literature search, proof design, Lean
+    implementation, debugging, review, documentation and local verification.
+
+fidelity:
+  divergences: >-
+    Hypergraphs are those of Mathlib, a set of vertices and a set of hyperedges
+    contained in it. Like the paper, we do not exclude the empty hyperedge, but
+    the hypothesis of Conjecture 6.2 does. The finite subhypergraph given by a
+    finite set F of hyperedges has the union of F as its set of vertices, as in
+    the paper. The intersection graph is a simple graph on the hyperedges. In the
+    first two cases of the conjecture the partial order on the hyperedges is an
+    explicit argument and is written o.le, because the usual symbol would mean
+    inclusion of sets. The parts of each partition are nonempty, and an empty
+    order or graph has the empty partition. The comparisons with earlier results,
+    and the remark that the locally finite hypergraphs are those whose
+    intersection graph has no infinite clique, are not formalized.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The written arguments for the three theorems on orders and graphs were
+    examined by an AI-assisted process other than the one that first proposed
+    them. It filled gaps of detail in the first and gave the argument used here
+    for the second. The Lean proof was written afterwards, with some steps
+    changed, and was checked by compiling it and by examining the axioms of every
+    declaration. The statements proved first, for families of finite sets, were
+    derived again from those of this package. Local Comparator, run without its
+    sandbox, accepted the six theorems with Lean's kernel, con-ron and NanoDa. A
+    separate AI-assisted process compared the bibliographic data with Crossref and
+    arXiv. After the files were arranged as this package, a separate AI-assisted
+    process compared the statements with Section 6 of the paper, compiled a copy
+    of the Lean files, examined the axioms of the six theorems, and reviewed the
+    README and this file. It asked for no change to the statements. Its
+    corrections to the documentation were applied afterwards. No independent
+    human mathematical review is claimed.
+
+alignment:
+  namespace: "KonigSpecialCases"
+  statements:
+    - source: "This package; related to Zaguia, arXiv:2303.01689v1, Theorem 4"
+      lean: "KonigSpecialCases.exists_chain_antichain_partition"
+      module: "Solution"
+      status: "proved"
+      note: "Orders in which every element lies in finitely many maximal antichains."
+    - source: "This package; related to Aharoni and Korman, Order 9 (1992), 245–253"
+      lean: "KonigSpecialCases.exists_antichain_chain_partition"
+      module: "Solution"
+      status: "proved"
+      note: "Orders in which every element lies in finitely many maximal chains."
+    - source: "This package; related to Aharoni and Loebl, Israel J. Math. 90 (1995), 81–91"
+      lean: "KonigSpecialCases.exists_indepSet_clique_partition"
+      module: "Solution"
+      status: "proved"
+      note: "Chordal graphs in which every vertex lies in finitely many maximal cliques."
+    - source: "Gollin and Heuer, arXiv:1909.08373v3, Conjecture 6.2, special case"
+      lean: "KonigSpecialCases.konig_of_incomparability"
+      module: "Solution"
+      status: "proved"
+      note: "The intersection graph is the incomparability graph of a partial order."
+    - source: "Gollin and Heuer, arXiv:1909.08373v3, Conjecture 6.2, special case"
+      lean: "KonigSpecialCases.konig_of_comparability"
+      module: "Solution"
+      status: "proved"
+      note: "The intersection graph is the comparability graph of a partial order."
+    - source: "Gollin and Heuer, arXiv:1909.08373v3, Conjecture 6.2, special case"
+      lean: "KonigSpecialCases.konig_of_chordal"
+      module: "Solution"
+      status: "proved"
+      note: "The intersection graph is chordal."
