@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "LacunaryCone.exists_asymptoticCone_tree_prod_circle",
+    "LacunaryCone.gromov_problem"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

@@ -1,0 +1,167 @@
+version: "v0.4"
+
+project:
+  name: "A finitely generated group whose asymptotic cones have fundamental group Z"
+  description: >-
+    Ol'shanskii, Osin and Sapir proved (Lacunary hyperbolic groups, Theorem 5.12)
+    that some finitely generated group has, for a suitable scaling sequence and
+    every nonprincipal ultrafilter, an asymptotic cone that is bi-Lipschitz
+    equivalent to the product of a real tree and a circle. Its fundamental group
+    is the group of integers, which answers a question of Gromov. This is a Lean
+    proof of the theorem and of this consequence.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.GR", "math.GT", "math.MG"]
+  msc2020: ["20F69", "20F65", "20F67", "20F06"]
+
+sources:
+  - title: "Lacunary hyperbolic groups"
+    authors: ["Alexander Yu. Ol'shanskii", "Denis V. Osin", "Mark V. Sapir"]
+    type: "paper"
+    id: "https://arxiv.org/abs/math/0701365v4"
+    location: "Theorem 5.12 (= Theorem 1.4) and Problem 1.3; Geometry & Topology 13 (2009), no. 4, 2051–2140, doi:10.2140/gt.2009.13.2051"
+    relationship: "formalizes"
+    note: >-
+      Source of the theorem and of the main ideas of the proof. The numbers of the
+      statements are the same in arXiv version 4 and in the published article. The
+      article has an appendix by Michael Kapovich and Bruce Kleiner, on finitely
+      presented groups, which is not used here. The changes in the proof are
+      described under fidelity. We read Sections 3.1, 3.2 and 5.1, Section 5.2 up
+      to Theorem 5.6, Lemma 5.10, Theorem 5.12, and the definitions of cones in
+      Section 2.3. From Section 4 and the appendix we used only the statements to
+      which this package refers.
+  - title: "Asymptotic invariants of infinite groups"
+    authors: ["Mikhael Gromov"]
+    type: "book"
+    location: "Geometric group theory, Vol. 2 (Sussex, 1991), London Math. Soc. Lecture Note Ser. 182, Cambridge Univ. Press, 1993, 1–295"
+    relationship: "background"
+    note: >-
+      Origin of the question on fundamental groups of asymptotic cones. Cited
+      through Problem 1.3 of the article above; we did not read it.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/tree/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/GroupTheory/AsymptoticRigidity/OsajdaGroup"
+    relationship: "builds-on"
+    note: >-
+      By The Formal Papers Authors, Apache-2.0. Graphical presentations, reduced
+      diagrams, Greendlinger's lemma and convexity of relators. Nine files of
+      LacunaryHyperbolicCone/SmallCancellation are adapted copies: PermCycles,
+      CombMap, MapSurgery, GraphicalPres, ThetaDiagram, DiagramReduce,
+      MapCurvature, Greendlinger and RelatorConvex. Only the declarations needed
+      here are kept, and each file records its origin and changes.
+  - id: "https://github.com/TauCetiProject/TauCeti/tree/addc90d241877d5c6b91cbe09b4d502bc85bd91c/TauCeti/GroupTheory/FreeGroup"
+    relationship: "builds-on"
+    note: >-
+      By The Tau Ceti contributors, Apache-2.0. Conjugacy and cyclic rotation in
+      free groups. The file FreeGroupConj of
+      LacunaryHyperbolicCone/SmallCancellation is an adapted copy of fourteen
+      declarations, with its origin and changes.
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/7b9ba4779be0aa3b3f6973774eaacc742f3f4f23/proofs/mo-162259.lean"
+    relationship: "independent"
+    note: >-
+      Defines asymptotic cones of presented groups and studies groups with simply
+      connected cones. No code from it is used.
+  - id: "https://github.com/google-deepmind/formal-papers-2022/blob/3945eb921d33/arxiv/2204.09373/Papers/arxiv_2204_09373/AsymptoticCone.lean"
+    relationship: "independent"
+    note: >-
+      Constructs asymptotic cones for bi-invariant norms. No code from it is used.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Analysis/MetricGraph/RealTree.lean"
+    relationship: "independent"
+    note: "Real trees and their contractibility. No code from it is used."
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Geometry/Metric/TreeGraded/Defs.lean"
+    relationship: "independent"
+    note: "Tree-graded metric spaces. No code from it is used."
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/addc90d241877d5c6b91cbe09b4d502bc85bd91c/TauCeti/Topology/MetricSpace/RealTree/FourPoint.lean"
+    relationship: "independent"
+    note: >-
+      Real trees. Proves, for nonempty geodesic spaces, the equivalence between
+      the definition by unique geodesics and arcs and the four-point condition. No
+      code from it is used.
+
+status:
+  scope: >-
+    Two theorems are compared. The first gives a group with two generators and a
+    nondecreasing scaling sequence such that, for every nonprincipal ultrafilter,
+    the asymptotic cone exists, is bi-Lipschitz equivalent to the product of a
+    real tree with more than one point and a circle, and has infinite cyclic
+    fundamental group at every base point. The second says that this fundamental
+    group is countably infinite. The proof is complete, including the results on
+    small cancellation, which come from the adapted files. The other results of
+    the article are not formalized. We found no earlier formalization of the
+    theorem and claim no priority. The search, on 30 December 2026, was limited:
+    it covered Mathlib, formal-papers, Tau Ceti, cslib-frontier, open-math-agents,
+    openai/math, Palomar, the Archive of Formal Proofs, the Rocq package index and
+    GitHub, by terms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author directed the project and asked for the preparation of this
+    package. AI assistance covered the literature search, proof design, Lean
+    implementation, debugging, review, documentation and local verification.
+
+fidelity:
+  divergences: >-
+    Statement. The group has two generators and the word metric of Mathlib. The
+    cone is specified by its points, a surjection from the sequences bounded along
+    the ultrafilter, and the limit of the rescaled distances; the theorems assert
+    that a realization exists and that the conclusion holds for all of them. A
+    real tree is a geodesic space with the four-point condition, and it is
+    required to have more than one point, which the article does not say
+    explicitly. The equivalence with the definition by unique arcs is standard and
+    is not part of this package. The metric on the product is the sum of the
+    metrics, as in the article, and the circle has length 1.
+
+    Route. The relators are an explicit classical C'(1/24) family instead of the
+    graded small cancellation of Section 4, and the tree comes from a local
+    hyperbolicity estimate instead of Theorem 4.17. The area of diagrams of Lemma
+    3.8 is replaced by the area of signed combinations of cells.
+
+    Steps written out. According to our reading, five places of Section 5 needed
+    more detail or a different argument in the formalization. In Theorem 5.2(d) a
+    representative is first corrected by a short lift, so that the quotient of two
+    sequences lies in the kernel. In Proposition 5.3 Zorn's lemma is applied, and
+    completeness of the cone shows that the image of a maximal partial section is
+    closed. In Lemma 5.10 the relators are counted with sign modulo k_n and the
+    word is completed to the nearest power of the relator, which covers cells at
+    its ends. In Theorem 5.12 the length of the power, not of the relator, is
+    compared with d_n: the indices larger than n are excluded by length and the
+    contribution of the smaller ones is o(d_n), and each exponent is reduced
+    modulo its own k_j. The statement of the theorem is unchanged.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The statements were compared with Section 2.3 and Theorem 5.12 of the article
+    by an AI-assisted process, which asked for a nondecreasing scaling sequence
+    and for a conclusion about every realization of the cone. Both changes were
+    made. The Lean proof was checked by compiling it and by examining the axioms
+    of its declarations. Local Comparator, run without its sandbox, accepted the
+    two theorems with Lean's kernel, con-ron and NanoDa. After the files were
+    arranged as this package, a separate AI-assisted process compared the
+    statements with the article, compiled a copy, ran Comparator again, compared
+    the adapted files with their originals, and reviewed the README and this file.
+    It asked for no change to the statements. Its corrections to the documentation
+    were applied afterwards. No independent human mathematical review is claimed.
+
+alignment:
+  namespace: "LacunaryCone"
+  statements:
+    - source: "Ol'shanskii, Osin and Sapir, Lacunary hyperbolic groups, Theorem 5.12 (= Theorem 1.4)"
+      lean: "LacunaryCone.exists_asymptoticCone_tree_prod_circle"
+      module: "Solution"
+      status: "proved"
+      note: "The tree has more than one point, and the scaling sequence is nondecreasing."
+    - source: "Ol'shanskii, Osin and Sapir, Lacunary hyperbolic groups, Problem 1.3 (Gromov), negative answer"
+      lean: "LacunaryCone.gromov_problem"
+      module: "Solution"
+      status: "proved"
+      note: "The fundamental group of the cone is countably infinite at every base point."
