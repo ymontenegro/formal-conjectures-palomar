@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GaboriauLyons.exists_free_ergodic_action",
+    "GaboriauLyons.exists_orbit_decomposition"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

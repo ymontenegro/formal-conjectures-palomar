@@ -1,0 +1,227 @@
+version: "v0.4"
+
+project:
+  name: "The Gaboriau–Lyons theorem on von Neumann's problem"
+  description: >-
+    Gaboriau and Lyons proved (A measurable-group-theoretic solution to von
+    Neumann's problem, Theorem 1) that for every countable nonamenable group
+    there is an essentially free ergodic measure-preserving action of the free
+    group on two generators whose orbits are contained in those of the Bernoulli
+    action of the group on [0,1]^G. This is a Lean proof of the theorem, by a
+    route different from that of the article.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.GR", "math.DS", "math.PR"]
+  msc2020: ["37A20", "20E05", "43A07", "60K35"]
+
+sources:
+  - title: "A measurable-group-theoretic solution to von Neumann's problem"
+    authors: ["Damien Gaboriau", "Russell Lyons"]
+    type: "paper"
+    id: "https://arxiv.org/abs/0711.1643v2"
+    location: "Theorem 1; Inventiones Mathematicae 177 (2009), no. 3, 533–540, doi:10.1007/s00222-009-0187-5"
+    relationship: "independently-proves"
+    note: >-
+      Source of the theorem and of its statement. The proof formalized here is
+      different and does not use the indistinguishability of infinite clusters,
+      the theory of cost or the lemma of Hjorth. We read version 2 in arXiv,
+      of 11 March 2009. Theorem 2 and Corollaries 3 and 4 are not formalized.
+  - title: "Symmetric random walks on groups"
+    authors: ["Harry Kesten"]
+    type: "paper"
+    id: "https://doi.org/10.1090/S0002-9947-1959-0109367-6"
+    location: "Trans. Amer. Math. Soc. 92 (1959), 336–354"
+    relationship: "background"
+    note: >-
+      Relates amenability to the spectral radius of random walks. The direction
+      needed here is proved in the package. We did not read the article.
+  - title: "Full Banach mean values on countable groups"
+    authors: ["Harry Kesten"]
+    type: "paper"
+    id: "https://doi.org/10.7146/math.scand.a-10568"
+    location: "Math. Scand. 7 (1959), 146–156"
+    relationship: "background"
+    note: "The criterion for amenability. We did not read the article."
+  - title: "The expected degree of minimal spanning forests"
+    authors: ["Andreas Thom"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1306.0303v1"
+    location: "Theorem 1, Corollary 2 and Theorem 3; Combinatorica 36 (2016), 591–600, doi:10.1007/s00493-014-3160-x"
+    relationship: "background"
+    note: >-
+      With the preprint of Kun, the closest antecedent that we found of the
+      first steps of the proof. It counts cycles with the spectral radius and enlarges the generating multiset
+      to obtain a forest of large degree, which simplifies a part of the proof of
+      Gaboriau and Lyons. For ergodicity it refers to Chifan and Ioana. We read
+      these parts in arXiv.
+  - title: "Expanders have a spanning Lipschitz subgraph with large girth"
+    authors: ["Gábor Kun"]
+    type: "preprint"
+    id: "https://arxiv.org/abs/1303.4982v2"
+    location: "arXiv:1303.4982, versions 1 and 2 (2013), Theorem 2 of each version"
+    relationship: "background"
+    note: >-
+      Other proofs of theorems of this kind for finitely generated groups, with
+      generators that move points a bounded distance. Both versions bound the
+      number of cycles with the spectral radius and use the Lovász local lemma.
+      Version 1 (https://arxiv.org/abs/1303.4982v1) deduces the theorem of Gaboriau
+      and Lyons with the lemma of Hjorth. Version 2 does without that lemma and
+      does not state that the action is ergodic. Version 3 is a different article,
+      by Benjamini, Frączyk and Kun. We read the introductions of versions 1 and 2.
+  - title: "Pointwise ergodic theorem for locally countable quasi-pmp graphs"
+    authors: ["Anush Tserunyan"]
+    type: "paper"
+    id: "https://arxiv.org/abs/1805.02607v9"
+    location: "Theorem 1.3; J. Mod. Dyn. 18 (2022), 609–655, doi:10.3934/jmd.2022019"
+    relationship: "background"
+    note: >-
+      Every ergodic locally countable graph contains an ergodic hyperfinite
+      subgraph. It attributes the measure-preserving case to unpublished work of
+      Robin Tucker-Drob. Step 5 of the proof is a direct construction for the
+      graphs used here. We read the introduction.
+  - title: "Edge sliding and ergodic hyperfinite decomposition"
+    authors: ["Benjamin D. Miller", "Anush Tserunyan"]
+    type: "preprint"
+    id: "https://arxiv.org/abs/1704.06019v2"
+    location: "Theorems 1.5 and 6.13, Corollaries 6.11 and 6.15"
+    relationship: "background"
+    note: >-
+      The closest antecedent that we found of step 6 of the proof. It proves the
+      theorem of Hjorth by sliding edges, with a version over a given ergodic base
+      and another in which every generator is ergodic. We read parts of it before
+      we chose the route formalized here.
+  - title: "A lemma for cost attained"
+    authors: ["Greg Hjorth"]
+    type: "paper"
+    id: "https://doi.org/10.1016/j.apal.2005.05.034"
+    location: "Ann. Pure Appl. Logic 143 (2006), 87–102"
+    relationship: "background"
+    note: >-
+      The article of Gaboriau and Lyons uses its lemma to obtain a free action
+      from a treeable relation. Step 6 of the proof takes its place here. Cited
+      through Gaboriau and Lyons and through Miller and Tserunyan; we did not
+      consult it.
+  - title: "Topics in Orbit Equivalence"
+    authors: ["Alexander S. Kechris", "Benjamin D. Miller"]
+    type: "book"
+    id: "https://doi.org/10.1007/b99421"
+    location: "Lecture Notes in Mathematics 1852, Springer, 2004. Lemmas 28.11 and 28.12, and Theorem 28.3"
+    relationship: "background"
+    note: >-
+      Treeable subrelations that keep an ergodic transformation, and the lemma of
+      Hjorth. Cited through Gaboriau and Lyons; we did not consult it.
+  - title: "Indistinguishability of percolation clusters"
+    authors: ["Russell Lyons", "Oded Schramm"]
+    type: "paper"
+    id: "https://doi.org/10.1214/aop/1022677549"
+    location: "Ann. Probab. 27 (1999), 1809–1836"
+    relationship: "background"
+    note: >-
+      Gives ergodicity in the article of Gaboriau and Lyons. The proof here does
+      not use it. Cited through that article; we did not read it.
+
+related_formalizations:
+  - id: "https://github.com/facebookresearch/atlas-lean/blob/708a927117120ecc5610bfd3adc584d71075c265/library/MathlibExt/Dynamics/BernoulliShiftFactorNonamenableAMR11Problem0034.lean"
+    relationship: "independent"
+    note: >-
+      Another theorem: for a countable nonamenable group, the Bernoulli shift on
+      two symbols factors onto the one on three. The technique, in the folder
+      BernoulliFactor, is close to steps 1 to 4 of the proof here: random edges on
+      the group, a spectral bound on closed words, bridges and equivariant
+      matching. No code from it is used.
+  - id: "https://github.com/andreasthom/lean/tree/99b7fdf0365bcfe163d701398fb4c6cb0d5f965f/1306.0303-minimal-spanning-forests"
+    relationship: "independent"
+    note: >-
+      By Andreas Thom. Formalizes his article on minimal spanning forests, cited
+      above. No code from it is used.
+  - id: "https://github.com/shlyakhtenko/connes-stormer-shifts-f-invariant/blob/f6a2834a4728babf71684744e847b050ea88df6c/Entropy/External/GaboriauLyons.lean"
+    relationship: "other"
+    note: >-
+      By Dima Shlyakhtenko. Takes a consequence of the theorem as an explicit
+      hypothesis, the structure GaboriauLyonsInput: a law on the maps from the
+      free group to the group, invariant under change of root, whose samples are
+      almost surely injective and fix the identity. That structure is not derived here. No code from it is used.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/GroupTheory/Amenable/Kesten.lean"
+    relationship: "independent"
+    note: "Kesten's criterion, stated with Følner sets. No code from it is used."
+  - id: "https://github.com/SauersML/group-approximation/tree/8e2f9299d4cb989ef73d9c5829b2a20864b80dc0/palomar-packages/treeable-not-strongly-treeable"
+    relationship: "independent"
+    note: "Graphings, treeings and cost of actions. No code from it is used."
+
+status:
+  scope: >-
+    Two forms of Theorem 1 of the article are compared. The first gives the action
+    of the free group and the inclusion of the orbit of almost every point. The
+    second writes the conclusion out in terms of orbits, with ergodicity for the
+    sets that are invariant up to null sets. The proof is complete from the
+    definitions of Mathlib. Theorem 2 of the article, on discrete base spaces, and
+    its corollaries on von Neumann algebras are not formalized. We found no earlier
+    formalization of the theorem and claim no priority. The search, on 30 December
+    2026, was limited: it covered ATLAS, formal-papers, openai/math,
+    open-math-agents, Palomar, a mirror of the Archive of Formal Proofs, and code
+    on GitHub in Lean, Isabelle and Rocq, by terms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author directed the project and asked for the preparation of this
+    package. AI assistance covered the literature search, proof design, Lean
+    implementation, debugging, review, documentation and local verification.
+
+fidelity:
+  divergences: >-
+    Statement. The group has no topology and lives in the universe Type.
+    Amenability is the existence of a finitely additive probability on all subsets
+    that is invariant under left translations. An action of the free group is a
+    homomorphism to the permutations of the space, each of them measurable and
+    measure-preserving. In the first theorem ergodicity refers to invariant sets,
+    and in the second to sets that are invariant up to null sets.
+
+    Route. The proof is not that of the article. A long-range percolation on the
+    whole group replaces percolation on a Cayley graph, a weight obtained from
+    the Green function bounds the closed paths, and an ergodic transformation is
+    built along open edges by matchings that use mixing. A free action is then
+    obtained from this transformation and the bridges. We did not find this
+    combination of arguments in the literature that we consulted. Its ingredients
+    have antecedents: counting cycles with the spectral radius (Kun, Thom), ergodic
+    hyperfinite subgraphs (Tucker-Drob, Tserunyan), and sliding edges along an
+    ergodic base (Hjorth, Kechris and Miller, Miller and Tserunyan). We make no
+    claim of novelty or priority. The article of Hjorth and the book of Kechris and
+    Miller were not consulted.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    Before the formalization, a separate AI-assisted process reviewed the proof on
+    paper and asked for two clarifications, which were incorporated. The statements
+    were compared with Theorem 1 of the article by the AI-assisted process that
+    wrote the final part of the Lean proof. The proof was checked by compiling it
+    and by examining the axioms of its declarations. Local Comparator, run without
+    its sandbox, accepted the two theorems with Lean's kernel, con-ron and NanoDa.
+    After the files were arranged as this package, a separate AI-assisted process
+    compared the statements with the article, followed the proof in the README,
+    compiled a copy, ran Comparator again and searched for antecedents. It asked
+    for no change to the statements or the Lean proof. Its corrections to the
+    credits and the documentation were applied afterwards. No independent human mathematical review is claimed.
+
+alignment:
+  namespace: "GaboriauLyons"
+  statements:
+    - source: "Gaboriau and Lyons, A measurable-group-theoretic solution to von Neumann's problem, Theorem 1"
+      lean: "GaboriauLyons.exists_free_ergodic_action"
+      module: "Solution"
+      status: "proved"
+      note: "The orbit of almost every point under the free group is contained in its Bernoulli orbit."
+    - source: "Gaboriau and Lyons, A measurable-group-theoretic solution to von Neumann's problem, Theorem 1"
+      lean: "GaboriauLyons.exists_orbit_decomposition"
+      module: "Solution"
+      status: "proved"
+      note: "Almost every Bernoulli orbit is a union of orbits of the free group."
