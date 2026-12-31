@@ -3,7 +3,9 @@
 This repository has 25 Lean projects, each in its own directory. In each one, `Challenge.lean` states the
 result for review and `Solution.lean` proves it. Eleven are registered with
 [Palomar](https://palomar-registry.org). Another thirteen passed Palomar's verification workflow on GitHub
-and await registration. The newest one, on augmenting paths in expanders, is being verified.
+and await registration. The newest one, on augmenting paths in expanders,
+[passed the same workflow](https://github.com/ymontenegro/formal-conjectures-palomar/actions/runs/53054939757)
+and has not yet been submitted to Palomar.
 
 The mathematics is due mainly to the authors named in the tables, and the main contribution here is the
 Lean proof.
@@ -17,7 +19,7 @@ papers.
 | [Lovász path removal, k = 1](lovasz-path-removal) | In a 3-connected graph, any two vertices are joined by an induced path whose deletion leaves a connected graph on at least two vertices | Known; recorded by [Kriesell](https://users.fmf.uni-lj.si/mohar/Problems/P0504Kriesell1.pdf), and related to a theorem of [Tutte](https://doi.org/10.1112/plms/s3-13.1.743) (1963) | [Registered](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000098&version=1) |
 | [Lovász path removal, k = 2](lovasz-path-removal-two) | In a 5-connected graph, any two vertices are joined by an induced path whose deletion leaves a 2-connected graph | [Kriesell](https://onlinelibrary.wiley.com/doi/10.1002/1097-0118%28200101%2936%3A1%3C52%3A%3AAID-JGT5%3E3.0.CO%3B2-N) (2001); the proof adapts [Chen, Gould and Yu](https://yu.math.gatech.edu/Papers/tightpath.pdf#page=12) | [Registered](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000097&version=1) |
 | [Path removal, edge version](lovasz-path-removal-edge) | With connectivity at least 7776k⁴ + k + 2, any two vertices are joined by an induced path whose edges can be deleted leaving a k-connected graph | [Kawarabayashi, Lee, Reed and Wollan](https://doi.org/10.1016/j.jctb.2007.11.003) | [Registered](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000155&version=1) |
-| [Short augmenting paths in expanders](csoka-lippner) | In a finite d-regular expander on an even number N of vertices, with d ≥ 3, if a matching leaves a proportion ε > 0 of the vertices free, then there is an augmenting path of length at most C log³(2/ε), where C depends only on d and the expansion constant, or at most d edges leave some set of odd size between 3 and N − 3 | [Csóka and Lippner](https://doi.org/10.4171/GGD/395) (2017), Theorem 1.4; the proof corrects some steps, listed in the project | Verification in progress |
+| [Short augmenting paths in expanders](csoka-lippner) | In a finite d-regular expander on an even number N of vertices, with d ≥ 3, if a matching leaves a proportion ε > 0 of the vertices free, then there is an augmenting path of length at most C log³(2/ε), where C depends only on d and the expansion constant, or at most d edges leave some set of odd size between 3 and N − 3 | [Csóka and Lippner](https://doi.org/10.4171/GGD/395) (2017), Theorem 1.4; the proof corrects some steps, listed in the project | [Verified on GitHub](https://github.com/ymontenegro/formal-conjectures-palomar/actions/runs/53054939757); submission to Palomar pending |
 | [Mader's theorem on disjoint S-paths](mader-s-paths) | A min-max formula for the number of vertex-disjoint paths joining different classes of vertices | [Mader](https://doi.org/10.1007/BF01226465) (1978); see also [Schrijver](https://doi.org/10.1006/jctb.2000.2029) | Awaiting registration |
 | [Strong orientation theorem](nash-williams-strong-orientation) | Every finite multigraph has an orientation that keeps, for every pair of vertices, at least half of the edge connectivity, rounded down | [Nash-Williams](https://doi.org/10.4153/CJM-1960-049-6) (1960) | Awaiting registration |
 
