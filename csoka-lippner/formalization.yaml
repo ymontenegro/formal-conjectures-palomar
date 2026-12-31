@@ -1,0 +1,179 @@
+version: "v0.4"
+
+project:
+  name: "Short augmenting paths in expanders"
+  description: >-
+    Csóka and Lippner proved (Invariant random perfect matchings in Cayley
+    graphs, Theorem 1.4) that, in a regular expander, a matching that leaves a
+    proportion ε of the vertices free has an augmenting path whose length is
+    polylogarithmic in 1/ε, unless few edges leave some set of odd size. This is
+    a Lean proof of the theorem for finite graphs of even order, with the bound
+    C log³(2/ε). It corrects some steps of the published proof.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70", "05C48", "05C38"]
+
+sources:
+  - title: "Invariant random perfect matchings in Cayley graphs"
+    authors: ["Endre Csóka", "Gabor Lippner"]
+    type: "paper"
+    id: "https://doi.org/10.4171/GGD/395"
+    location: "Theorem 1.4 and Section 4; Groups, Geometry, and Dynamics 11 (2017), no. 1, 211–243, arXiv:1211.2374"
+    relationship: "formalizes"
+    note: >-
+      Source of the theorem and of the main ideas of the proof. The numbers and
+      pages cited in this package are those of the published version. In Section 4
+      the numbers of the arXiv version are different. We read the introduction,
+      Section 1.1 and Section 4. The changes in the statement and in the proof
+      are described under fidelity.
+  - title: "A mildly exponential approximation algorithm for the permanent"
+    authors: ["Mark Jerrum", "Umesh Vazirani"]
+    type: "paper"
+    id: "https://doi.org/10.1007/BF01940871"
+    location: "Proof of Lemma 2; Algorithmica 16 (1996), 392–401"
+    relationship: "background"
+    note: >-
+      Antecedent for bipartite graphs, cited by Csóka and Lippner. It gives an
+      alternating path of length O(log n / α) between the two free vertices of a
+      near-perfect matching of a bipartite α-expander. We read Lemma 2 with its
+      proof and the final remarks. No step of it is used here.
+  - title: "Perfect matchings as IID factors on non-amenable groups"
+    authors: ["Russell Lyons", "Fedor Nazarov"]
+    type: "paper"
+    id: "https://arxiv.org/abs/0911.0092"
+    location: "Section 2; European Journal of Combinatorics 32 (2011), no. 7, 1115–1125, doi:10.1016/j.ejc.2011.03.008"
+    relationship: "background"
+    note: >-
+      The bipartite case of Theorem 1.1 of Csóka and Lippner, which this package
+      does not formalize. Its proof also uses expansion and augmenting paths. We
+      read the parts of Section 2 on augmenting paths, in arXiv.
+  - title: "Borel oracles. An analytical approach to constant-time algorithms"
+    authors: ["Gábor Elek", "Gabor Lippner"]
+    type: "paper"
+    id: "https://doi.org/10.1090/S0002-9939-10-10291-3"
+    location: "Proc. Amer. Math. Soc. 138 (2010), no. 8, 2939–2947"
+    relationship: "background"
+    note: >-
+      Cited by Csóka and Lippner for the strategy of their Theorem 1.1. We did
+      not read it, and this package does not use it.
+  - title: "Counting and Sampling Perfect Matchings in Regular Expanding Non-Bipartite Graphs"
+    authors: ["Farzam Ebrahimnejad", "Ansh Nagda", "Shayan Oveis Gharan"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2103.08683"
+    location: "Lemma 1.6"
+    relationship: "background"
+    note: >-
+      Later work. It gives augmenting paths of logarithmic length in regular
+      graphs, not necessarily bipartite, that are ε-spectral expanders with
+      ε ≤ 1/11. The hypothesis on expansion is stronger, and it does not imply
+      Theorem 1.4. We read the lemma and the overview of its proof. This package
+      does not use it.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers-2026/blob/f9d1bd914e884d4f49573abc7aa3f2ba82fec413/arxiv/2608.22524/Papers/arxiv_2608_22524/ExpanderUpperBound.lean"
+    relationship: "independent"
+    note: >-
+      Part of a formalization of arXiv:2608.22524, by Baligács, Bosek, Putra,
+      Sokołowski and Zych-Pawlewicz. The theorem
+      exists_short_augmenting_path_of_expander gives an augmenting path of
+      logarithmic length in bipartite graphs with a regular expanding spanning
+      subgraph. It does not apply to graphs with odd cycles. No code from it is
+      used.
+  - id: "https://github.com/facebookresearch/atlas-lean/blob/708a927117120ecc5610bfd3adc584d71075c265/library/MathlibExt/Probability/InvariantRandomPerfectMatchingAMR11Problem0027.lean"
+    relationship: "independent"
+    note: >-
+      In ATLAS. Every Cayley graph of an infinite group, with a finite generating
+      set, has an invariant random perfect matching, which is Corollary 1.3 of
+      Csóka and Lippner for infinite groups. The proof minimizes the probability
+      that a vertex is free. It does not use expansion or short augmenting paths,
+      and it gives neither Theorem 1.4 nor Theorem 1.1. No code from it is used.
+
+status:
+  scope: >-
+    One theorem is compared: Theorem 1.4 of the article for finite graphs of even
+    order, with the bound C log³(2/ε), where C depends only on the expansion
+    constant and the degree. The proof is complete. The variant for graphings
+    (Theorem 4.1 in the measurable case) and Theorem 1.1, on factor of IID
+    perfect matchings in Cayley graphs, are not formalized. We found no earlier
+    formalization of the theorem and claim no priority. The search, on 30
+    December 2026, was limited: it covered Mathlib, formal-papers and
+    its collections by year, Tau Ceti, cslib-frontier, ATLAS, openai/math,
+    open-math-agents, the Archive of Formal Proofs, the metadata of the Rocq
+    packages, and code, repositories and pull requests on GitHub, by terms and
+    authors.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author directed the project and asked for the preparation of this
+    package. AI assistance covered the literature search, proof design, Lean
+    implementation, debugging, review, documentation and local verification.
+
+fidelity:
+  divergences: >-
+    Statement. The number of vertices is even, which the article does not say in
+    Theorem 1.4. Without it the complete graph on five vertices, with a matching
+    of two edges, is a counterexample. The bound has log(2/ε) instead of
+    log(1/ε), which is zero for ε = 1. Expansion is stated with cardinalities.
+
+    Corrected steps. According to our reading, the following steps of the
+    published proof are not correct as printed or are not justified, and they
+    were corrected in this work. The age of a vertex in Definition 4.8 is measured
+    by the length of the shortest path, because Claim 4.11 can fail when some
+    edges are forbidden. In Claim 4.21 the path that avoids the tough vertex is
+    also treated. In the proof of Lemma 4.22 the set U is the path q' without its
+    first vertex. When Theorem 4.4 is applied to a family, its hypothesis (2) is
+    not discussed in the text and can fail as stated, although the weaker
+    hypothesis of Proposition 4.19 holds. The omitted justification is written
+    out, with the condition that the edges that are not forbidden end at matched
+    vertices. Inequality (10)
+    loses a factor when (9) is divided by d + 1, and another weight for the edges
+    that leave B repairs the inequality (12) that depends on it. The denominator
+    in Lemma 4.25 is log(1 + c). In the estimate (13) toughness is used one step
+    earlier.
+
+    Smaller changes. They concern the length of the paths in Proposition 4.19, the
+    first special moment in Definition 4.20, the constants of Corollary 4.23, the
+    bound after Definition 4.24, the count of edges for dormant families, free
+    vertices outside X_n, the reduction to an expansion constant of at most one,
+    and the condition of the initial phase. The README gives the page of each one.
+
+    Route. Theorem 4.4 is proved for one starting vertex, which is the case that
+    the families need. The second round uses cardinalities, and small graphs are
+    not treated separately.
+
+review:
+  status: "agent-reviewed"
+  notes: >-
+    The statement was compared with Theorem 1.4 of the published article by an
+    AI-assisted process. A separate AI-assisted process examined the proof on
+    paper up to Corollary 4.23 and looked for counterexamples by computer to the
+    printed and to the corrected steps. The modules of the second round were read
+    critically when they were arranged as this package. The Lean proof was checked
+    by compiling it and by examining the axioms of its declarations. Local
+    Comparator, run without its sandbox, accepted the theorem with Lean's kernel,
+    con-ron and NanoDa. After the files were arranged as this package, a separate
+    AI-assisted process compared the statement and its definitions with the
+    article, compiled a clean copy, examined the axioms again, contrasted the
+    differences and the credits with their sources, and searched for errata and
+    for related work. It did not run Comparator again. It asked for no change to
+    the Lean files. Its corrections to the documentation were applied afterwards.
+    No independent human mathematical review is claimed.
+
+alignment:
+  namespace: "CsokaLippner"
+  statements:
+    - source: "Csóka and Lippner, Invariant random perfect matchings in Cayley graphs, Theorem 1.4"
+      lean: "CsokaLippner.short_augmenting_path"
+      module: "Solution"
+      status: "proved"
+      note: "For graphs of even order, with log(2/ε) in the bound."

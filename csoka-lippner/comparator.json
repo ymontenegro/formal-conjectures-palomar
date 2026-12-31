@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CsokaLippner.short_augmenting_path"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
