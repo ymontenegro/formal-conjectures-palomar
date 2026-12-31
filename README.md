@@ -1,8 +1,8 @@
 # Lean 4 proofs
 
-This repository has 23 Lean projects, each in its own directory. In each one, `Challenge.lean` states the
+This repository has 24 Lean projects, each in its own directory. In each one, `Challenge.lean` states the
 result for review and `Solution.lean` proves it. Eleven are registered with
-[Palomar](https://palomar-registry.org). The other twelve passed Palomar's verification workflow on GitHub
+[Palomar](https://palomar-registry.org). The other thirteen passed Palomar's verification workflow on GitHub
 and await registration.
 
 The mathematics is due mainly to the authors named in the tables, and the main contribution here is the
@@ -53,6 +53,7 @@ papers.
 
 | Project | Result | Mathematics | Palomar |
 | --- | --- | --- | --- |
+| [The Gaboriau–Lyons theorem](gaboriau-lyons) | For every countable nonamenable group, almost every orbit of its Bernoulli action on [0,1]^Γ is a union of orbits of an essentially free ergodic action of the free group on two generators | [Gaboriau and Lyons](https://doi.org/10.1007/s00222-009-0187-5) (2009); the proof follows a different route, described in the project | Awaiting registration |
 | [Asymptotic cones with fundamental group ℤ](lacunary-hyperbolic-cone) | Some group with two generators has, for a suitable scaling sequence, asymptotic cones that are bi-Lipschitz equivalent to the product of a real tree and a circle, which answers a question of Gromov | [Ol'shanskii, Osin and Sapir](https://doi.org/10.2140/gt.2009.13.2051) (2009); uses adapted code from [formal-papers](https://github.com/google-deepmind/formal-papers) and [Tau Ceti](https://github.com/TauCetiProject/TauCeti) | Awaiting registration |
 | [The Nagata automorphism is wild](nagata-wild-automorphism) | In characteristic zero, it is not a composition of elementary automorphisms | Conjecture of Nagata; [Shestakov and Umirbaev](https://doi.org/10.1090/S0894-0347-03-00440-5) (2004); the proof follows [Kuroda](https://arxiv.org/abs/0801.0117v2) | Awaiting registration |
 | [Danielewski surfaces](danielewski-surfaces) | Two complex surfaces can be non-isomorphic even though their products with a line are isomorphic | Danielewski (1989); see also [Fieseler](https://doi.org/10.1007/BF02564471) | Awaiting registration |
