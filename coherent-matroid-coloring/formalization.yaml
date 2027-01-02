@@ -49,6 +49,7 @@ related_formalizations:
     note: >-
       The Formal Papers Authors. PaperLib supplies natural rank, nullity,
       submodularity, matroid union and disjoint decomposition.
+      The six required modules are included verbatim under Apache 2.0.
   - id: "https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Combinatorics/Matroid/Constructions.lean"
     relationship: "builds-on"
     note: >-

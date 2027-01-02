@@ -54,6 +54,11 @@ and deleting $X$ leaves a subset of $F_i$.
 
 ## Code and related work
 
+The [PaperLib directory](PaperLib) contains the six modules used by this proof, copied verbatim
+from [the pinned revision](https://github.com/google-deepmind/formal-papers/tree/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib).
+Their original headers and [license](LICENSE-PaperLib) are retained. This keeps the build independent
+of the rest of the Formal Papers corpus. Tau Ceti and Mathlib remain pinned Git dependencies.
+
 - The Formal Papers Authors, [Formal Papers](https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/CITATION.cff), [Apache 2.0](https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/LICENSE).
   PaperLib provides [Rank](https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Combinatorics/Matroid/Rank.lean) for natural rank, submodularity and nullity,
   and [FinsetUnion](https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Combinatorics/Matroid/FinsetUnion.lean) for matroid union, rank and disjoint decomposition.
