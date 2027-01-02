@@ -1,0 +1,134 @@
+version: "v0.4"
+
+project:
+  name: "Prices for two strongly base-orderable matroids"
+  description: >-
+    Suppose a finite set can be split into a base of each of two strongly
+    base-orderable matroids on it. One vector of real prices makes the
+    complement of every cheapest base of either matroid a base of the other,
+    including all ties. This proves the base-pricing part of Theorem 2 of
+    Bérczi, Kakimura and Kobayashi.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO","cs.GT"]
+  msc2020: ["05B35","90C27","91B24"]
+
+sources:
+  - title: "Market Pricing for Matroid Rank Valuations"
+    authors: ["Kristóf Bérczi","Naonori Kakimura","Yusuke Kobayashi"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2007.08759"
+    location: "Theorem 2 for Conjecture 1, Sections 3 and 4, especially Claim 12"
+    relationship: "formalizes"
+    contributors: [{"name":"P. Dütting","role":"Co-proposer of the original pricing question"},{"name":"L. A. Végh","role":"Co-proposer of the original pricing question"}]
+    note: >-
+      The preprint credits the original question to Dütting and Végh in 2017
+      (reference 11). Footnote 2 allows repeated prices in the printed statement.
+  - title: "Market Pricing for Matroid Rank Valuations"
+    authors: ["Kristóf Bérczi","Naonori Kakimura","Yusuke Kobayashi"]
+    type: "paper"
+    id: "https://doi.org/10.4230/LIPIcs.ISAAC.2020.39"
+    location: "ISAAC 2020, Conjecture 2 and Theorem 4, pp. 39:3–39:4"
+    relationship: "formalizes"
+    note: >-
+      Published numbering of the same assertion.
+  - title: "A note on the list chromatic number of two matroids"
+    authors: ["Bence Garami"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2610.07318"
+    location: "Reference cited by PaperLib in BaseOrderable.lean"
+    relationship: "background"
+    note: >-
+      Context for the imported library on strongly base-orderable matroids.
+
+related_formalizations:
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/6182803d14b4de8e9241516c37842ea12a1a51d6/statements/finance-matroid-buyer-pricing.lean"
+    relationship: "adapts"
+    note: >-
+      OMA, @nlhoahiep. Both definitions and the base-pricing statement,
+      with strong base orderability added for both matroids.
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/6182803d14b4de8e9241516c37842ea12a1a51d6/reductions/finance-matroid-buyer-pricing.R1.lean"
+    relationship: "adapts"
+    note: >-
+      OMA, @zebramaster. Hypothesis H1 of the reduction.
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/6182803d14b4de8e9241516c37842ea12a1a51d6/proofs/finance-matroid-buyer-pricing.R1.H1.lean"
+    relationship: "adapts"
+    note: >-
+      OMA, @ckpxgfnksd-max. Prices from acyclicity, including helper lemmas.
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/6182803d14b4de8e9241516c37842ea12a1a51d6/proofs/finance-matroid-buyer-pricing.R1.H3.lean"
+    relationship: "adapts"
+    note: >-
+      OMA, @zebramaster. Shortest cycle, exchange relation and exchange lemmas.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Combinatorics/MatroidColoring/BaseOrderable.lean"
+    relationship: "builds-on"
+    note: >-
+      The Formal Papers Authors and The PaperLib contributors. Seven modules
+      copied verbatim, including the definition, the exchange bijection and duality.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Combinatorics/Matroid/Rank.lean"
+    relationship: "builds-on"
+    note: >-
+      PaperLib, uniform matroid examples.
+  - id: "https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/LICENSE"
+    relationship: "builds-on"
+    note: >-
+      The mathlib Community, matroids and sums.
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/LICENSE"
+    relationship: "builds-on"
+    note: >-
+      The Tau Ceti contributors, imported through PaperLib.
+
+status:
+  scope: >-
+    Existence of real prices for bases in the strongly base-orderable case.
+    Injective prices, utility for arbitrary bundles, the weighted version,
+    polynomial running time and the unrestricted conjecture are outside scope.
+
+    On 31 December 2026 we searched Left to Solve, GitHub code and pull requests,
+    Palomar, Formal Papers and its collections by year, ATLAS, Tau Ceti and
+    Prove2Me by title, authors, arXiv number and terms for pricing and strong
+    base orderability. We found partial results but no other Lean proof of this
+    pricing theorem in those sources. Indexing and terminology limit the search.
+    We claim no priority.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "other"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author directed the project and requested publication. AI assistance
+    covered the literature search, proof design, Lean implementation, debugging,
+    verification, documentation and packaging.
+
+fidelity:
+  divergences: >-
+    Prices are defined on a finite ambient type and only their values on
+    the ground set matter. Negative and repeated prices are allowed. A pair
+    of perfect matchings on the singly covered elements and a coloring by
+    orbits replace the use of parallel extension and Theorems 6 and 8.
+    The Challenge reproduces the definition of strong base orderability
+    from the same PaperLib source the solution uses.
+
+review:
+  status: "Independent AI-assisted review"
+  notes: >-
+    A separate review checked the two versions of the paper, the attribution
+    of the original question, the reused code and its license. It compared the
+    type with the OMA statement plus the two hypotheses, checked examples
+    with ties, rebuilt the proof and inspected its axioms.
+    The independent review was AI-assisted. No independent human mathematical
+    review is claimed.
+
+alignment:
+  namespace: "OMA.S_finance_matroid_buyer_pricing"
+  statements:
+    - source: "Bérczi, Kakimura and Kobayashi, preprint Theorem 2, ISAAC Theorem 4"
+      lean: "OMA.S_finance_matroid_buyer_pricing.main_of_stronglyBaseOrderable"
+      module: "Solution"
+      status: "proved"
+      note: "Base pricing only, for two strongly base-orderable matroids."

@@ -1,0 +1,47 @@
+name = "Precios"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "8da081f38942c3b2b4930ac863f772106d6ef9d8"
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "b19a33db3379b26e9dd8e640ee93c4f0548fca0a"
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Statement", "Precios", "Solution", "Ejemplos", "Cotejo"]
+globs = ["Statement", "Precios.+", "Solution", "Ejemplos", "Cotejo"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Challenge"
+[lean_lib.leanOptions]
+# Comparator reads the statement separately from its proof.
+warn.sorry = false
+
+# The imported modules retain PaperLib’s elaboration and linter settings.
+[[lean_lib]]
+name = "PaperLib"
+globs = ["PaperLib.+"]
+[lean_lib.leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+warn.sorry = true
+warningAsError = true
+weak.linter.flexible = true
+weak.linter.mathlibStandardSet = true
+weak.linter.sorryStatement = true
+weak.linter.structurePropField = true
+weak.linter.style.header = false
+weak.linter.style.longFile = 1500
+weak.linter.style.longFileDefValue = 1500
+weak.linter.longDeclaration = false

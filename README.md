@@ -45,6 +45,7 @@ papers.
 | Project | Result | Mathematics | Palomar |
 | --- | --- | --- | --- |
 | [Coherent colorings of matroids](coherent-matroid-coloring) | If two deletions of a finite matroid are each k-colorable for k ≥ 1, at most ⌈3k/2⌉ colors suffice to make each class independent after either deletion | [Bérczi, Chandrasekaran, Király and Szabo](https://arxiv.org/abs/2612.26857v1) (2026), Theorem 1.2 (existence) | [GitHub checks](https://github.com/ymontenegro/formal-conjectures-palomar/actions/workflows/coherent-matroid-coloring.yml) · Submission pending |
+| [Prices for two matroid buyers](matroid-buyer-pricing) | For two strongly base-orderable matroids whose common ground set splits into one base of each, a single price vector makes the complement of every cheapest base of either a base of the other | [Bérczi, Kakimura and Kobayashi](https://arxiv.org/abs/2007.08759) (2020), Theorem 2 for Conjecture 1 of Dütting and Végh | [GitHub checks](https://github.com/ymontenegro/formal-conjectures-palomar/actions/workflows/matroid-buyer-pricing.yml) · Submission pending |
 
 ## Geometry and set theory
 
