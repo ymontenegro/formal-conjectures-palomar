@@ -1,0 +1,151 @@
+version: "v0.4"
+
+project:
+  name: "Integer Carathéodory bounds and clique covers of perfect graphs"
+  description: >-
+    Cook, Fonlupt and Schrijver proved two support bounds. In a pointed
+    rational cone of positive dimension n, every lattice point uses at most
+    2n − 1 members of a given Hilbert basis. In a perfect graph on n vertices
+    with natural vertex weights, some minimum-cost cover uses at most n
+    distinct cliques. Both results are proved here.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO","math.OC"]
+  msc2020: ["90C10","52C07","05C17","05C69"]
+
+sources:
+  - title: "An Integer Analogue of Carathéodory’s Theorem"
+    authors: ["W. Cook","J. Fonlupt","A. Schrijver"]
+    type: "paper"
+    id: "https://ir.cwi.nl/pub/10058/10058D.pdf"
+    location: "Theorems 1 and 4, Journal of Combinatorial Theory, Series B 40 (1986), 63–70"
+    relationship: "formalizes"
+    note: >-
+      Definitions on pp. 63–64 and 67, rounding on p. 65 and clique covers
+      on pp. 67–68. The remark on p. 69 records the stronger bound of Sebő.
+  - title: "Hilbert Bases, Carathéodory’s Theorem and Combinatorial Optimization"
+    authors: ["András Sebő"]
+    type: "paper"
+    id: "https://www.math.uwaterloo.ca/~bico/bellairs/seboipco.pdf"
+    location: "IPCO 1990, Theorem 2.1, pp. 438–439"
+    relationship: "background"
+    note: >-
+      Sharper bound 2n − 2 for n ≥ 2 under the minimal basis convention.
+  - title: "New Bounds for the Integer Carathéodory Rank"
+    authors: ["Iskander Aliev","Martin Henk","Mark Hogan","Stefan Kuhlmann","Timm Oertel"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2211.03150v2"
+    location: "Equation (3) and reference 26, v2 (2023)"
+    relationship: "background"
+    note: >-
+      Distinguishes the integer rank from the asymptotic variant.
+  - title: "Normal hypergraphs and the perfect graph conjecture"
+    authors: ["L. Lovász"]
+    type: "paper"
+    id: "https://doi.org/10.1016/0012-365X(72)90006-4"
+    location: "Discrete Mathematics 2 (1972), 253–267"
+    relationship: "background"
+    note: >-
+      Cook, Fonlupt and Schrijver attribute weighted duality to Lovász on p. 67.
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Combinatorics/SimpleGraph/Clique.lean"
+    relationship: "builds-on"
+    note: >-
+      Yaël Dillies, Bhavik Mehta and the Mathlib community, clique and
+      independent set predicates. Mathlib is the only direct library dependency.
+  - id: "https://github.com/google-deepmind/formal-papers/blob/8391c739c56881e15eedc60678b787bd7d558f9f/PaperLib/Optimization/IntegerProgramming/GraverBasis.lean"
+    relationship: "independent"
+    note: >-
+      The Formal Papers Authors, a related bound for conformal Graver sums.
+  - id: "https://github.com/google-deepmind/formal-papers-2023/blob/b88130070ffb844bc77a5c0ce553e87c8954dea7/arxiv/2311.06582/Papers/arxiv_2311_06582/IntegerBounds.lean"
+    relationship: "independent"
+    note: >-
+      Formal Papers 2023, Rodrigo Raya, coefficient-dependent bounds.
+  - id: "https://github.com/google-deepmind/formal-papers-2024/blob/fa87d36320a2618e0579d4e98164f5dd451ec118/arxiv/2409.03681/Papers/arxiv_2409_03681/Caratheodory.lean"
+    relationship: "independent"
+    note: >-
+      Formal Papers 2024, Lars Rohwedder and Karol Węgrzycki, coefficient-dependent bounds.
+  - id: "https://github.com/google-deepmind/formal-papers-2022/blob/3945eb921d3385b07ded8c4eca6bd2645f624f10/arxiv/2209.04903/Papers/arxiv_2209_04903/PerfectGraphGame.lean"
+    relationship: "independent"
+    note: >-
+      Formal Papers 2022, Vijay V. Vazirani, weighted duality by replication.
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/0cd6d2dfa0234c34a906974f211ac745f8479110/TauCeti/Combinatorics/SimpleGraph/Perfect/CliqueBlowup.lean"
+    relationship: "independent"
+    note: >-
+      The Tau Ceti contributors, a weighted covering theorem by replication.
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/0cd6d2dfa0234c34a906974f211ac745f8479110/TauCeti/Combinatorics/SimpleGraph/Perfect/Complement.lean"
+    relationship: "independent"
+    note: >-
+      Tau Ceti, complements of perfect graphs.
+  - id: "https://github.com/facebookresearch/atlas-lean/blob/97ec02d03393309886ba140f7e76d8f2a7438b6f/library/MathlibExt/Combinatorics/SimpleGraph/PerfectGraphStableSetPolytope.lean"
+    relationship: "independent"
+    note: >-
+      ATLAS, replication in the stable set polytope proof.
+  - id: "https://github.com/facebookresearch/atlas-lean/blob/97ec02d03393309886ba140f7e76d8f2a7438b6f/library/MathlibExt/Combinatorics/SimpleGraph/LovaszThetaWeighted.lean"
+    relationship: "independent"
+    note: >-
+      ATLAS, definition of minimum weighted clique cover cost.
+
+status:
+  scope: >-
+    Theorems 1 and 4 of Cook, Fonlupt and Schrijver. The first uses positive
+    dimension, permits zero and repeated generators, and bounds the number
+    of positive coefficients. The second minimizes total multiplicity over
+    all covers and bounds the number of distinct cliques in one optimum.
+    The stronger bound of Sebő and running-time guarantees are outside scope.
+
+    On 31 December 2026 we searched GitHub code, Palomar, the web and local
+    copies of Mathlib, Tau Ceti, Formal Conjectures and Left to Solve by
+    authors and terms including Fonlupt, integer Carathéodory, Hilbert basis,
+    weighted clique cover, w-covering and distinct cliques. GitHub's CLI and
+    API returned different counts for quoted terms, so the search included
+    both. We found no other Lean proof of either full statement in these
+    sources. The indexes are incomplete and we claim no priority.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "other"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author directed the project and requested publication. AI assistance
+    covered the literature search, proof design, Lean implementation, debugging,
+    verification, documentation and packaging.
+
+fidelity:
+  divergences: >-
+    The cone dimension is the real rank of its generators. The proof fixes
+    coefficients on zero generators at zero and constructs a basic optimum
+    algebraically. For perfect graphs the hypothesis concerns unweighted
+    induced subgraphs only. Weighted duality and the support bound follow
+    together by induction with truncated subtraction and a dimension drop.
+
+review:
+  status: "Independent AI-assisted review"
+  notes: >-
+    A separate review checked the two statements against the paper, including
+    zero generators, positive dimension, optimality and support. It rebuilt
+    the proofs, checked their axioms and ran external checkers. The references
+    to earlier Lean results and their licenses reflect that review.
+    The independent review was AI-assisted. No independent human mathematical
+    review is claimed.
+
+alignment:
+  namespace: "CFS"
+  statements:
+    - source: "Cook, Fonlupt and Schrijver, Theorem 1"
+      lean: "CFS.solved"
+      module: "Solution"
+      status: "proved"
+      note: "Positive dimension and at most 2n − 1 positive coefficients."
+    - source: "Cook, Fonlupt and Schrijver, Theorem 4"
+      lean: "CFS.Graph.solved_four"
+      module: "Solution"
+      status: "proved"
+      note: "Minimum total cost with at most n distinct cliques."

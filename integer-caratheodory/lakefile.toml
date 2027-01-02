@@ -1,0 +1,19 @@
+name = "caratheodory"
+version = "0.1.0"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Statement", "Examples", "BasicOptimum", "Rounding", "GraphChallenge", "GraphExamples", "WeightedCover", "Residual", "CliqueBound", "Solution"]
+
+[[lean_lib]]
+name = "Challenge"
+[lean_lib.leanOptions]
+# Comparator reads the statement separately from its proof.
+warn.sorry = false
