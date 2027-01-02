@@ -1,0 +1,183 @@
+version: "v0.4"
+
+project:
+  name: "Packing edge-disjoint T-joins"
+  description: >-
+    Let T be an even set of vertices in a finite multigraph with a minimum
+    T-cut of size τ. If all degrees are even or T consists exactly of the
+    vertices of odd degree, DeVos and Seymour proved that the graph has
+    ⌊τ/2⌋ pairwise edge-disjoint T-joins. The proof covers both degree
+    conditions, with loops and parallel edges allowed.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C70","05C40","05C05"]
+
+sources:
+  - title: "On Packing T-Joins"
+    authors: ["Matt DeVos","Paul Seymour"]
+    type: "paper"
+    id: "https://www.sfu.ca/~mdevos/papers/pack-tjoin.pdf"
+    location: "Theorem 1.1, pp. 2–3, Section 2, Lemmas 2.4 and 2.7 and Theorem 2.5"
+    relationship: "formalizes"
+    note: >-
+      The theorem, connectors, tree packing and contraction. The authors
+      identify this as resolving Conjecture A.7.3 of Zhang.
+  - title: "Integer Flows and Cycle Covers of Graphs"
+    authors: ["Cun-Quan Zhang"]
+    type: "book"
+    id: "https://books.google.com/books/about/Integer_Flows_and_Cycle_Covers_of_Graphs.html?id=ZOZJTLE5rQ8C"
+    location: "Conjecture A.7.3, p. 300 (1997), cited as reference 8 by DeVos and Seymour"
+    relationship: "background"
+    note: >-
+      Attribution and location from the manuscript of DeVos and Seymour.
+  - title: "Packing T-joins"
+    authors: ["Matt DeVos"]
+    type: "problem"
+    id: "https://www.openproblemgarden.org/op/packing_t_joins"
+    location: "Open Problem Garden"
+    relationship: "background"
+    note: >-
+      The question about a universal constant c and the bound 2k/3 − c
+      without either degree condition is outside the scope.
+  - title: "A (3/2 − ε)-approximation for the windy postman problem"
+    authors: ["Xiaoxiao Yang"]
+    type: "paper"
+    id: "https://hexagonmath.org/2612.04143v1"
+    location: "Hexagon v1, 19 December 2026, Theorem 4.1 and Appendix B, pp. 5 and 12–13"
+    relationship: "background"
+    note: >-
+      Direct mathematical antecedent of the uncrossing argument for the
+      odd-degree case for every k ≥ 1, including both intersection parities,
+      the fixed edge, parallel edges and the choice of the second endpoint.
+      Yang applies this case at k = 11.
+  - title: "Fractional Packing of T-Joins"
+    authors: ["Francisco Barahona"]
+    type: "paper"
+    id: "https://optimization-online.org/wp-content/uploads/2002/06/493.pdf"
+    location: "Lemmas 2 and 3"
+    relationship: "background"
+    note: >-
+      Two intersection parities for uncrossing in the fractional problem.
+  - title: "Circular flows of nearly Eulerian graphs and vertex-splitting"
+    authors: ["Cun-Quan Zhang"]
+    type: "paper"
+    id: "https://doi.org/10.1002/jgt.10040"
+    location: "Lemma 2.2, pp. 150–152"
+    relationship: "background"
+    note: >-
+      A consecutive pair preserving odd-cut connectivity under degree conditions.
+  - title: "Edge-Disjoint Spanning Trees of Finite Graphs"
+    authors: ["C. St. J. A. Nash-Williams"]
+    type: "paper"
+    id: "https://doi.org/10.1112/jlms/s1-36.1.445"
+    location: "J. London Math. Soc. 36 (1961), 445–450"
+    relationship: "background"
+    note: >-
+      Spanning tree packing criterion used through PaperLib.
+  - title: "On the Problem of Decomposing a Graph into n Connected Factors"
+    authors: ["W. T. Tutte"]
+    type: "paper"
+    id: "https://doi.org/10.1112/jlms/s1-36.1.221"
+    location: "J. London Math. Soc. 36 (1961), 221–230"
+    relationship: "background"
+    note: >-
+      Spanning tree packing criterion used through PaperLib.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/PaperLib/Combinatorics/Graph/TreePacking.lean"
+    relationship: "builds-on"
+    note: >-
+      The Formal Papers Authors and The PaperLib contributors. Eight verbatim
+      modules include the finite multigraph tree packing criterion.
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Combinatorics/Graph/Connectivity/EdgeCut/Basic.lean"
+    relationship: "builds-on"
+    note: >-
+      The Tau Ceti contributors, edge cuts and connectivity.
+  - id: "https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Combinatorics/Graph/Basic.lean"
+    relationship: "builds-on"
+    note: >-
+      Peter Nelson, Jun Kwon and other Mathlib contributors, multigraphs.
+  - id: "https://github.com/Angelic890/wpp-lean/blob/a700ae0b4f3bdaa8c52432ea74e9d5bed590267b/README.md"
+    relationship: "independent"
+    note: >-
+      Angelic890, The windy postman problem in Lean 4. The specialization to
+      eleven indices uses related uncrossing, label and splitting arguments.
+      We consulted the code and did not import or copy it.
+  - id: "https://github.com/lefttosolve2/open-math-agents/blob/a827a2a289013ca1ec477ca2e922dd8bb007c84a/statements/opg-packing-t-joins.lean"
+    relationship: "independent"
+    note: >-
+      OMA statement by @shc261392 of the unrestricted problem for loopless
+      graphs, with a universal constant. No code used.
+  - id: "https://github.com/facebookresearch/atlas-lean/blob/97ec02d03393309886ba140f7e76d8f2a7438b6f/library/MathlibExt/Combinatorics/Graph/TJoinCutParity.lean"
+    relationship: "independent"
+    note: >-
+      ATLAS, cut parity on loopless multigraphs with multisets. The present
+      proof extracts joins directly from sets of labels. No code used.
+
+status:
+  scope: >-
+    Theorem 1.1 for both degree conditions, with a witnessed minimum.
+    The indexed formulation and the formulation with distinct sets are
+    both compared, along with the lower-bound version. The last one covers
+    empty T with repeated empty joins. There is no running-time claim.
+
+    On 31 December 2026 we searched GitHub, the web, PaperLib, Tau Ceti, ATLAS,
+    Palomar, Prove2Me and Lean Zulip using the title, authors, packing T-joins,
+    TJoin and isTJoin. We found no other Lean proof of Theorem 1.1 for arbitrary
+    k and both degree conditions in those sources. This search depends on public
+    indexing and terminology. We claim no priority.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "other"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author directed the project and requested publication. AI assistance
+    covered the literature search, proof design, Lean implementation, debugging,
+    verification, documentation and packaging.
+
+fidelity:
+  divergences: >-
+    Each edge label has two endpoints. Loops contribute two to degree and
+    zero to cuts. The manuscript's abstract correctly defines a join as an
+    edge set, correcting the apparent vertex-set typo on p. 1. Eulerian
+    means that all degrees are even. Connectivity is not assumed. We lift
+    connectors through splitting and contraction and extract joins at the end.
+    Yang's Appendix B.1 gives the fixed-edge uncrossing in the odd-degree
+    case. The argument here treats both parities in one induction.
+
+review:
+  status: "Independent AI-assisted review"
+  notes: >-
+    An independent review checked the manuscript, both degree cases,
+    degenerate examples, the dependence on tree packing, the axiom closure
+    and the compiled proofs. It identified Yang's general odd-degree
+    uncrossing and the relationship with WPP, now credited explicitly.
+    The independent review was AI-assisted. No independent human mathematical
+    review is claimed.
+
+alignment:
+  namespace: "TJoins"
+  statements:
+    - source: "DeVos and Seymour, Theorem 1.1, lower-bound form"
+      lean: "TJoins.packing_of_lower"
+      module: "Solution"
+      status: "proved"
+      note: "A lower bound 2k on T-cuts gives k indexed joins under either degree condition."
+    - source: "DeVos and Seymour, Theorem 1.1"
+      lean: "TJoins.devos_seymour"
+      module: "Solution"
+      status: "proved"
+      note: "A family indexed by Fin (τ / 2) for an attained minimum."
+    - source: "DeVos and Seymour, Theorem 1.1, set formulation"
+      lean: "TJoins.devos_seymour_set"
+      module: "Solution"
+      status: "proved"
+      note: "Exactly ⌊τ/2⌋ distinct pairwise edge-disjoint T-joins."
