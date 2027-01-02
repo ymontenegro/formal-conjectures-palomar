@@ -30,10 +30,16 @@ a Hamiltonian circuit). See [Corollaries](ThomassePaths/Corollaries.lean).
 
 ## Proof outline
 
-1. **Forests.** If a spanning forest has more than $\alpha$ leaves, there is an arc
-   $x\to y$ between two of them. Attach $y$ to $x$, or delete $y$, use induction and
-   put $y$ back. The set of leaves shrinks and no new root appears. See
-   [Forest](ThomassePaths/Forest.lean).
+1. **Forests.** In `las_vergnas_forest`, every vertex is reachable from $R$
+   (`hdom`), so `exists_forest` gives a spanning forest whose roots lie in $R$.
+   If it has more than $\alpha$ leaves, there is an arc $x\to y$ between two of
+   them. Attach $y$ to $x$, or delete $y$, use induction and put $y$ back. The set
+   of leaves shrinks and no new root appears. `lasVergnas_reduce` repeats this
+   until at most $\alpha$ leaves remain. For each $s\in R$, `IsForest.exists_root`
+   gives a surviving root $r$ from which $s$ is reachable in $D$. Since $r\in R$
+   and `hanti` rules out reachability between distinct members of $R$, we have
+   $r=s$. Thus the roots are exactly $R$. See [Forest](ThomassePaths/Forest.lean)
+   and [Corollaries](ThomassePaths/Corollaries.lean).
 2. **Good paths.** A path $P$ is good if it receives an arc from a vertex $f$ in a
    terminal strong component of $D\setminus P$ and sends an arc to a vertex $g$ in
    a different initial one. There is a good path, or $D$ has a Hamiltonian circuit.
@@ -47,7 +53,14 @@ a Hamiltonian circuit). See [Corollaries](ThomassePaths/Corollaries.lean).
    [Functional](ThomassePaths/Functional.lean).
 4. **Arborescence and paths.** Remove an arc of the cycle whose tail has another
    child. If there is none, the cycle is Hamiltonian and one leaf results. Then
-   split the arborescence into paths that end at its leaves. See
+   `IsForest.exists_paths` partitions the vertices into nonempty directed paths
+   ending at leaves. Their last vertices are distinct, so there are at most
+   $\alpha-1$ paths (`length_le_of_last`). If there are fewer, some path has at
+   least two vertices, since the vertex counts sum to $|V|\ge\alpha$.
+   `IsPathPartition.refine` splits off the first vertex of such a path as a
+   singleton, leaving a nonempty directed path. The two pieces cover exactly the
+   same vertices without overlap. Each split therefore adds one path while
+   preserving the partition. Repeat until there are exactly $\alpha-1$ paths. See
    [Paths](ThomassePaths/Paths.lean) and [Bounds](ThomassePaths/Bounds.lean).
 5. **Optimality.** The examples are stars with arcs in both directions. See
    [Optimal](ThomassePaths/Optimal.lean).

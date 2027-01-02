@@ -65,7 +65,7 @@ sources:
     type: "paper"
     id: "https://doi.org/10.1063/1.3274817"
     location: "J. Math. Phys. 51 (2010), 015214. Section 4"
-    relationship: "formalizes"
+    relationship: "adapts"
     note: >-
       States the lower bound 2(1 - sin(pi/n)) for the same sum of distances,
       with the diagonal matrix diag(w, w^2, ..., w^n). Our theorem
@@ -194,7 +194,7 @@ alignment:
       module: "Solution"
       status: "proved"
       note: "Stated for all n at least 1."
-    - source: "Hastings and Loring, Section 4, with the constant of Loring (2014)"
+    - source: "The matrix convention is from Hastings and Loring (2010), Section 4. Loring (2014), Theorem 2.3, yields the bound 2 cos(pi/(2n)) for n at least 3."
       lean: "VoiculescuUnitaries.two_cos_le_source"
       module: "Solution"
       status: "proved"

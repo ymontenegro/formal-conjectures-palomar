@@ -32,10 +32,19 @@ $$\min\{\|U-S\|+\|V-\Omega\| : U,V\text{ unitary},\ UV=VU\}=2\cos\frac{\pi}{2n}.
 3. **Two homotopies.** Suppose that $\alpha+\beta<\pi-\pi/n$, and consider the loop
    $$t\mapsto\frac{\det((1-t)+tYX')}{\det((1-t)+tXY')}.$$
    Contracting $X$ and $Y$ to the identity shows that its winding number is 0. For
-   the second homotopy, replace $YX'=\omega XY'$ by $e^{2\pi is/n}XY'$ with
-   $0\le s\le1$. The resulting path starts at $1$ and ends at
-   $\det(e^{2\pi is/n}I)=e^{2\pi is}$, so in general it is not closed. Multiplying it
-   by $e^{-2\pi ist}$ closes every path. For $s=0$ the loop is constant, so all these
+   the second homotopy, replace $YX'$ in the numerator by $M_s=e^{2\pi is/n}XY'$
+   for $0\le s\le1$. Since unitary conjugation preserves angles, both $M_0=XY'$
+   and $M_1=YX'$ turn each nonzero vector by at most $\alpha+\beta$. Measure the
+   rotation from the nearer endpoint, $M_0$ for $s\le1/2$ and $M_1$ for $s\ge1/2$.
+   The extra rotation has magnitude $(2\pi/n)\min(s,1-s)\le\pi/n$. The triangle
+   inequality therefore bounds the angle for $M_s$ by $\alpha+\beta+\pi/n$,
+   which is strictly less than $\pi$ by hypothesis. By Step 2, the segments from
+   $I$ to $M_s$ and from $I$ to $M_0$ consist of invertible matrices. Thus both
+   determinants are nonzero for all $s,t\in[0,1]$.
+
+   The quotient starts at $1$ and ends at $\det(e^{2\pi is/n}I)=e^{2\pi is}$.
+   Multiplying by $e^{-2\pi ist}$ closes each path in $\mathbb C\setminus\{0\}$.
+   At $s=0$ the loop is constant. By homotopy invariance, all these
    loops have winding number 0. For $s=1$ the factor is $e^{-2\pi it}$, and removing
    it adds one turn. Hence the original loop has winding number 1. This is a
    contradiction, so $\alpha+\beta\ge\pi-\pi/n$, and the lower bound follows. The
