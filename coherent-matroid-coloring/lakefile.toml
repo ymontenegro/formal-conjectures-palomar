@@ -1,0 +1,17 @@
+name = "coherentes"
+defaultTargets = ["Challenge", "Solution"]
+
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers"
+rev = "829bf655c57354b315b04986a4be2a6d4e7388a4"
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Statement", "Rangos", "Particion", "Solution"]
+
+[[lean_lib]]
+name = "Challenge"
+[lean_lib.leanOptions]
+# Comparator reads this statement separately from its proof.
+warn.sorry = false

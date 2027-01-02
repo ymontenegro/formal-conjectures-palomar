@@ -1,0 +1,22 @@
+name: Verify coherent colorings of finite matroids
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: e6254aed82dfc3bace3b4a7109c2c29a1cca56e8
+      request_id: coherentcols
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"coherent-matroid-coloring",
+         "comparator_config_path":"coherent-matroid-coloring/comparator.json",
+         "authorization_relationship":"I am a responsible author or maintainer"}

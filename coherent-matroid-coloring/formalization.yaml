@@ -1,0 +1,117 @@
+version: "v0.4"
+
+project:
+  name: "Coherent colorings of matroids"
+  description: >-
+    Bérczi, Chandrasekaran, Király and Szabo proved that if each of two
+    deletions of a finite matroid is k-colorable, then its ground set admits
+    a partition into at most ⌈3k/2⌉ classes that are independent after either
+    deletion. This proves the existence assertion of Theorem 1.2 for k ≥ 1.
+  authors: ["Yerko Montenegro"]
+  responsible_maintainers: ["Yerko Montenegro"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B35","90C27"]
+
+sources:
+  - title: "Coherent Colorings of Matroids"
+    authors: ["Kristóf Bérczi","Karthekeyan Chandrasekaran","Tamás Király","Daniel P. Szabo"]
+    type: "paper"
+    id: "https://arxiv.org/abs/2612.26857v1"
+    location: "Theorem 1.2, p. 4, Sections 2.2 and 3, pp. 7 and 9–11"
+    relationship: "formalizes"
+    note: >-
+      Source of the theorem and the matroid union argument. The Lean proof
+      combines two rank estimates directly in the natural numbers.
+  - title: "The edge covering number of the intersection of two matroids"
+    authors: ["Ron Aharoni","Eli Berger","Ran Ziv"]
+    type: "paper"
+    id: "https://doi.org/10.1016/j.disc.2011.03.036"
+    location: "Conjecture 1.4, Discrete Mathematics 312 (2012), 81–85"
+    relationship: "background"
+    note: >-
+      General conjecture for two matroids. The authors credit an earlier
+      proposal to Aharoni and Berger.
+  - title: "The intersection of a matroid and a simplicial complex"
+    authors: ["Ron Aharoni","Eli Berger"]
+    type: "paper"
+    id: "https://doi.org/10.1090/S0002-9947-06-03833-5"
+    location: "Conjecture 8.12, p. 4909, Trans. Amer. Math. Soc. 358 (2006), 4895–4917"
+    relationship: "background"
+    note: >-
+      This earlier formulation uses the sum of the expansion numbers.
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-papers/blob/829bf655c57354b315b04986a4be2a6d4e7388a4/CITATION.cff"
+    relationship: "builds-on"
+    note: >-
+      The Formal Papers Authors. PaperLib supplies natural rank, nullity,
+      submodularity, matroid union and disjoint decomposition.
+  - id: "https://github.com/leanprover-community/mathlib4/blob/b19a33db3379b26e9dd8e640ee93c4f0548fca0a/Mathlib/Combinatorics/Matroid/Constructions.lean"
+    relationship: "builds-on"
+    note: >-
+      Peter Nelson and other Mathlib contributors, matroids and independence.
+  - id: "https://github.com/TauCetiProject/TauCeti/blob/8da081f38942c3b2b4930ac863f772106d6ef9d8/TauCeti/Order/Lattice/Submodular.lean"
+    relationship: "builds-on"
+    note: >-
+      The Tau Ceti contributors. PaperLib imports Submodular and Deficiency.
+  - id: "https://github.com/desenyon/SolvedMath/blob/a4b79bb3d31405064dde801f67c614bb6652522e/papers/53-paving-colorings/lean/Fidelity.lean"
+    relationship: "independent"
+    note: >-
+      Naitik Gupta, paving matroids, k colors.
+  - id: "https://github.com/desenyon/SolvedMath/blob/c10d29e60c5a9040cf640ab4e3525708fbfc253b/papers/57-coherent-forests/lean/Fidelity.lean"
+    relationship: "independent"
+    note: >-
+      Naitik Gupta, forests and singleton marks, k colors.
+
+status:
+  scope: >-
+    Existence in Theorem 1.2 for arbitrary marks and a finite ground set.
+    The oracle algorithm, running time, Theorem 1.3 and the general matroid
+    intersection conjecture are outside the scope.
+
+    The search on 31 December 2026 covered Palomar, Prove2Me, Formal Papers,
+    Mathlib, Tau Ceti, ATLAS, Left to Solve and GitHub code and pull requests.
+    We searched by title, arXiv number, authors and variants of coherent coloring.
+    We found no other Lean proof of the full existence assertion in these sources.
+    The search was limited by indexing and some incomplete queries. We claim no priority.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "other"
+      tool_setup: "AI-assisted"
+  notes: >-
+    The author directed the project and requested publication. AI assistance
+    covered the literature search, proof design, Lean implementation, debugging,
+    verification, documentation and packaging.
+
+fidelity:
+  divergences: >-
+    The ambient type may be infinite. The initial covers may overlap since
+    independence is hereditary. Empty output classes allow fewer colors.
+    The hypothesis k ≥ 1 follows Algorithm 1 and is necessary when both marks
+    equal a nonempty ground set. The rank estimate includes rank zero.
+
+review:
+  status: "Independent AI-assisted review"
+  notes: >-
+    A separate review compared the definitions and theorem with the paper,
+    tested the rounding and boundary cases, rebuilt the proof, examined its
+    axioms and replayed the kernel. The credits and related work reflect its
+    bibliographic corrections.
+    The independent review was AI-assisted. No independent human mathematical
+    review is claimed.
+
+alignment:
+  namespace: "Coherent"
+  statements:
+    - source: "Bérczi, Chandrasekaran, Király and Szabo, Theorem 1.2"
+      lean: "Coherent.main"
+      module: "Solution"
+      status: "proved"
+      note: "Existence for k ≥ 1, including intersecting marks."

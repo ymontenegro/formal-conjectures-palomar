@@ -1,11 +1,8 @@
 # Lean 4 proofs
 
-This repository has 25 Lean projects, each in its own directory. In each one, `Challenge.lean` states the
-result for review and `Solution.lean` proves it. Eleven are registered with
-[Palomar](https://palomar-registry.org). Another thirteen passed Palomar's verification workflow on GitHub
-and await registration. The newest one, on augmenting paths in expanders,
-[passed the same workflow](https://github.com/ymontenegro/formal-conjectures-palomar/actions/runs/53054939757)
-and has not yet been submitted to Palomar.
+Each directory is a Lean 4 project. In each one, `Challenge.lean` states the result for review and
+`Solution.lean` proves it. The tables give the status of each project with
+[Palomar](https://palomar-registry.org).
 
 The mathematics is due mainly to the authors named in the tables, and the main contribution here is the
 Lean proof.
@@ -42,6 +39,12 @@ papers.
 | [Counterexample to Tutte's conjecture](tutte-bicubic-counterexample) | A cubic, bipartite, 3-connected graph on 54 vertices that is not Hamiltonian | [Ellingham and Horton](https://doi.org/10.1016/0095-8956(83)90046-1) (1983) | [Registered](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000087&version=2) |
 | [Stiebitz's theorem](stiebitz-partition) | If every vertex v has degree at least a(v) + b(v) + 1, the vertices split into two parts that keep degrees at least a(v) and b(v) | [Stiebitz](https://doi.org/10.1002/%28SICI%291097-0118%28199611%2923:3%3C321::AID-JGT12%3E3.0.CO;2-H) (1996) | [Registered](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000096&version=1) |
 | [Peak-nesting polynomials](peak-nesting-ulc) | A conjecture on ultra log-concavity fails at 130 vertices, and at 139 for connected graphs | Conjecture of [Alexandersson and Leite](https://arxiv.org/abs/2609.38084v1); the refutation was [already public](https://github.com/the-omega-institute/trureturing/issues/25927) | [Registered](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-25-000183&version=1) |
+
+## Matroids and combinatorial optimization
+
+| Project | Result | Mathematics | Palomar |
+| --- | --- | --- | --- |
+| [Coherent colorings of matroids](coherent-matroid-coloring) | If two deletions of a finite matroid are each k-colorable for k ≥ 1, at most ⌈3k/2⌉ colors suffice to make each class independent after either deletion | [Bérczi, Chandrasekaran, Király and Szabo](https://arxiv.org/abs/2612.26857v1) (2026), Theorem 1.2 (existence) | [GitHub checks](https://github.com/ymontenegro/formal-conjectures-palomar/actions/workflows/coherent-matroid-coloring.yml) · Submission pending |
 
 ## Geometry and set theory
 
