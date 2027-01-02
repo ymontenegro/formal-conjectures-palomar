@@ -54,13 +54,17 @@ def TheoremOne : Prop :=
     ∃ y : κ → ℕ, (∑ i, y i • a i = w) ∧
       (Finset.univ.filter (fun i => y i ≠ 0)).card ≤ 2 * coneDim a - 1
 
+end CFS
+end
+
+namespace CFS
+
 /-- Every integer point of a pointed rational cone of positive dimension n
 has a representation using at most 2n − 1 indices of a given Hilbert basis. -/
 theorem solved : TheoremOne := by
   sorry
 
 end CFS
-end
 
 namespace CFS.Graph
 open Finset
